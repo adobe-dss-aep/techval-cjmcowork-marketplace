@@ -55,7 +55,7 @@ claude plugin validate '.\plugins\techval-weather'
 In an interactive Claude Code session:
 
 ```text
-/plugin marketplace add tpstechval_adobe/techval-cjmcowork-marketplace
+/plugin marketplace add adobe-dss-aep/techval-cjmcowork-marketplace
 /plugin install techval-forms@techval-cjmcowork-marketplace
 /plugin install techval-weather@techval-cjmcowork-marketplace
 ```
@@ -102,7 +102,7 @@ unchanged. Saved form designs belong to the MCP's creator-private storage, not
 the plugin name; renaming the plugin does not migrate or modify stored designs.
 
 Marketplace source:
-[tpstechval_adobe/techval-cjmcowork-marketplace](https://github.com/tpstechval_adobe/techval-cjmcowork-marketplace).
+[adobe-dss-aep/techval-cjmcowork-marketplace](https://github.com/adobe-dss-aep/techval-cjmcowork-marketplace).
 The local sibling MCP source is:
 
 ```text
