@@ -3,7 +3,7 @@
 Claude Code plugin marketplace for skills supporting the sibling
 `techval-cjmcowork-mcp` project.
 
-Two plugins provide seven workflow skills covering 18 MCP tools:
+Two plugins provide seven workflow skills covering 17 standard MCP tools:
 
 - `techval-forms`: all five skills from the former `cjmcowork` plugin, including
   identity diagnostics and Adobe reads alongside the form workflows.
@@ -118,12 +118,12 @@ selected automatically from their descriptions.
 | Skill | MCP tools | Boundary |
 | --- | --- | --- |
 | [identity-diagnostics](plugins/techval-forms/skills/identity-diagnostics/SKILL.md) | `mcp_readme_info`, `coworker_identity` | Connectivity and token identity are not proof of AJO authorization. |
-| [form-design-lifecycle](plugins/techval-forms/skills/form-design-lifecycle/SKILL.md) | `techval_form_manager_capabilities`, `techval_form_manager_validate`, `techval_form_manager_preview`, `techval_form_manager_preview_weather`, `techval_form_manager_save`, `techval_form_manager_get`, `techval_form_manager_list` | Form construction/rendering, including weather displays; explicit confirmation before saves, no answer or upload persistence. |
+| [form-design-lifecycle](plugins/techval-forms/skills/form-design-lifecycle/SKILL.md) | `techval_form_manager_capabilities`, `techval_form_manager_validate`, `techval_form_manager_preview`, `techval_form_manager_save`, `techval_form_manager_get`, `techval_form_manager_list` | Form construction and host image rendering, including weather displays; explicit confirmation before saves, no answer or upload persistence. |
 | [adobe-read-discovery](plugins/techval-forms/skills/adobe-read-discovery/SKILL.md) | `list_ajo_channel_configurations`, `list_aep_unified_tags` | Approved read-only OBO access; first page only. |
 | [campaign-request-intake](plugins/techval-forms/skills/campaign-request-intake/SKILL.md) | `show_ajo_campaign_form` | Request intake only, not campaign creation. |
 | [native-form-test](plugins/techval-forms/skills/native-form-test/SKILL.md) | `show_native_form_test` | Manual invocation only; synthetic, echo-only experiment. |
 | [weather-discovery](plugins/techval-weather/skills/weather-discovery/SKILL.md) | `search_location`, `get_current_weather`, `get_historical_weather_actuals`, `get_n_day_forecast`, `get_region_weather` | Subscription-backed reads; provider units/dates, regional sampling limitations, and partial failures preserved. |
-| [current-weather-card](plugins/techval-weather/skills/current-weather-card/SKILL.md) | `search_location`, `get_current_weather`, `get_n_day_forecast`, `techval_form_manager_capabilities`, `techval_form_manager_validate`, `techval_form_manager_preview_weather` | One location, current conditions and five forecast days; colored provider-code icons, preview only, no save. |
+| [current-weather-card](plugins/techval-weather/skills/current-weather-card/SKILL.md) | `search_location`, `get_current_weather`, `get_n_day_forecast`, `techval_form_manager_capabilities`, `techval_form_manager_validate`, `techval_form_manager_preview` | Standard form fields plus host image assets; one location, current conditions and five forecast days, no save. |
 
 ### Single-location weather card
 
@@ -134,11 +134,10 @@ selected automatically from their descriptions.
 
 The weather skill resolves the supplied city or ZIP and retrieves current
 conditions and exactly five forecast days. The forms workflow builds the
-populated `weather_card` design, validates it, and renders it using
-`techval_form_manager_preview_weather`. Weather tools supply data only; they
-never need a card schema or display support. The MCP Apps resource is
-`ui://techval-cjm/weather-card.html`; the older native form preview is not the
-weather renderer.
+populated ordinary form design with six `info` sections, validates it, and
+calls `techval_form_manager_preview`. The host renders the form with colored
+image assets associated with the current/day/night sections. Weather tools
+supply data only; they never need a card schema or display support.
 It preserves returned dates, units, and day/night icon codes. Colored icons use
 the approved asset pattern:
 
@@ -146,10 +145,12 @@ the approved asset pattern:
 https://publish-p236661-e2388956.adobeaemcloud.com/content/dam/ma11126/weather/{code}-s.svg
 ```
 
-This requires the card-capable MCP update and an MCP Apps-capable host.
-Installing this marketplace alone does not update the server. Missing icon
-codes, failed images, unsupported rendering, and unavailable weather data must
-be reported explicitly. A preview is not a saved form or proof of rendering.
+This uses the host's image-capable native form renderer, not a custom weather
+field or weather-preview tool. No weather-specific MCP update or MCP Apps
+resource is required. Image bindings are host presentation data, not undeclared
+keys in the MCP form design. Missing icon codes, failed images, observed host
+rendering failures, and unavailable weather data must be reported explicitly.
+A preview is not a saved form or proof of rendering.
 Installing `techval-forms` is not required for this skill: the forms tools come
 from the connected MCP, not from the other plugin. When installed, its
 `form-design-lifecycle` skill owns the weather-display branch; otherwise the
@@ -160,20 +161,21 @@ weather skill contains the equivalent forms-tool procedure.
 Check the layer that failed rather than attributing every display problem to
 the weather API:
 
-1. Call `techval_form_manager_capabilities`. Its actual field types/schema must
-   include `weather_card`.
-2. Confirm discovery includes `techval_form_manager_preview_weather`. Both this
-   tool and its schema support are part of the forms MCP update, registered
-   with `FORM_MANAGER_ENABLED=true`.
-3. If either is missing, the connected forms server needs that update (or a
-   discovery refresh after deployment). Publishing/installing this marketplace
-   does not commit, build, deploy, or enable the separate MCP application.
-4. If form validation and weather preview succeed, check host MCP Apps resource
-   rendering. Diagnose blocked icon assets separately from form rendering.
+1. Use `techval_form_manager_capabilities` to construct a valid ordinary form.
+   The standard semantic field list is sufficient; it does not describe all
+   host image/layout features.
+2. Validate and call `techval_form_manager_preview`, then use the host's actual
+   image/form interface with the approved asset URLs and section bindings.
+3. Do not refuse because `weather_card` or
+   `techval_form_manager_preview_weather` is absent. Those were unnecessary
+   prerequisites in earlier skill versions.
+4. Report a rendering limitation only from an unavailable host operation or an
+   observed failure, not from an MCP list lacking an image field. Diagnose
+   blocked image assets separately from form rendering.
 
-The local source tree having the renderer is not evidence that the connected
-deployment includes it. Do not claim deployment success without verifying the
-deployed version and live tool discovery.
+Do not invent image properties in strict MCP tool arguments or assume plain
+`info` text interprets Markdown images. The server validates the design; the
+host's supported image mechanism supplies the visual assets.
 
 ### Availability
 
@@ -222,18 +224,17 @@ Manifest validation does not exercise live authentication, storage, or UI:
    attribution, and missing values.
 10. Request a weather card for Denver or ZIP `90204`; expect one resolved
     location, current conditions and five dated forecast entries, and the forms
-    capability/validation/weather-preview sequence without a save. Clarify ambiguous or
+    capability/validation/standard-preview sequence without a save. Clarify ambiguous or
     unmatched locations rather than replacing the ZIP.
 11. Confirm the supported host displays colored current/day/night icons for
     returned codes. Missing/unknown codes or blocked images must retain condition
     text and disclose icon unavailability, not invent codes or show emoji.
-12. With an older form schema or a host lacking MCP Apps support, expect an
-    explicit capability/rendering limitation rather than an invalid form design
-    or a claimed successful card.
-13. With data-only weather tools and working forms card capabilities, expect
-    the forms workflow to validate/render the populated display, not a refusal
-    demanding card support from the weather API. Require an actual forms
-    capability call before reporting a missing form field type.
+12. With only standard form fields and generic preview exposed, expect six
+    validated `info` sections plus host-native color image bindings, not a
+    refusal demanding a weather-card field, special preview, or MCP Apps.
+13. With an observed host image-loading failure, preserve the weather data and
+    condition phrases and report the actual image error. Do not infer this
+    failure merely from the MCP field list or replace images with emoji.
 
 ## References
 

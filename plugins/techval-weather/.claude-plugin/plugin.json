@@ -1,6 +1,6 @@
 {
   "name": "techval-weather",
-  "version": "0.2.1",
+  "version": "0.2.2",
   "description": "Weather discovery and visual current-weather/five-day forecast cards using the techval-cjmcowork weather and forms tools.",
   "author": {
     "name": "TechVal"
