@@ -1,0 +1,19 @@
+{
+  "name": "techval-cjmcowork-marketplace",
+  "description": "Claude skills supporting the techval-cjmcowork MCP.",
+  "owner": {
+    "name": "TechVal"
+  },
+  "plugins": [
+    {
+      "name": "techval-forms",
+      "source": "./plugins/techval-forms",
+      "description": "Workflow skills for MCP identity, Adobe reads, form designs, campaign intake, and experimental UI testing."
+    },
+    {
+      "name": "techval-weather",
+      "source": "./plugins/techval-weather",
+      "description": "Weather discovery and visual current-weather/five-day forecast cards with colored icons."
+    }
+  ]
+}
