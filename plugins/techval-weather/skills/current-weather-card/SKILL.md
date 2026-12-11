@@ -1,13 +1,27 @@
 ---
 name: current-weather-card
-description: "Display a weather card with current conditions and a five-day forecast for one city, postal/ZIP code, or coordinate pair. Use the techval-cjmcowork weather and forms tools for a visual weather dashboard with colored provider-code icons, including requests such as Denver or ZIP 90204."
+description: "Populate a forms-plugin weather display with current conditions and a five-day forecast for one city, postal/ZIP code, or coordinate pair. Weather tools supply data only; the forms workflow builds and renders the card with colored provider-code icons. Use for visual weather requests such as Denver or ZIP 90204."
 ---
 
 # Current weather and five-day forecast card
 
 Produce one read-only display for one resolved location: current conditions plus
-five dated forecast days. Use the forms weather-preview tool, not a saved form or an
-invented HTML/Markdown image payload.
+five dated forecast days. Use the forms weather-preview tool, not a saved form
+or an invented HTML/Markdown image payload.
+
+## Separate data from display
+
+- The weather plugin orchestrates location lookup and weather reads. Weather
+  API tools only need to return data; they do not need a card field, image
+  renderer, form schema, or any display capability.
+- The forms plugin's `form-design-lifecycle` workflow owns form construction,
+  validation, assets, and rendering. Load `techval-forms:form-design-lifecycle`
+  when available and use its weather-display branch with the data gathered
+  below. If that skill is not installed, follow the same forms-tool procedure
+  documented here; the MCP supplies tools independently of plugin installation.
+- In the MCP, `techval_form_manager_*` tools are the forms interface even though
+  they share a server with weather tools. Check display support there, never in
+  `get_current_weather` or `get_n_day_forecast`.
 
 ## Discover and resolve
 
@@ -15,16 +29,23 @@ invented HTML/Markdown image payload.
    and schemas. Required tools are `search_location` (unless coordinates are
    supplied), `get_current_weather`, `get_n_day_forecast`,
    `techval_form_manager_capabilities`, `techval_form_manager_validate`, and
-   `techval_form_manager_preview_weather`. Do not use similarly named tools on another
-   server.
+   `techval_form_manager_preview_weather`. Do not use similarly named tools on
+   an unrelated server.
 2. Weather requires `AZURE_MAPS_ENABLED=true`, approved IMS/access policy, and
    a managed server-side Maps key. Forms require `FORM_MANAGER_ENABLED=true`.
    Do not request keys/tokens in chat, change flags, or bypass authentication.
-3. Call `techval_form_manager_capabilities` with `{}` and inspect its generated
-   schema and display capabilities. Require `fieldTypes` to include
-   `weather_card` and `weatherCard.previewTool` to identify
-   `techval_form_manager_preview_weather`. If absent, explain that the connected MCP needs the card-capable
-   update; do not disguise plain-text info fields as a working icon card.
+3. Call `techval_form_manager_capabilities` with `{}` before making a display
+   support decision. Inspect its actual `fieldTypes` and `fieldSchema` for
+   `weather_card`, and discover `techval_form_manager_preview_weather`.
+   `weatherCard.previewTool`, when supplied, identifies the same forms renderer;
+   missing convenience metadata alone is not a reason to refuse when the
+   schema and tool support the design. Standard weather-tool input fields say
+   nothing about forms display support.
+   If the forms schema lacks `weather_card` or the forms preview tool is
+   actually missing, report that exact forms capability/tool and explain that
+   the connected forms MCP needs the renderer update. Do not say the weather
+   API needs card support. Do not silently substitute a text summary for the
+   requested visual form; offer that fallback separately.
 4. Ask for the location if missing. For a city or postal code, call
    `search_location` with the exact query and a small candidate limit
    (default 5). Preserve postal codes as strings, including leading zeroes.
@@ -138,6 +159,9 @@ an image URL as text is not a rendered color icon.
 
 ## Validate and display without saving
 
+This is the forms workflow. Pass it the populated form design; do not ask the
+weather API to create a card, render icons, or return a form.
+
 1. Call `techval_form_manager_validate` with `{design}`. Check `valid`, not only
    transport success. Correct schema issues without altering observed weather
    facts; do not preview invalid data.
@@ -156,6 +180,22 @@ an image URL as text is not a rendered color icon.
 5. Report the resolved location, forecast date range, units, and any icon or
    rendering limitations. Do not claim live refresh: new data requires new
    weather calls. No campaign, subscription, or scheduled job is created.
+
+## Diagnose the correct missing layer
+
+- Weather read fails: identify the failed weather-data tool and its error.
+- Forms schema/tool is missing: identify the actual forms capability response
+  or discovery result. A marketplace/plugin update does not deploy MCP server
+  code. The required server update adds `weather_card` and
+  `techval_form_manager_preview_weather` under `FORM_MANAGER_ENABLED`.
+- Form validation fails: report its issues and correct the design mapping.
+- Preview succeeds but the resource does not display: report a host MCP Apps
+  rendering problem, not an unsupported weather API.
+- Card displays but icons fail: preserve the values/phrases and report the
+  image/asset problem independently.
+
+Do not claim to have checked a capability or deployed an update without
+evidence. Installing a skill cannot extend a connected server's form schema.
 
 ## Example invocations
 
