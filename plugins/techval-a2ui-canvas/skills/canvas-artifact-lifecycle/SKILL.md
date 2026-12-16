@@ -32,7 +32,7 @@ silently switch to native forms, MCP Apps HTML, or the explorer.
 2. Clarify the intended content and layout if missing. Compose a complete
    `schemaVersion:1` design with a title and flat `components` array. Prefer a
    JSON object; JSON text is parsed once, never fenced or double-encoded.
-3. Use only the supported display-only `Text`, `Image`, `Row`, and `Column`
+3. Use only the supported display-only `Text`, `Image`, `Row`, `Column`, and `Divider`
    types. This is a subset of the merged catalog, not its full schema:
    - At most 100 components and 48 KiB normalized UTF-8.
    - Unique IDs starting with a letter, followed by at most 63 letters,
@@ -44,6 +44,10 @@ silently switch to native forms, MCP Apps HTML, or the explorer.
      Optional integer width/height are 1-1,024.
    - Layout children are nonempty flat ID arrays. Gap is one of
      `0,4,8,12,16,24,32`, default 8.
+   - The product-styling extension supports literal Text typography/color/wrap,
+     Image fit, layout dimensions/spacing/alignment/borders/background/overflow,
+     and Divider orientation/size/staticColor. Read capabilities for exact
+     enums; older deployments may lack these fields. No arbitrary CSS is added.
 4. Use actual supplied or approved provider-read results as literal data.
    Preserve units, timestamps, missing values, and attribution. The manager
    never fetches or refreshes providers; saved artifacts are snapshots.
@@ -125,6 +129,7 @@ business actions.
 
 ## Examples
 
+- `/techval-a2ui-canvas:product-card-generator Generate a Firefly sample product card`
 - `/techval-a2ui-canvas:canvas-artifact-lifecycle Preview a synthetic status card`
 - "Retrieve my saved Canvas artifact and preview it without saving changes."
 - "Save this exact validated A2UI snapshot privately."

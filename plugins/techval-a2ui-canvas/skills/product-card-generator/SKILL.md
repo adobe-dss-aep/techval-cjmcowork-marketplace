@@ -1,0 +1,146 @@
+---
+name: product-card-generator
+description: "Explicitly generate or revise a product card using the supported merged Canvas catalog and techval-cjmcowork artifact-manager tools. Configure dimensions, image placement, typography, borders, dividers, and spacing; optionally use an Adobe Firefly sample image and labeled test data. Preview unsaved; persist only after explicit confirmation."
+disable-model-invocation: true
+---
+
+# Supported Canvas product card generator
+
+Use the supported artifact-manager workflow, not the experimental explorer.
+Both target `https://ns.adobe.com/genui/catalogs/canvas/v1`, but this skill uses
+only manager tools and its exact validated display-only design contract.
+
+## Discover the supported contract
+
+1. Discover the connected techval-cjmcowork MCP's actual qualified names and
+   schemas for `techval_a2ui_manager_capabilities`,
+   `techval_a2ui_manager_validate`, `techval_a2ui_manager_preview`,
+   `techval_a2ui_manager_save`, `techval_a2ui_manager_get`, and
+   `techval_a2ui_manager_list`. Do not substitute explorer or unrelated tools.
+2. Call capabilities with `{}`. Inspect `designSchema`, limits,
+   `componentTypes`, and `storageConfigured`. The product-styling contract
+   supports `Text`, `Image`, `Row`, `Column`, and `Divider`, with literal
+   typography, layout borders/backgrounds, and image fit. If these fields are
+   absent, report that the manager extension needs approved deployment and
+   refreshed discovery. Do not silently drop requested styling.
+3. Tools require `A2UI_MANAGER_ENABLED=true` and approved IMS/access policy.
+   The host connector independently needs A2UI support and compatible catalog
+   negotiation. Storage is needed only for saves/get/list, not preview.
+   Do not enable flags, edit manifests, request credentials, or claim local
+   validation proves the deployed host renders the card.
+
+## Collect an editable card specification
+
+Gather missing choices together through the host's question/form interface.
+Honor supplied values without asking again. Offer recommendations as editable
+defaults; an explicit request for defaults or a sample does not require real
+product details. Confirm supported alternatives before substituting them.
+
+| Choice | Supported values and recommendation |
+| --- | --- |
+| First preview | Supplied product/image, opt-in Adobe Firefly sample with labeled test data, or text-only. Firefly is optional. |
+| Content | Name, description, price/currency, optional category or availability text, trusted public image URL and alt text. Preserve actual facts; never invent commercial claims. |
+| Card dimensions | Positive numeric width/height or `full`, `min`, `max`, `fit`, `screen`. Recommend 320 x 420 for top/bottom media or 560 x 280 for left/right. These are requested dimensions, not verified screenshot measurements. |
+| Image | Top, bottom, left, right, or none; positive integer width/height up to 1,024. Recommend top, 286 x 160 for the 320-wide card (16 padding and 1 border each side), or 200 x 160 for horizontal cards. Fit: `contain`, `cover`, `fill`, `none`, `scale-down`; recommend contain to avoid cropping. |
+| Typography per role | Style: `ui`, `heading`, `title`, `body`, `detail`, `code`. Optional size: `2xs`, `xs`, `sm`, `lg`, `xl`, `2xl`, `3xl`; omission uses the host default, not an invented md token. Recommend title/lg for name, body/sm for description, heading/xl for price, detail/xs for metadata. |
+| Text semantics/color/wrap | Types: `p`, `span`, `div`, `label`, `code`, `h1`-`h6`. Colors: `default`, `accent`, `negative`, `disabled`, `positive`, `notice`. Wrap: `normal`, `pre`, `truncate`. Recommend default/normal for content and accent for price. |
+| Border | Width 0/1/2/4; radius `none`, `sm`, `md`, `lg`, `xl`, `full`, `pill`; color `gray-200`, `gray-300`, `negative`, `blue-900`, `disabled`. Recommend 1/md/gray-200; width 0 hides the border. |
+| Divider | Optional separator at a selected boundary. Orientation horizontal/vertical, size S/M/L, staticColor auto/white/black. Recommend horizontal S/auto before price; vertical belongs between side-by-side groups. |
+| Spacing/alignment | Gap, padding, margin, and text margin/marginTop: 0/4/8/12/16/24/32. Recommend outer padding 16, gap 12, content gap 8, start alignment, nowrap layout. Use discovered justify/align/flex enums. |
+| Background/overflow | Use the exact background enum from capabilities; recommend gray-50, with transparent or subtle theme colors as alternatives. Overflow: auto/clip/hidden/scroll/visible. Hidden/clip can conceal content; disclose clipping and revise dimensions or content only with approval. |
+
+Font sizes/styles are design-system tokens, not exact pixel font sizes or
+guaranteed bold weights. Custom font families, weights, italic, letter spacing,
+line-height, arbitrary CSS, hex borders/backgrounds, shadows, and gradients are
+not supported. Explain limitations and offer supported tokens; do not fake
+styling with HTML/Markdown or invent properties.
+
+## Optional Firefly sample-first preview
+
+1. Generate only after explicit selection/request for a Firefly sample.
+   Explain the separate provider operation may consume quota; it does not
+   authorize saves, repeated generations, or variations.
+2. Discover the connected Adobe Firefly MCP's actual generation and result
+   schemas; verify that provider, never substitute another generator or invent
+   tool names. Missing tools or failed access require an explicit explanation
+   and a choice of supplied public image or text-only sample.
+3. Use a synthetic prompt only, without confidential product/customer data.
+   Honor a supplied sample subject; otherwise recommend a fictional unbranded
+   ceramic mug, neutral studio background, no logos or embedded text.
+   Match a supported generation aspect ratio to the media region when possible.
+   Generation dimensions and card display dimensions are separate.
+4. Request one image with supported arguments. Follow the actual documented
+   status/result workflow for asynchronous jobs; a job ID is not an image.
+   Report failures/timeouts without automatically retrying paid generation.
+5. Use only an actual returned credential-free HTTPS image URL compatible with
+   `Image.src`. Preserve attribution and disclose expiry. Do not invent a URL,
+   use a job/status URL, strip signatures, or convert local paths, base64, data
+   URIs, or resource URIs into guessed HTTPS. Incompatible or credential-bearing
+   delivery requires an explicit limitation and supplied-image/text-only choice.
+   Do not upload/publish assets or loosen manager validation to force delivery.
+6. Use labeled fixtures such as "Sample ceramic mug", "Synthetic product for
+   layout testing", and "Test price: USD 19.00". Add visible card text
+   "AI-generated sample image; not a real product offer" and generated-sample
+   alt text. These are test fixtures, not actual inventory or commercial facts.
+7. Continue through manager validation and preview below; do not stop after
+   image generation. Report generation, resource emission, and observed
+   card/image rendering separately. Reuse the image and fixtures for styling
+   revisions; a new generation needs another explicit request.
+
+## Compose, validate, and preview
+
+1. Build a complete object design with `schemaVersion:1`, title, and at most
+   100 flat components within the 48 KiB normalized UTF-8 limit. Unique IDs
+   start with a letter and have at most 64 letters/digits/underscores/hyphens.
+   One connected acyclic tree is rooted at `root`, with exactly one parent for
+   every other component. Layout children are nonempty literal ID arrays.
+2. Use a styled root Column for top/bottom media or Row for left/right.
+   Image/content child order means top/left; content/image means bottom/right.
+   No image means only the content column. Put each text role and divider in
+   that column. Apply typography to Text, card styling to layouts, and fit/
+   dimensions to Image. Account for padding, borders, and gaps when sizing media.
+3. Image URLs must be trusted, credential-free HTTPS. Explain host fetching
+   may disclose viewing context to that origin; never include secrets.
+   Supply meaningful alt text and keep condition text if image loading fails.
+   Do not use Canvas/Tile chrome, CardView image properties, interactive
+   controls, actions, functions, bindings, navigation, uploads, or API calls.
+   Any call-to-action wording is static text, not a purchase control.
+4. Call `techval_a2ui_manager_validate` with `{design}`. Require `valid:true`,
+   correct explicit issues, and use the normalized design. Never silently
+   substitute user styling or product facts.
+5. Call `techval_a2ui_manager_preview` with normalized `{design}` for a new
+   draft; retain `artifactId` and `expectedRevision`. For draft revisions,
+   preserve those values. For a saved edit, get the artifact first and pass
+   its ID/current revision as `expectedRevision`.
+6. Only the supported merged Canvas catalog ID above is accepted. Authoritative
+   per-call `_meta.a2ui.clientCapabilities["v0.9"].supportedCatalogIds` overrides
+   caller lists, including empty/incompatible/malformed metadata. When metadata
+   is absent and the host exposes its actual catalog list, pass it as
+   `supportedCatalogIds` and label caller-reported support honestly.
+   Never fabricate support or use a force/unnegotiated switch.
+7. Check `valid`, `a2uiIncluded`, `reason`, `capabilitySource`, and verification
+   fields. Text fallback and `isError:true` are not visual success. Let the host
+   process the embedded `application/a2ui+json` resource's v0.9 createSurface,
+   updateComponents, and updateDataModel messages; pasted JSON is not rendering.
+8. Report requested styling and observed layout, clipping, legibility, theme
+   contrast, and image loading. Leave unobserved behavior unverified.
+   A valid design or emitted resource does not prove actual dimensions,
+   catalog compatibility, or visible rendering. Preview remains `saved:false`.
+
+## Save or retrieve only when requested
+
+Use [canvas-artifact-lifecycle](../canvas-artifact-lifecycle/SKILL.md) for
+confirmed creator-private saves, retrieval/listing, revision conflicts, and
+uncertain-save reconciliation. Show the exact normalized design or complete
+summary and obtain explicit save approval; generation and preview are not save
+permission. Save with exact artifactId/design/expectedRevision and
+`confirmed:true`. If styling/content changes after approval, confirm again.
+Preserve expired-image warnings in any snapshot summary. No save executes a
+purchase, refresh job, or provider action.
+
+## Examples
+
+- `/techval-a2ui-canvas:product-card-generator Create a card and let me choose its styling`
+- `/techval-a2ui-canvas:product-card-generator Generate a Firefly sample image and render a first card with test data`
+- `/techval-a2ui-canvas:product-card-generator Use a 560 x 280 card, image left, title xl, gray-300 border, and divider above price`
+- `/techval-a2ui-canvas:product-card-generator Preview changes to my saved product card without saving`

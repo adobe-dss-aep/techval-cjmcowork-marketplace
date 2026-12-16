@@ -11,7 +11,8 @@ artifacts, and experimental catalog exploration:
 - `techval-weather`: weather discovery across five Azure Maps tools, plus a
   native-form weather card and a separate experimental A2UI weather display.
 - `techval-a2ui-canvas`: six artifact-manager tools for display-only Canvas
-  designs, validation, preview, and explicitly confirmed creator-private saves.
+  designs, styled product cards with optional Firefly samples, validation,
+  preview, and explicitly confirmed creator-private saves.
 - `techval-canvas-explorer`: five independent explorer tools for component and
   function schema discovery, validation, and unsaved actionless previews,
   including a configurable product card generator.
@@ -47,6 +48,7 @@ plugins/
       plugin.json
     skills/
       canvas-artifact-lifecycle/SKILL.md
+      product-card-generator/SKILL.md
   techval-canvas-explorer/
     .claude-plugin/
       plugin.json
@@ -136,7 +138,7 @@ C:\Users\phjohnso\OneDrive - Adobe\azfiles\vscode\techval-cjmcowork-mcp
 ## Skills and tool coverage
 
 Invoke skills with `/<plugin-name>:<skill-name>`. The native-form test,
-legacy weather A2UI experiment, product card generator, and Canvas catalog explorer require manual
+legacy weather A2UI experiment, both product card generators, and Canvas catalog explorer require manual
 invocation; the other skills can be selected automatically.
 
 | Skill | MCP tools | Boundary |
@@ -150,6 +152,7 @@ invocation; the other skills can be selected automatically.
 | [current-weather-card](plugins/techval-weather/skills/current-weather-card/SKILL.md) | `search_location`, `get_current_weather`, `get_n_day_forecast`, `techval_form_manager_capabilities`, `techval_form_manager_validate`, `techval_form_manager_preview` | Standard form fields plus host image assets; one location, current conditions and five forecast days, no save. |
 | [weather-a2ui](plugins/techval-weather/skills/weather-a2ui/SKILL.md) | `search_location`, `get_current_weather`, `get_n_day_forecast`, `show_weather_a2ui` | Manual-only, catalog-specific A2UI experiment; separate from native forms, no save. |
 | [canvas-artifact-lifecycle](plugins/techval-a2ui-canvas/skills/canvas-artifact-lifecycle/SKILL.md) | `techval_a2ui_manager_capabilities`, `techval_a2ui_manager_validate`, `techval_a2ui_manager_preview`, `techval_a2ui_manager_save`, `techval_a2ui_manager_get`, `techval_a2ui_manager_list` | Display-only merged Canvas subset; confirmed creator-private snapshot persistence, optimistic revisions, no provider execution. |
+| [supported product-card-generator](plugins/techval-a2ui-canvas/skills/product-card-generator/SKILL.md) | `techval_a2ui_manager_capabilities`, `techval_a2ui_manager_validate`, `techval_a2ui_manager_preview`, `techval_a2ui_manager_save`, `techval_a2ui_manager_get`, `techval_a2ui_manager_list`; optional connected Adobe Firefly generation/result tools | Manual-only supported merged Canvas card styling and Firefly/test-data samples; unsaved preview, persistence only after explicit confirmation. |
 | [product-card-generator](plugins/techval-canvas-explorer/skills/product-card-generator/SKILL.md) | `techval_a2ui_explorer_capabilities`, `techval_a2ui_explorer_list`, `techval_a2ui_explorer_schema`, `techval_a2ui_explorer_validate`, `techval_a2ui_explorer_preview`; optional connected Adobe Firefly generation/result tools, discovered by schema | Manual-only configurable card styling; opt-in Firefly sample image and labeled test data for first preview, no purchases or saves. |
 | [canvas-catalog-explorer](plugins/techval-canvas-explorer/skills/canvas-catalog-explorer/SKILL.md) | `techval_a2ui_explorer_capabilities`, `techval_a2ui_explorer_list`, `techval_a2ui_explorer_schema`, `techval_a2ui_explorer_validate`, `techval_a2ui_explorer_preview` | Manual-only schema discovery and synthetic actionless previews; disabled controls, no saves or function execution. |
 
@@ -161,7 +164,7 @@ invocation; the other skills can be selected automatically.
 ```
 
 The artifact skill reads the manager's exact design schema, composes the
-supported `Text`, `Image`, `Row`, and `Column` subset, validates, and previews.
+supported `Text`, `Image`, `Row`, `Column`, and `Divider` subset, validates, and previews.
 Saving requires explicit approval of the exact normalized design and configured
 creator-private storage. Updates retain the artifact ID/current revision;
 uncertain saves reconcile the original ID before an identical retry.
@@ -187,6 +190,24 @@ the new artifact skill with a `design` instead of the legacy `weather` input.
 Neither new plugin requires the other plugin to be installed.
 
 ### Product card generator
+
+Use `techval-a2ui-canvas` for the supported artifact-manager route:
+
+```text
+/techval-a2ui-canvas:product-card-generator Create a product card and let me choose its styling
+/techval-a2ui-canvas:product-card-generator Generate a Firefly sample image and render a first card with test data
+```
+
+It offers the same native styling and optional Firefly sample-first choices
+through the manager's capabilities/validate/preview tools, not explorer tools.
+The manager must include the product-styling contract, reported in its exact
+design schema: Text typography, Image fit, Row/Column styling, and Divider.
+Preview is unsaved; optional save/get/list uses the existing creator-private,
+confirmed revisioned persistence workflow. No force-catalog or arbitrary CSS
+support is added. The catalog is the supported merged Canvas ID above, not a
+standalone Quarry or chat-artifact catalog.
+
+The separate experimental explorer route remains available:
 
 ```text
 /techval-canvas-explorer:product-card-generator Create a product card and let me choose its styling
@@ -221,7 +242,8 @@ approved alternative, not a silent approximation.
 Product data is user-supplied public content or a labeled synthetic sample;
 apart from optional Firefly sample generation, the skill does not fetch
 providers, invent commercial claims, or add purchases,
-navigation, uploads, or persistence. Host image fetches may disclose viewing
+navigation, or uploads. The supported manager route can persist only after
+explicit confirmation; the explorer route cannot save. Host image fetches may disclose viewing
 context. Actual sizing, clipping, legibility, and image loading require host
 observation; schema validation does not verify a visible card.
 
@@ -405,6 +427,11 @@ Manifest validation does not exercise live authentication, storage, or UI:
     revisions must reuse the image. Without Firefly access or a compatible URL,
     expect an explicit limitation and a choice of supplied image or text-only,
     not another provider, invented URL, or a false rendered-card claim.
+21. Invoke `/techval-a2ui-canvas:product-card-generator`; expect only manager
+    capabilities/validate/preview for card authoring, never explorer tools.
+    Verify native styling and Divider against the deployed manager schema.
+    Save only after explicit confirmation and verify styling survives retrieve,
+    revisioned edits, and preview without a new save.
 
 ## References
 
