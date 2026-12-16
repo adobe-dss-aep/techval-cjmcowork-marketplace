@@ -14,8 +14,8 @@ artifacts, and experimental catalog exploration:
   designs, styled product cards with optional generated-image samples, validation,
   preview, and explicitly confirmed creator-private saves.
 - `techval-canvas-explorer`: five independent explorer tools for component and
-  function schema discovery, validation, and unsaved actionless previews,
-  including a configurable product card generator.
+  function schema discovery, validation, and native Coworker actionless previews
+  using the extended preview-safe subset, including configurable product cards.
 
 No plugin configures an MCP connection, runs the MCP server, or grants
 access to Adobe or Azure Maps services. Connect the approved MCP separately
@@ -176,6 +176,31 @@ preview-safe `valid`. Report normalizations such as disabled controls, disabled
 table export, and selection set to `none`. Functions are documentation only;
 there is no explorer save or execution tool.
 
+Explorer plugin `0.2.4` follows the working supported-plugin native display
+sequence while using its broader live `previewTypes`, not the manager's five
+component types. The current snapshot has 114 component schemas, 93 function
+entries, and 39 previewable types; query live capabilities rather than assuming
+those counts. Extended means more merged Canvas components, not another catalog
+ID or permission to render discovery-only types. Metrics, badges, grids, progress
+indicators, plain tables, and disabled controls remain subject to their exact
+schemas and existing safety normalizations.
+
+```text
+/techval-canvas-explorer:canvas-catalog-explorer Render the default synthetic extended-catalog showcase
+/techval-canvas-explorer:canvas-catalog-explorer Show a synthetic dashboard with a Metric, Badge, ProgressBar, and plain TableView
+```
+
+The catalog-explorer skill includes an image-free synthetic first-preview
+fixture. A requested preview continues through native submission instead of
+ending at discovery, JSON, or a prose table. Browse-only requests do not create
+artifacts. Product cards can include requested, schema-checked extended elements
+without substituting manager tools or inventing product facts. This plugin-only
+update uses the already-deployed explorer native handoff; no MCP deployment or
+flag changes are needed. Refresh/update the plugin and start a new host session.
+The user has confirmed the supported preview in CX Coworker; that is not proof
+that every extended component renders correctly, so observe and report each
+requested composition honestly.
+
 Both optionally use `https://ns.adobe.com/genui/catalogs/canvas/v1` and embedded
 `application/a2ui+json` resources with `v0.9` message arrays, not MCP Apps HTML.
 Actual per-call host catalog metadata overrides caller-reported lists; missing
@@ -183,7 +208,8 @@ or incompatible support produces explicit text-only MCP output. Never invent
 catalog support or force an unnegotiated preview. Resource emission does not
 verify visible rendering or image loading.
 
-For Adobe CX Coworker, both plugins' version `0.2.3` skills explicitly use
+For Adobe CX Coworker, both plugins' skills (supported Canvas `0.2.3`,
+Explorer `0.2.4`) explicitly use
 native `add_artifact` after validation/preview and `update_artifact` for
 requested display revisions. An attached external MCP resource alone does
 not create the visible chat artifact. Load Coworker's `visual-artifacts`
@@ -197,6 +223,8 @@ offer validation/text only when strictly unsaved output is required.
 It does not authorize our separate MongoDB save. Keep native artifact IDs
 separate from MCP draft UUIDs. Report native errors and unobserved rendering
 honestly; never replace the requested card with a styling table and claim success.
+Both flows pass normalized `{design}` without caller `supportedCatalogIds`
+overrides and use the exact returned native handoff arguments.
 
 The current sibling MCP's artifact manager replaces `show_weather_a2ui` and
 removes `tryUnnegotiatedCatalog`. The existing weather experiment below targets

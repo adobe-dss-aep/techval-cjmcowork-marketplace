@@ -1,6 +1,6 @@
 ---
 name: product-card-generator
-description: "Explicitly generate or revise an actionless merged Canvas product card, validate through explorer tools, and display with native Coworker add_artifact/update_artifact. Disclose chat retention; no MCP snapshot saving. Configure native styling and optional generated test images."
+description: "Explicitly generate or revise an actionless merged Canvas product card with live extended preview-safe components, validate through explorer tools, and display with native Coworker add_artifact/update_artifact. Disclose chat retention; no MCP saving. Optional generated test images."
 disable-model-invocation: true
 ---
 
@@ -9,6 +9,10 @@ disable-model-invocation: true
 Create one configurable, actionless product card. This is the primary
 product-design workflow in the Canvas explorer plugin; generic catalog
 investigation belongs to [canvas-catalog-explorer](../canvas-catalog-explorer/SKILL.md).
+Use the same native display sequence as the supported Canvas plugin, but do
+not restrict requested additions to its five-component manager subset. The
+explorer's live `previewTypes` and each component's `previewFields` define the
+broader contract. This is not a new catalog ID or a bypass of preview safety.
 
 ## Discover the connected contract
 
@@ -20,7 +24,12 @@ investigation belongs to [canvas-catalog-explorer](../canvas-catalog-explorer/SK
 2. Call capabilities with `{}`, then inspect component schemas for `Row`,
    `Column`, `Image`, `Text`, and `Divider`. Use `previewFields`, local `$defs`,
    and literal enum values as authoritative; do not fetch remote schema refs.
-   Use list only when an additional requested component needs discovery.
+   For requested extended elements, use live `previewTypes`, list as needed,
+   and inspect every additional component's schema before authoring. Examples
+   include Badge or StatusLight for supplied availability text, LabeledValue
+   for attributes, Metric for a supplied numeric quantity, and plain TableView
+   for supplied comparisons. Add them only when requested; do not invent facts.
+   Discovery-only components remain unavailable for preview.
 3. The MCP requires `A2UI_EXPLORER_ENABLED=true` and approved IMS access.
    If layout `previewFields` omit border/background/overflow properties or
    Divider omits `staticColor`, explain that the product-styling extension
@@ -129,6 +138,11 @@ product facts are literal display data.
    content `Column`; keep a separate Text component for each typography role.
    Use only literal schema-supported values. Place dividers at the selected
    boundaries; never add an orphan divider.
+   Requested extended components belong in the same connected tree, not
+   flattened into prose or replaced with Text merely to fit the manager.
+   Follow each live schema's literal types: Metric needs a numeric value,
+   while LabeledValue needs a string. TableView cells are scalar literals,
+   selection is `none`, and export is off. No custom cell presentations.
 4. Apply width/height, spacing, alignment, borders, background, and overflow to
    the layout. Image width/height and fit belong on the top-level `Image`.
    Account for outer padding, border, and gaps when recommending media sizes.
@@ -195,13 +209,16 @@ disclosure as a Text component referenced by the content column.
    unsupported values explicitly, and validate again. Never silently change
    the user's specification.
 2. Call `techval_a2ui_explorer_preview` with the normalized `{design}`.
-   Only `https://ns.adobe.com/genui/catalogs/canvas/v1` is supported.
+   The explorer's catalog ID remains
+   `https://ns.adobe.com/genui/catalogs/canvas/v1`; extended components do not
+   imply a separate catalog. Native display validates the actual session.
    Authoritative per-call
    `_meta.a2ui.clientCapabilities["v0.9"].supportedCatalogIds` overrides caller
    lists, including empty/incompatible metadata. Never force a catalog.
-3. If metadata is absent and the host exposes its actual supported catalog
-   list, pass that list as `supportedCatalogIds`; label caller-reported support
-   honestly. Never fabricate support or use `tryUnnegotiatedCatalog`.
+3. Pass `{design}` without caller `supportedCatalogIds` overrides, matching
+   the working supported-plugin flow. Never fabricate support, synthesize
+   metadata, or use `tryUnnegotiatedCatalog`. Missing metadata and
+   `catalog_not_advertised` do not block independently validated native display.
 4. Require `valid:true`, no tool error, and normalized actionless components.
    Check `reason`, `capabilitySource` and `nativeDisplay.status`. Explicitly
    incompatible/malformed metadata or a blocked handoff must not be bypassed.
@@ -236,3 +253,4 @@ disclosure as a Text component referenced by the content column.
 - `/techval-canvas-explorer:product-card-generator Generate a sample image using an available model and render a first card with test data and recommended styling`
 - `/techval-canvas-explorer:product-card-generator Use a 560 x 280 card, image left, title xl, gray-300 border, and a divider above price`
 - `/techval-canvas-explorer:product-card-generator Move the image to the bottom and make the price size 2xl`
+- `/techval-canvas-explorer:product-card-generator Add a Badge for my supplied availability and a LabeledValue for material, keeping the same native card`

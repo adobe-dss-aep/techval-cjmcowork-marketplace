@@ -1,7 +1,7 @@
 {
   "name": "techval-canvas-explorer",
-  "version": "0.2.3",
-  "description": "Product cards with configurable native styling and optional model-generated sample images/test data, plus merged Canvas discovery and unsaved previews.",
+  "version": "0.2.4",
+  "description": "Extended merged Canvas catalog discovery and native Coworker previews, including metrics, badges, tables, disabled controls, and configurable product cards. No MCP saving or function execution.",
   "author": {
     "name": "TechVal"
   }
