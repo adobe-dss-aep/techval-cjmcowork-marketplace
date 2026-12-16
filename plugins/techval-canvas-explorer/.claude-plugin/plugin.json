@@ -1,7 +1,7 @@
 {
   "name": "techval-canvas-explorer",
-  "version": "0.2.1",
-  "description": "Product cards with configurable native styling and optional Adobe Firefly sample images/test data, plus merged Canvas discovery and unsaved previews.",
+  "version": "0.2.2",
+  "description": "Product cards with configurable native styling and optional model-generated sample images/test data, plus merged Canvas discovery and unsaved previews.",
   "author": {
     "name": "TechVal"
   }

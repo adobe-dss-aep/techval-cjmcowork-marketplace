@@ -137,7 +137,7 @@ business actions.
 
 ## Examples
 
-- `/techval-a2ui-canvas:product-card-generator Generate a Firefly sample product card`
+- `/techval-a2ui-canvas:product-card-generator Generate a sample product card using an available image model`
 - `/techval-a2ui-canvas:canvas-artifact-lifecycle Preview a synthetic status card`
 - "Retrieve my saved Canvas artifact and preview it without saving changes."
 - "Save this exact validated A2UI snapshot privately."

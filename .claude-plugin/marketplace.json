@@ -18,12 +18,12 @@
     {
       "name": "techval-a2ui-canvas",
       "source": "./plugins/techval-a2ui-canvas",
-      "description": "Advertised-only merged Canvas product cards with supported styling and optional Firefly samples, plus artifact authoring and confirmed creator-private persistence."
+      "description": "Advertised-only merged Canvas product cards with supported styling and optional model-generated samples, plus artifact authoring and confirmed creator-private persistence."
     },
     {
       "name": "techval-canvas-explorer",
       "source": "./plugins/techval-canvas-explorer",
-      "description": "Product cards with configurable native styling and optional Adobe Firefly sample images/test data, plus merged Canvas discovery and unsaved previews."
+      "description": "Product cards with configurable native styling and optional model-generated sample images/test data, plus merged Canvas discovery and unsaved previews."
     }
   ]
 }

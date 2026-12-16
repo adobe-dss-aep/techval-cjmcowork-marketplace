@@ -1,6 +1,6 @@
 ---
 name: product-card-generator
-description: "Explicitly generate or revise a merged Canvas product card with configurable dimensions, image placement, typography, borders, dividers, and spacing. Optionally generate a sample image through the connected Adobe Firefly MCP and use labeled test data for the first unsaved preview. Not purchases, interactive forms, or persistence."
+description: "Explicitly generate or revise a merged Canvas product card with configurable dimensions, image placement, typography, borders, dividers, and spacing. Optionally use any connected image-generation model and labeled test data for the first unsaved preview. Not purchases, interactive forms, or persistence."
 disable-model-invocation: true
 ---
 
@@ -37,7 +37,7 @@ styling alternative before substituting it.
 
 | Choice | Supported control and recommendation |
 | --- | --- |
-| First-preview mode | Offer three choices: supplied product data/image, Adobe Firefly sample image with labeled test data, or text-only. Firefly generation is opt-in, not a prerequisite. For an explicit sample request, use recommended card styling unless overridden; do not require real product details first. |
+| First-preview mode | Offer three choices: supplied product data/image, a generated sample image with labeled test data, or text-only. Any connected image-generation model is allowed; generation is opt-in, not a prerequisite. For an explicit sample request, use recommended card styling unless overridden; do not require real product details first. |
 | Product content | Name, short description, price with currency, optional category or availability text, and a trusted public HTTPS image URL with alt text. Preserve supplied facts; label synthetic samples. Never invent a price, promotion, availability, or product claim. |
 | Card dimensions | Ask for width and height in positive numeric dimensions or the layout's named size tokens. Recommend 320 x 420 for top/bottom media, 560 x 280 for left/right. Explain these are requested layout dimensions, not verified screenshot measurements. |
 | Image placement | Top, bottom, left, right, or no image. Recommend top. Ask for image width/height and fit; recommend 286 x 160 for the 320-wide card (allowing 16 padding and 1 border on each side), or 200 x 160 for horizontal cards, with `contain` to avoid cropping. |
@@ -56,21 +56,23 @@ Explicitly disclose these limitations and offer supported tokens; never invent
 fields or promise an exact font-size conversion. Semantic headings are not
 guarantees of a particular bold weight. Do not add HTML/Markdown to fake styling.
 
-If no image is supplied, offer a trusted public URL, the optional Firefly sample
+If no image is supplied, offer a trusted public URL, the optional generated sample
 path below, or a text-only card. Do not silently generate an image or invent a
 product image URL. No uploads or real answer collection. User-supplied public
 product facts are literal display data.
 
-## Optional Firefly sample-first preview
+## Optional generated-image sample-first preview
 
-1. Use this branch only when the user selects Firefly sample mode or explicitly
-   requests a Firefly-generated sample image and test card. Explain that image
+1. Use this branch only when the user selects generated sample mode or explicitly
+   requests a generated sample image and test card. Explain that image
    generation is a separate provider operation that may consume quota; this
    option does not save the card or authorize repeated generations.
-2. Discover the connected Adobe Firefly MCP's actual qualified image-generation
-   tool names and input/output schemas. Verify the provider is Adobe Firefly;
-   do not substitute another image generator or invent Firefly tool names.
-   If it is absent or access fails, report that explicitly and offer a supplied
+2. Use Coworker's available image-generation interface or any connected
+   image-generation model. Honor an explicitly selected model; otherwise use
+   an available supported generator. Discover its actual generation/result
+   interface and input/output schemas; never invent tool names or parameters.
+   No Firefly MCP or other specific provider is required. If generation is
+   unavailable or access fails, report that explicitly and offer a supplied
    public image or text-only sample. Do not request credentials or alter setup.
 3. Use only a synthetic prompt, not confidential product assets or customer
    data. Honor a supplied sample subject; otherwise recommend a fictional
@@ -136,8 +138,8 @@ product facts are literal display data.
 
 This is a schema-valid example, not real product data or an available image.
 Replace the example URL with the user's approved public asset or a compatible
-actual Firefly result from the optional branch; otherwise omit the image and
-its root child reference. For Firefly sample mode, also add its visible sample
+actual generation result from the optional branch; otherwise omit the image and
+its root child reference. For generated sample mode, also add its visible sample
 disclosure as a Text component referenced by the content column.
 
 ```json
@@ -211,6 +213,6 @@ disclosure as a Text component referenced by the content column.
 ## Examples
 
 - `/techval-canvas-explorer:product-card-generator Create a product card and let me choose its styling`
-- `/techval-canvas-explorer:product-card-generator Generate a Firefly sample image and render a first card with test data and recommended styling`
+- `/techval-canvas-explorer:product-card-generator Generate a sample image using an available model and render a first card with test data and recommended styling`
 - `/techval-canvas-explorer:product-card-generator Use a 560 x 280 card, image left, title xl, gray-300 border, and a divider above price`
 - `/techval-canvas-explorer:product-card-generator Move the image to the bottom and make the price size 2xl`

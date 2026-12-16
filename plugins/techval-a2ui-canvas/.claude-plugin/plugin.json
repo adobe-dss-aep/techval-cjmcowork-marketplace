@@ -1,7 +1,7 @@
 {
   "name": "techval-a2ui-canvas",
-  "version": "0.2.1",
-  "description": "Advertised-only merged Canvas product cards with supported styling and optional Firefly samples, plus artifact authoring and confirmed creator-private persistence.",
+  "version": "0.2.2",
+  "description": "Advertised-only merged Canvas product cards with supported styling and optional model-generated samples, plus artifact authoring and confirmed creator-private persistence.",
   "author": {
     "name": "TechVal"
   }

@@ -1,6 +1,6 @@
 ---
 name: product-card-generator
-description: "Explicitly generate or revise a product card using only advertised techval-cjmcowork artifact-manager tools and host-advertised merged Canvas support. Configure supported styling and optionally use an Adobe Firefly sample image with test data. No caller-reported catalog overrides or explorer fallback; save only after confirmation."
+description: "Explicitly generate or revise a product card using only advertised techval-cjmcowork artifact-manager tools and host-advertised merged Canvas support. Configure supported styling and optionally use any connected image-generation model with test data. No caller-reported catalog overrides or explorer fallback; save only after confirmation."
 disable-model-invocation: true
 ---
 
@@ -49,7 +49,7 @@ but unadvertised control unavailable rather than offering it as supported.
 
 | Choice | Supported values and recommendation |
 | --- | --- |
-| First preview | Supplied product/image, opt-in Adobe Firefly sample with labeled test data, or text-only. Firefly is optional. |
+| First preview | Supplied product/image, opt-in generated sample with labeled test data, or text-only. Coworker may use any connected image-generation model; no specific provider is required. |
 | Content | Name, description, price/currency, optional category or availability text, trusted public image URL and alt text. Preserve actual facts; never invent commercial claims. |
 | Card dimensions | Positive numeric width/height or `full`, `min`, `max`, `fit`, `screen`. Recommend 320 x 420 for top/bottom media or 560 x 280 for left/right. These are requested dimensions, not verified screenshot measurements. |
 | Image | Top, bottom, left, right, or none; positive integer width/height up to 1,024. Recommend top, 286 x 160 for the 320-wide card (16 padding and 1 border each side), or 200 x 160 for horizontal cards. Fit: `contain`, `cover`, `fill`, `none`, `scale-down`; recommend contain to avoid cropping. |
@@ -66,18 +66,21 @@ line-height, arbitrary CSS, hex borders/backgrounds, shadows, and gradients are
 not supported. Explain limitations and offer supported tokens; do not fake
 styling with HTML/Markdown or invent properties.
 
-## Optional Firefly sample-first preview
+## Optional generated-image sample-first preview
 
-1. Generate only after explicit selection/request for a Firefly sample.
+1. Generate only after explicit selection/request for a generated sample.
    Explain the separate provider operation may consume quota; it does not
    authorize saves, repeated generations, or variations.
    If host-advertised Canvas support is unavailable, explain that limitation
    before consuming generation quota; do not generate solely for a first-card
    render that cannot proceed unless the user separately requests the image.
-2. Discover the connected Adobe Firefly MCP's actual generation and result
-   schemas; verify that provider, never substitute another generator or invent
-   tool names. Missing tools or failed access require an explicit explanation
-   and a choice of supplied public image or text-only sample.
+2. Use Coworker's available image-generation interface or any connected
+   image-generation model. Honor an explicitly selected model; otherwise use
+   an available supported generator. Discover its actual generation/result
+   interface and schemas; never invent tool names or parameters. No Firefly
+   MCP or other specific provider is required. Missing generation tools or
+   failed access require an explicit explanation and a choice of supplied
+   public image or text-only sample.
 3. Use a synthetic prompt only, without confidential product/customer data.
    Honor a supplied sample subject; otherwise recommend a fictional unbranded
    ceramic mug, neutral studio background, no logos or embedded text.
@@ -158,6 +161,6 @@ purchase, refresh job, or provider action.
 ## Examples
 
 - `/techval-a2ui-canvas:product-card-generator Create a card and let me choose its styling`
-- `/techval-a2ui-canvas:product-card-generator Generate a Firefly sample image and render a first card with test data`
+- `/techval-a2ui-canvas:product-card-generator Generate a sample image using an available model and render a first card with test data`
 - `/techval-a2ui-canvas:product-card-generator Use a 560 x 280 card, image left, title xl, gray-300 border, and divider above price`
 - `/techval-a2ui-canvas:product-card-generator Preview changes to my saved product card without saving`
