@@ -73,29 +73,37 @@ silently switch to native forms, MCP Apps HTML, or the explorer.
    For an edit, first get the saved artifact, then pass its exact `artifactId`
    and current `revision` as `expectedRevision`. A nonzero expected revision
    requires an artifact ID.
-2. Only `https://ns.adobe.com/genui/catalogs/canvas/v1` is supported, and only
-   when the host actually advertises it through per-call
-   `_meta.a2ui.clientCapabilities["v0.9"].supportedCatalogIds`. Let the host
-   supply this metadata; never synthesize or modify it. The server's supported
-   catalog ID alone is not evidence of host support.
+2. The optional MCP embedded-resource route supports only
+   `https://ns.adobe.com/genui/catalogs/canvas/v1`. Let the host supply per-call
+   `_meta.a2ui.clientCapabilities["v0.9"].supportedCatalogIds`; never synthesize
+   or modify it. This route is distinct from Coworker's native display tool.
 3. Never pass a caller `supportedCatalogIds` argument or use
    `caller_reported_catalog` as a rendering path. Without a valid host
-   advertisement, report rendering unavailable; do not force negotiation,
-   use unadvertised catalogs, or fall back to the explorer. Quarry and
+   advertisement, do not force MCP resource negotiation, use unadvertised
+   catalogs, or fall back to the explorer. Quarry and
    chat-artifact catalog IDs are not alternatives.
-4. Check `valid`, `a2uiIncluded`, `reason`, and `capabilitySource`. With no
-   matching advertised catalog, report `catalog_not_advertised` or
-   `unsupported_catalog` and the text-only result, not visual success.
-5. Only when `a2uiIncluded:true` and `capabilitySource:"request_metadata"`
-   confirm host-advertised support, let the host process the embedded `application/a2ui+json`
-   resource: a JSON array of `v0.9` `createSurface`, `updateComponents`, and
-   `updateDataModel` messages. Pasting JSON in chat is not rendering.
-   An unexpected caller-reported result must be reported as a mismatch, not
-   accepted as an approved visual preview.
+4. Require `valid:true` and no tool error. Check `reason`, `capabilitySource`
+   and `nativeDisplay.status`. Stop on explicit incompatible/malformed metadata
+   or a blocked handoff; do not bypass it. `catalog_not_advertised` means no
+   embedded resource, not that the separately advertised native tool is absent.
+5. For Coworker display, explain that a native artifact is retained in chat
+   history, separately from MCP/MongoDB saving. Do not submit when strictly
+   unsaved output is required. Discover native `add_artifact`/`update_artifact`
+   and load Coworker's `visual-artifacts` skill. On requested display, call
+   `add_artifact` with `nativeDisplay.arguments` when status is
+   `requires_host_tool`. Older MCP versions: use normalized
+   `preview.design.components`, its title, `display_mode:"inline"` and literal
+   `text_fallback`. The native tool validates its actual session catalog;
+   never supply guessed catalog IDs, MCP envelopes or `source_tool_call_id`.
+   Merely receiving an MCP resource or pasting JSON does not deliver a card.
+   Report missing tools and native errors explicitly. Retain the returned native
+   ID separately from the manager draft UUID; revalidate/preview edits, then
+   use native `update_artifact` for requested display revisions.
 6. Preserve verification fields. Resource emission does not prove visible
    layout, catalog compatibility, or image loading. Report observed rendering
    and image failures separately; leave unobserved results unverified.
-   `saved:false` means preview never persisted the artifact.
+   `saved:false` means no MCP snapshot was saved, not that native chat history
+   has no artifact. Native submission success is not a verified screenshot.
 
 ## Save only after explicit confirmation
 

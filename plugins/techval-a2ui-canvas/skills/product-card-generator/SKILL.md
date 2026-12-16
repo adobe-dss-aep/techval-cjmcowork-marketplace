@@ -1,6 +1,6 @@
 ---
 name: product-card-generator
-description: "Explicitly generate or revise a product card using only advertised techval-cjmcowork artifact-manager tools and host-advertised merged Canvas support. Configure supported styling and optionally use any connected image-generation model with test data. No caller-reported catalog overrides or explorer fallback; save only after confirmation."
+description: "Explicitly generate or revise a product card using advertised artifact-manager validation and Coworker's native add_artifact/update_artifact display. Disclose chat retention; separate MongoDB saving needs confirmation. Configure supported styling and optional model-generated test images. No catalog overrides or explorer fallback."
 disable-model-invocation: true
 ---
 
@@ -8,7 +8,8 @@ disable-model-invocation: true
 
 Use the supported artifact-manager workflow, not the experimental explorer.
 Both target `https://ns.adobe.com/genui/catalogs/canvas/v1`, but this skill uses
-only manager tools and its exact validated display-only design contract.
+manager tools and its exact validated display-only design contract, followed
+by Coworker's native display tool.
 The catalog identifier in this skill is not evidence that the host advertises
 it. Never select an unadvertised catalog or supply a catalog-support override.
 
@@ -31,12 +32,19 @@ it. Never select an unadvertised catalog or supply a catalog-support override.
    negotiation. Storage is needed only for saves/get/list, not preview.
    Do not enable flags, edit manifests, request credentials, or claim local
    validation proves the deployed host renders the card.
-4. Rendering requires the host itself to advertise the supported merged Canvas
-   catalog through its actual per-call A2UI metadata. Do not construct or
-   modify that metadata, infer support from the server's catalog ID, or pass a
-   `supportedCatalogIds` argument. If the host's advertisement is unavailable
-   or incompatible, report that rendering is unavailable; validation or a
-   clearly labeled text-only result is not a rendered card.
+4. Discover Coworker's native `add_artifact` and `update_artifact` tools and
+   load its `visual-artifacts` skill before display. The native tool validates
+   the actual session catalog. An external MCP resource does not itself create
+   a visible Coworker artifact. Never invent host metadata/catalog support or
+   pass `supportedCatalogIds`. Missing per-call MCP metadata is not evidence
+   that the separately advertised native display tool is unavailable.
+   Explicit incompatible/malformed metadata must not be bypassed.
+5. Explain that native display retains an artifact in Coworker chat history,
+   separately from this MCP's opt-in MongoDB snapshots. A request to show/render
+   permits chat display after that disclosure, not a manager save. If the user
+   requires strictly unsaved output, do not call native display; offer validation
+   and text only. If native tools/catalog are unavailable, explain this before
+   consuming image-generation quota.
 
 ## Collect an editable card specification
 
@@ -129,23 +137,32 @@ styling with HTML/Markdown or invent properties.
    draft; retain `artifactId` and `expectedRevision`. For draft revisions,
    preserve those values. For a saved edit, get the artifact first and pass
    its ID/current revision as `expectedRevision`.
-6. Use only the supported merged Canvas catalog actually advertised by the
-   host in `_meta.a2ui.clientCapabilities["v0.9"].supportedCatalogIds`.
-   Let the host supply its metadata; never synthesize it, pass caller
-   `supportedCatalogIds`, or use a force/unnegotiated switch. Missing, empty,
-   incompatible, or malformed advertisements must not be bypassed.
-7. Check `valid`, `a2uiIncluded`, `reason`, `capabilitySource`, and verification
-   fields. Text fallback and `isError:true` are not visual success. Let the host
-   process the embedded `application/a2ui+json` resource's v0.9 createSurface,
-   updateComponents, and updateDataModel messages; pasted JSON is not rendering.
-   Accept visual delivery only when `a2uiIncluded:true` and
-   `capabilitySource:"request_metadata"` confirm the host-advertised route.
-   An unexpected `caller_reported_catalog` result is not acceptable support:
-   report the mismatch and do not treat its resource as an approved preview.
-8. Report requested styling and observed layout, clipping, legibility, theme
+6. Require `valid:true` and no tool error. Preserve actual MCP metadata and
+   check `reason`, `capabilitySource` and `nativeDisplay.status`; never fabricate
+   metadata or pass caller catalog overrides. Stop on explicitly incompatible
+   or malformed metadata or a blocked handoff. An attached resource or
+   `a2uiIncluded:true` proves neither native delivery nor visual success.
+7. For requested Coworker display, call the discovered native `add_artifact`
+   with the exact returned `nativeDisplay.arguments` when its status is
+   `requires_host_tool`. On older MCP versions without that field, pass
+   `components: preview.design.components`, `title: preview.design.title`,
+   `display_mode:"inline"` and a literal `text_fallback` summarizing the card.
+   Use the normalized preview, not raw input, MCP messages, `source_tool_call_id`,
+   or a guessed catalog ID. Load `visual-artifacts` and let the native tool
+   validate the session catalog. Missing MCP metadata/`catalog_not_advertised`
+   does not block this separately validated native route.
+   If the native call fails or is unavailable, report it explicitly; do not
+   end with a styling table and call the card displayed.
+8. Retain the native artifact ID separately from the manager draft UUID.
+   For requested revisions, revalidate/preview then use native `update_artifact`
+   with that native ID and the normalized components according to its schema;
+   never use the manager UUID or create duplicates after an uncertain result.
+9. Report requested styling and observed layout, clipping, legibility, theme
    contrast, and image loading. Leave unobserved behavior unverified.
    A valid design or emitted resource does not prove actual dimensions,
-   catalog compatibility, or visible rendering. Preview remains `saved:false`.
+   catalog compatibility, or visible rendering. Say "native display submitted"
+   only after native success; do not claim screenshot verification.
+   `saved:false` describes MCP storage, not absence from Coworker chat history.
 
 ## Save or retrieve only when requested
 

@@ -1,6 +1,6 @@
 {
   "name": "techval-canvas-explorer",
-  "version": "0.2.2",
+  "version": "0.2.3",
   "description": "Product cards with configurable native styling and optional model-generated sample images/test data, plus merged Canvas discovery and unsaved previews.",
   "author": {
     "name": "TechVal"

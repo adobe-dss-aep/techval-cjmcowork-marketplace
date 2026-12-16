@@ -176,12 +176,27 @@ preview-safe `valid`. Report normalizations such as disabled controls, disabled
 table export, and selection set to `none`. Functions are documentation only;
 there is no explorer save or execution tool.
 
-Both use `https://ns.adobe.com/genui/catalogs/canvas/v1` and embedded
+Both optionally use `https://ns.adobe.com/genui/catalogs/canvas/v1` and embedded
 `application/a2ui+json` resources with `v0.9` message arrays, not MCP Apps HTML.
 Actual per-call host catalog metadata overrides caller-reported lists; missing
-or incompatible support produces explicit text-only output. Never invent
+or incompatible support produces explicit text-only MCP output. Never invent
 catalog support or force an unnegotiated preview. Resource emission does not
 verify visible rendering or image loading.
+
+For Adobe CX Coworker, both plugins' version `0.2.3` skills explicitly use
+native `add_artifact` after validation/preview and `update_artifact` for
+requested display revisions. An attached external MCP resource alone does
+not create the visible chat artifact. Load Coworker's `visual-artifacts`
+skill and use `nativeDisplay.arguments`; older MCP versions can use the
+normalized preview components/title, literal text fallback and inline mode.
+Native display validates the actual session catalog independently; absent
+per-call MCP metadata does not mean that native display is unavailable.
+Explicit incompatible/malformed metadata and invalid designs remain blocked.
+Native display retains artifacts in Coworker chat history; disclose this and
+offer validation/text only when strictly unsaved output is required.
+It does not authorize our separate MongoDB save. Keep native artifact IDs
+separate from MCP draft UUIDs. Report native errors and unobserved rendering
+honestly; never replace the requested card with a styling table and claim success.
 
 The current sibling MCP's artifact manager replaces `show_weather_a2ui` and
 removes `tryUnnegotiatedCatalog`. The existing weather experiment below targets
@@ -208,11 +223,12 @@ support is added. Both supported A2UI skills call only currently advertised
 manager tools and use only the live capabilities schema. Styling from a local
 extension is unavailable until advertised by the connected server.
 
-Rendering requires actual host-advertised merged Canvas support through per-call
-A2UI metadata. These skills never supply `supportedCatalogIds` arguments,
+The optional embedded-resource route requires actual host-advertised merged
+Canvas support through per-call A2UI metadata. These skills never supply `supportedCatalogIds` arguments,
 synthesize host metadata, accept caller-reported catalog support, or fall back
-to explorer tools. Missing/incompatible/malformed advertisements mean rendering
-is unavailable; validation or text-only output is not visual success. The
+to explorer tools. Missing metadata permits the separately advertised native
+route above; explicit incompatible/malformed metadata must not be bypassed.
+Validation or text-only output is not visual success. The MCP resource
 catalog is the supported merged Canvas ID above, not an unadvertised,
 standalone Quarry, or chat-artifact catalog.
 

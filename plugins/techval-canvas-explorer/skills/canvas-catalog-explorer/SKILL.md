@@ -89,12 +89,23 @@ flags or host configuration, request credentials, or silently substitute tools.
 3. If metadata is absent and the host exposes a real catalog list, pass that
    actual list as `supportedCatalogIds` and label caller-reported support
    honestly. Never fabricate a list or substitute Quarry/chat-artifact IDs.
-4. Check `valid`, `normalizations`, `a2uiIncluded`, `reason`, and
-   `capabilitySource`. No matching catalog means text only, not a successful
-   visual preview. Preserve `saved:false` and `actionsEnabled:false`.
-5. When included, let the host process the embedded `application/a2ui+json`
-   resource containing a JSON array of `v0.9` `createSurface` and
-   `updateComponents` messages. This is not MCP Apps HTML or a chat code fence.
+4. Check `valid`, `normalizations`, `a2uiIncluded`, `reason`,
+   `capabilitySource` and `nativeDisplay.status`. Invalid designs or explicit
+   incompatible/malformed metadata must not be bypassed. Preserve `saved:false`
+   and `actionsEnabled:false`. Missing per-call MCP metadata does not establish
+   that the separately advertised native Coworker display tool is unavailable.
+5. Coworker native display needs a separate `add_artifact` call, not merely an
+   embedded MCP resource. Discover native display tools and load
+   `visual-artifacts`. Explain chat-history retention first; if strictly
+   unsaved output is required, do not submit and offer validation/text only.
+   For requested display, use `nativeDisplay.arguments` when status is
+   `requires_host_tool`. On older MCPs, use normalized
+   `preview.design.components`, its title, `display_mode:"inline"` and a
+   literal `text_fallback`. Never send pre-normalization controls, a guessed
+   catalog ID, MCP envelopes or `source_tool_call_id`; the native tool validates
+   its actual session catalog. Stop on a blocked handoff and report native
+   errors/missing tools. Keep the native artifact ID for `update_artifact`
+   revisions; native submission does not save to our MongoDB store.
 6. Verify what is actually visible: layout, disabled controls, static content,
    and any images. Resource emission and local schema validation do not
    establish host rendering or catalog compatibility. Keep verification flags
