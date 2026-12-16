@@ -1,6 +1,6 @@
 ---
 name: ajo-cja-chart-cards
-description: "Build dashboard-style AJO CJA chart cards with reporting titles, KPI summaries, native CJA charts and data context. Use Coworker's existing CJA connector and the verified AJO-enabled data view for the active org/sandbox. Configure card styling; no MCP saves or CJA resource mutations."
+description: "Build dashboard-style AJO CJA chart cards with reporting titles, real KPIs, native CJA charts and verified org/sandbox data-view context. Use Coworker's CJA connector. Configure styling and use canvas-design-lifecycle for explicitly confirmed MongoDB snapshots; no CJA resource mutations."
 disable-model-invocation: true
 ---
 
@@ -226,7 +226,15 @@ This skill adds no CJA tools or credentials to the TechVal MCP. Its generic
 Explorer still permits only synthetic actionless previews from its existing
 allowlist; charts remain discovery-only there. Native CJA reporting/display is
 independently authorized by Coworker's connector and current session catalog.
-No MCP/MongoDB writes, CJA resource mutations or image generation are requested.
+Rendering alone requests no MCP/MongoDB writes, CJA resource mutations or image
+generation. For a separate explicit save/retrieve request, use
+[canvas-design-lifecycle](../canvas-design-lifecycle/SKILL.md). Native CJA cards
+have a bounded, separately advertised MongoDB storage contract; preserve
+supported inline spec/data and provenance, validate before confirmation, and
+explain any unsupported descriptor rather than silently losing chart content.
+Explicitly confirm aggregate CJA data retention before saving. Retrieving a
+snapshot does not refresh CJA data or establish current access; recheck context
+before display and keep snapshot IDs/revisions separate from native IDs.
 
 ## Acceptance checks in CX Coworker
 

@@ -1,6 +1,6 @@
 ---
 name: canvas-catalog-explorer
-description: "Explicitly discover the extended merged Canvas catalog and render synthetic actionless compositions through explorer validation/preview followed by native Coworker add_artifact/update_artifact. Use live preview-safe components; disclose chat retention. For reporting-dashboard cards use ajo-cja-chart-cards. No function execution or MCP saving."
+description: "Explicitly discover the extended merged Canvas catalog and render synthetic actionless compositions through explorer validation/preview and native Coworker add/update. Disclose chat retention. Use canvas-design-lifecycle for confirmed MongoDB snapshots and ajo-cja-chart-cards for reporting cards. No function execution."
 disable-model-invocation: true
 ---
 
@@ -107,9 +107,12 @@ replaced with the artifact-manager workflow.
    permission to preview. Report issues and disclosed `normalizations`.
    Correct unsupported properties explicitly, then validate again; never
    silently strip fields or describe a changed design as unchanged.
-7. Preview only a `valid:true` normalized design. There is no explorer save
-   or function-execution tool. Do not call the artifact-manager save tool to
-   persist an explorer design; its narrower contract is a separate workflow.
+7. Preview only a `valid:true` normalized design. Preview never saves.
+   For an explicit MongoDB snapshot request, use
+   [canvas-design-lifecycle](../canvas-design-lifecycle/SKILL.md) and the
+   separate validate_saved_design/save/get/saved_list tools with exact-content
+   confirmation. Do not substitute the narrower artifact-manager save tool.
+   There is no function-execution tool.
 
 ## Negotiate, preview, and observe
 

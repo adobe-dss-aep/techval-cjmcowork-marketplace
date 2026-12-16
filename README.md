@@ -13,10 +13,12 @@ artifacts, and experimental catalog exploration:
 - `techval-a2ui-canvas`: six artifact-manager tools for display-only Canvas
   designs, styled product cards with optional generated-image samples, validation,
   preview, and explicitly confirmed creator-private saves.
-- `techval-canvas-explorer`: five independent explorer tools for component and
+- `techval-canvas-explorer`: nine independent explorer tools for component and
   function schema discovery, validation, and native Coworker actionless previews
   using the extended preview-safe subset, plus AJO CJA reporting-dashboard cards through
   Coworker's existing CJA connector and its AJO-enabled org/sandbox data view.
+  Explicitly confirmed creator-private MongoDB snapshots support synthetic
+  designs and bounded native chart cards; preview never auto-saves.
 
 No plugin configures an MCP connection, runs the MCP server, or grants
 access to Adobe or Azure Maps services. Connect the approved MCP separately
@@ -56,6 +58,7 @@ plugins/
     skills/
       ajo-cja-chart-cards/SKILL.md
       canvas-catalog-explorer/SKILL.md
+      canvas-design-lifecycle/SKILL.md
 ```
 
 Skills belong in `plugins/<plugin-name>/skills/<skill-name>/SKILL.md`,
@@ -155,7 +158,8 @@ invocation; the other skills can be selected automatically.
 | [canvas-artifact-lifecycle](plugins/techval-a2ui-canvas/skills/canvas-artifact-lifecycle/SKILL.md) | `techval_a2ui_manager_capabilities`, `techval_a2ui_manager_validate`, `techval_a2ui_manager_preview`, `techval_a2ui_manager_save`, `techval_a2ui_manager_get`, `techval_a2ui_manager_list` | Display-only merged Canvas subset; confirmed creator-private snapshot persistence, optimistic revisions, no provider execution. |
 | [supported product-card-generator](plugins/techval-a2ui-canvas/skills/product-card-generator/SKILL.md) | `techval_a2ui_manager_capabilities`, `techval_a2ui_manager_validate`, `techval_a2ui_manager_preview`, `techval_a2ui_manager_save`, `techval_a2ui_manager_get`, `techval_a2ui_manager_list`; optional available image-generation interface | Manual-only supported merged Canvas card styling and generated-image/test-data samples; unsaved preview, persistence only after explicit confirmation. |
 | [ajo-cja-chart-cards](plugins/techval-canvas-explorer/skills/ajo-cja-chart-cards/SKILL.md) | Existing Coworker CJA connector discovery/metadata/aggregate-report tools and native `add_artifact`/`update_artifact`, discovered by schema | Manual-only dashboard-style cards with native CJA charts, report-backed KPIs and context from the verified AJO-enabled org/sandbox data view; no new MCP provider, resource mutations or project saves. |
-| [canvas-catalog-explorer](plugins/techval-canvas-explorer/skills/canvas-catalog-explorer/SKILL.md) | `techval_a2ui_explorer_capabilities`, `techval_a2ui_explorer_list`, `techval_a2ui_explorer_schema`, `techval_a2ui_explorer_validate`, `techval_a2ui_explorer_preview` | Manual-only schema discovery and synthetic actionless previews; disabled controls, no saves or function execution. |
+| [canvas-catalog-explorer](plugins/techval-canvas-explorer/skills/canvas-catalog-explorer/SKILL.md) | `techval_a2ui_explorer_capabilities`, `techval_a2ui_explorer_list`, `techval_a2ui_explorer_schema`, `techval_a2ui_explorer_validate`, `techval_a2ui_explorer_preview` | Manual-only discovery/actionless preview; disabled controls, separate confirmed saves, no function execution. |
+| [canvas-design-lifecycle](plugins/techval-canvas-explorer/skills/canvas-design-lifecycle/SKILL.md) | `techval_a2ui_explorer_capabilities`, `techval_a2ui_explorer_validate_saved_design`, `techval_a2ui_explorer_save`, `techval_a2ui_explorer_get`, `techval_a2ui_explorer_saved_list` | Explicitly confirmed creator-private MongoDB snapshots; synthetic or bounded native CJA cards, separate from native chat retention and A2UI manager storage. |
 
 ### Merged Canvas artifacts and explorer
 
@@ -175,9 +179,46 @@ inspects full local schemas, and validates before previewing synthetic content.
 Discovery is broader than preview support: `catalogValid` alone does not imply
 preview-safe `valid`. Report normalizations such as disabled controls, disabled
 table export, and selection set to `none`. Functions are documentation only;
-there is no explorer save or execution tool.
+there is no function-execution tool. MongoDB snapshots use the separate
+confirmed lifecycle below, not catalog list or preview.
 
-Explorer plugin `0.2.6` follows the working supported-plugin native display
+### Canvas design MongoDB lifecycle
+
+Explorer plugin `0.2.7` adds
+[canvas-design-lifecycle](plugins/techval-canvas-explorer/skills/canvas-design-lifecycle/SKILL.md).
+It requires the corresponding deployed MCP snapshot tools and configured
+MongoDB; plugin installation alone does not enable storage. The existing
+supported A2UI manager lifecycle remains unchanged.
+
+```text
+/techval-canvas-explorer:canvas-design-lifecycle Save this exact design after confirming its contents
+/techval-canvas-explorer:canvas-design-lifecycle List my saved designs
+```
+
+Synthetic Explorer designs use their existing normalized contract. Native CJA
+cards use the advertised `kind:"cja_chart_card"` snapshot schema, one static
+CjaVisualization with supported inline spec/data, and caller-reported
+`context:{imsOrgId,sandboxName,dataViewId,period,timezone}`. Arbitrary descriptors,
+aiaViz/_resolvedData, transforms/expressions, remote data sources and actions
+are unsupported; disclose validation failures, never silently strip them.
+Saved provenance is not proof of CJA access/AJO enablement or current data.
+
+Show exact normalized contents, explicitly confirm MongoDB retention including
+CJA rows/KPIs, then save with a fixed UUID and expected revision. Get/list
+creator-private records, retain current revisions for edits, and reconcile
+uncertain saves with the same ID before an exact retry. Native IDs are separate.
+Restore does not query CJA or display automatically; check current context/access
+before native CJA display. New report data needs an authorized connector read
+and separate confirmation before overwriting a snapshot.
+
+The MCP reuses the existing form/A2UI MongoClient and TLS/X.509 configuration
+with a separate `a2ui_explorer_artifacts` collection, majority writes, bounded
+operations and optimistic revisions. Configured storage/index privileges are
+required; no credentials, database/owner selection or administration belongs
+in skill calls. Stage with storage disabled still reports unavailable. This
+feature requires a reviewed MCP Stage/production rollout plus plugin refresh.
+
+Explorer plugin `0.2.7` follows the working supported-plugin native display
 sequence while using its broader live `previewTypes`, not the manager's five
 component types. The current snapshot has 114 component schemas, 93 function
 entries, and 39 previewable types; query live capabilities rather than assuming
@@ -210,7 +251,7 @@ catalog support or force an unnegotiated preview. Resource emission does not
 verify visible rendering or image loading.
 
 For Adobe CX Coworker, both plugins' skills (supported Canvas `0.2.3`,
-Explorer `0.2.6`) explicitly use
+Explorer `0.2.7`) explicitly use
 native `add_artifact` after MCP validation/preview for synthetic designs and `update_artifact` for
 requested display revisions. An attached external MCP resource alone does
 not create the visible chat artifact. Load Coworker's `visual-artifacts`
@@ -299,7 +340,7 @@ observation; schema validation does not verify a visible card.
 
 ### ajo-cja-chart-cards
 
-Explorer `0.2.6` names its reporting-card skill exactly
+Explorer `0.2.7` names its reporting-card skill exactly
 [ajo-cja-chart-cards](plugins/techval-canvas-explorer/skills/ajo-cja-chart-cards/SKILL.md)
 in the skill directory, frontmatter, heading, routing links and invocation.
 It replaces the Explorer `product-card-generator` and interim `cja-chart-preview`
@@ -311,7 +352,7 @@ product-card skill above is unchanged and belongs to a different plugin.
 /techval-canvas-explorer:ajo-cja-chart-cards Show a daily-trend card with a report-backed KPI and a top-10 journey comparison card
 ```
 
-Update/refresh the installed Explorer plugin to `0.2.6` and start a new
+Update/refresh the installed Explorer plugin to `0.2.7` and start a new
 Coworker session after publication. If the Explorer still offers "Product Card
 Generator", its installed/discovered skill set is stale; a server image rollout
 alone does not update plugin names. Do not confuse it with the unchanged
@@ -328,7 +369,8 @@ It discovers real metric/dimension IDs and offers a small trend/comparison
 test with editable reporting dates, timezone and chart choices. Every report
 stays pinned to the verified context/view. Queries are bounded aggregate reads;
 there are no project/data-view/connection writes, profile exports, schedules,
-MCP saves or image generation. Chat retention is disclosed before report reads.
+automatic MCP saves or image generation. Explicitly confirmed bounded snapshots
+use canvas-design-lifecycle separately. Chat retention is disclosed before report reads.
 Empty, suppressed, partial and failed reports are reported without fake data.
 
 Cards use configurable titles, dimensions, typography, border/background,
@@ -549,7 +591,7 @@ Manifest validation does not exercise live authentication, storage, or UI:
     display route; explicit incompatible/malformed metadata stays blocked.
     Require successful native submission for delivery; actual visible rendering
     remains a separate observation.
-23. Update Explorer to `0.2.6` and refresh discovery in a new host session.
+23. Update Explorer to `0.2.7` and refresh discovery in a new host session.
     Expect `ajo-cja-chart-cards`, not either old Explorer skill name.
     Resolve the verified AJO-enabled org/sandbox data view, select compatible
     metrics/dimensions, and render dashboard-style cards with a native CJA

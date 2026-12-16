@@ -23,7 +23,7 @@
     {
       "name": "techval-canvas-explorer",
       "source": "./plugins/techval-canvas-explorer",
-      "description": "ajo-cja-chart-cards: configurable reporting-dashboard cards with native CJA charts and report-backed KPI data from the verified AJO-enabled org/sandbox data view, plus extended Canvas discovery. No MCP saves or CJA resource mutations."
+      "description": "AJO CJA reporting cards and extended Canvas discovery with native display, plus explicitly confirmed creator-private MongoDB snapshots of synthetic designs and bounded chart cards. Existing CJA connector; no CJA resource mutations."
     }
   ]
 }
