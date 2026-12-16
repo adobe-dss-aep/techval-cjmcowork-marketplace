@@ -13,7 +13,17 @@
     {
       "name": "techval-weather",
       "source": "./plugins/techval-weather",
-      "description": "Weather discovery and visual current-weather/five-day forecast cards with colored icons."
+      "description": "Weather discovery, native-form cards with colored icons, and a separate experimental A2UI display."
+    },
+    {
+      "name": "techval-a2ui-canvas",
+      "source": "./plugins/techval-a2ui-canvas",
+      "description": "Merged Canvas A2UI artifact authoring, validation, preview, and explicitly confirmed creator-private persistence."
+    },
+    {
+      "name": "techval-canvas-explorer",
+      "source": "./plugins/techval-canvas-explorer",
+      "description": "Product cards with configurable native styling and optional Adobe Firefly sample images/test data, plus merged Canvas discovery and unsaved previews."
     }
   ]
 }

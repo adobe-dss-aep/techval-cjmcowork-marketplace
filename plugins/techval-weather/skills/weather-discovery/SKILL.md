@@ -8,6 +8,8 @@ description: "Find locations and retrieve current weather, historical actuals, 1
 For a visual current-conditions and five-day forecast display for one location,
 use [current-weather-card](../current-weather-card/SKILL.md), which combines
 these weather reads with the forms preview tool and colored weather icons.
+Only when the user explicitly requests an A2UI experiment, use the separate
+manual-only [weather-a2ui](../weather-a2ui/SKILL.md) workflow.
 
 ## Prerequisites
 

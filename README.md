@@ -3,14 +3,20 @@
 Claude Code plugin marketplace for skills supporting the sibling
 `techval-cjmcowork-mcp` project.
 
-Two plugins provide seven workflow skills covering 17 standard MCP tools:
+Four plugins provide workflow skills for forms, weather, merged Canvas A2UI
+artifacts, and experimental catalog exploration:
 
 - `techval-forms`: all five skills from the former `cjmcowork` plugin, including
   identity diagnostics and Adobe reads alongside the form workflows.
 - `techval-weather`: weather discovery across five Azure Maps tools, plus a
-  current-weather/five-day forecast card using weather and forms tools together.
+  native-form weather card and a separate experimental A2UI weather display.
+- `techval-a2ui-canvas`: six artifact-manager tools for display-only Canvas
+  designs, validation, preview, and explicitly confirmed creator-private saves.
+- `techval-canvas-explorer`: five independent explorer tools for component and
+  function schema discovery, validation, and unsaved actionless previews,
+  including a configurable product card generator.
 
-Neither plugin configures an MCP connection, runs the MCP server, or grants
+No plugin configures an MCP connection, runs the MCP server, or grants
 access to Adobe or Azure Maps services. Connect the approved MCP separately
 using your host's credential provider; never put tokens or keys in chat.
 
@@ -35,6 +41,18 @@ plugins/
     skills/
       weather-discovery/SKILL.md
       current-weather-card/SKILL.md
+      weather-a2ui/SKILL.md
+  techval-a2ui-canvas/
+    .claude-plugin/
+      plugin.json
+    skills/
+      canvas-artifact-lifecycle/SKILL.md
+  techval-canvas-explorer/
+    .claude-plugin/
+      plugin.json
+    skills/
+      product-card-generator/SKILL.md
+      canvas-catalog-explorer/SKILL.md
 ```
 
 Skills belong in `plugins/<plugin-name>/skills/<skill-name>/SKILL.md`,
@@ -48,6 +66,8 @@ With Claude Code installed, run from this repository in PowerShell:
 claude plugin validate .
 claude plugin validate '.\plugins\techval-forms'
 claude plugin validate '.\plugins\techval-weather'
+claude plugin validate '.\plugins\techval-a2ui-canvas'
+claude plugin validate '.\plugins\techval-canvas-explorer'
 ```
 
 ## Install from GitHub
@@ -58,6 +78,8 @@ In an interactive Claude Code session:
 /plugin marketplace add adobe-dss-aep/techval-cjmcowork-marketplace
 /plugin install techval-forms@techval-cjmcowork-marketplace
 /plugin install techval-weather@techval-cjmcowork-marketplace
+/plugin install techval-a2ui-canvas@techval-cjmcowork-marketplace
+/plugin install techval-canvas-explorer@techval-cjmcowork-marketplace
 ```
 
 For a private repository, authenticate with GitHub through your approved local
@@ -72,13 +94,15 @@ its plugin:
 /plugin marketplace add "C:\Users\phjohnso\OneDrive - Adobe\azfiles\vscode\techval-cjmcowork-marketplace"
 /plugin install techval-forms@techval-cjmcowork-marketplace
 /plugin install techval-weather@techval-cjmcowork-marketplace
+/plugin install techval-a2ui-canvas@techval-cjmcowork-marketplace
+/plugin install techval-canvas-explorer@techval-cjmcowork-marketplace
 ```
 
 Restart Claude Code after installation. For local development without installing
 the marketplace, launch the following from this repository:
 
 ```powershell
-claude --plugin-dir '.\plugins\techval-forms' --plugin-dir '.\plugins\techval-weather'
+claude --plugin-dir '.\plugins\techval-forms' --plugin-dir '.\plugins\techval-weather' --plugin-dir '.\plugins\techval-a2ui-canvas' --plugin-dir '.\plugins\techval-canvas-explorer'
 ```
 
 These instructions target Claude Code; compatibility with other Claude hosts
@@ -111,9 +135,9 @@ C:\Users\phjohnso\OneDrive - Adobe\azfiles\vscode\techval-cjmcowork-mcp
 
 ## Skills and tool coverage
 
-Invoke a forms skill with `/techval-forms:<skill-name>` or a weather skill with
-`/techval-weather:<skill-name>`. All except the experimental test can also be
-selected automatically from their descriptions.
+Invoke skills with `/<plugin-name>:<skill-name>`. The native-form test,
+legacy weather A2UI experiment, product card generator, and Canvas catalog explorer require manual
+invocation; the other skills can be selected automatically.
 
 | Skill | MCP tools | Boundary |
 | --- | --- | --- |
@@ -124,6 +148,111 @@ selected automatically from their descriptions.
 | [native-form-test](plugins/techval-forms/skills/native-form-test/SKILL.md) | `show_native_form_test` | Manual invocation only; synthetic, echo-only experiment. |
 | [weather-discovery](plugins/techval-weather/skills/weather-discovery/SKILL.md) | `search_location`, `get_current_weather`, `get_historical_weather_actuals`, `get_n_day_forecast`, `get_region_weather` | Subscription-backed reads; provider units/dates, regional sampling limitations, and partial failures preserved. |
 | [current-weather-card](plugins/techval-weather/skills/current-weather-card/SKILL.md) | `search_location`, `get_current_weather`, `get_n_day_forecast`, `techval_form_manager_capabilities`, `techval_form_manager_validate`, `techval_form_manager_preview` | Standard form fields plus host image assets; one location, current conditions and five forecast days, no save. |
+| [weather-a2ui](plugins/techval-weather/skills/weather-a2ui/SKILL.md) | `search_location`, `get_current_weather`, `get_n_day_forecast`, `show_weather_a2ui` | Manual-only, catalog-specific A2UI experiment; separate from native forms, no save. |
+| [canvas-artifact-lifecycle](plugins/techval-a2ui-canvas/skills/canvas-artifact-lifecycle/SKILL.md) | `techval_a2ui_manager_capabilities`, `techval_a2ui_manager_validate`, `techval_a2ui_manager_preview`, `techval_a2ui_manager_save`, `techval_a2ui_manager_get`, `techval_a2ui_manager_list` | Display-only merged Canvas subset; confirmed creator-private snapshot persistence, optimistic revisions, no provider execution. |
+| [product-card-generator](plugins/techval-canvas-explorer/skills/product-card-generator/SKILL.md) | `techval_a2ui_explorer_capabilities`, `techval_a2ui_explorer_list`, `techval_a2ui_explorer_schema`, `techval_a2ui_explorer_validate`, `techval_a2ui_explorer_preview`; optional connected Adobe Firefly generation/result tools, discovered by schema | Manual-only configurable card styling; opt-in Firefly sample image and labeled test data for first preview, no purchases or saves. |
+| [canvas-catalog-explorer](plugins/techval-canvas-explorer/skills/canvas-catalog-explorer/SKILL.md) | `techval_a2ui_explorer_capabilities`, `techval_a2ui_explorer_list`, `techval_a2ui_explorer_schema`, `techval_a2ui_explorer_validate`, `techval_a2ui_explorer_preview` | Manual-only schema discovery and synthetic actionless previews; disabled controls, no saves or function execution. |
+
+### Merged Canvas artifacts and explorer
+
+```text
+/techval-a2ui-canvas:canvas-artifact-lifecycle Preview a synthetic status card
+/techval-canvas-explorer:canvas-catalog-explorer Inspect TextField and preview a disabled synthetic example
+```
+
+The artifact skill reads the manager's exact design schema, composes the
+supported `Text`, `Image`, `Row`, and `Column` subset, validates, and previews.
+Saving requires explicit approval of the exact normalized design and configured
+creator-private storage. Updates retain the artifact ID/current revision;
+uncertain saves reconcile the original ID before an identical retry.
+
+The independent explorer reads capabilities, browses components/functions,
+inspects full local schemas, and validates before previewing synthetic content.
+Discovery is broader than preview support: `catalogValid` alone does not imply
+preview-safe `valid`. Report normalizations such as disabled controls, disabled
+table export, and selection set to `none`. Functions are documentation only;
+there is no explorer save or execution tool.
+
+Both use `https://ns.adobe.com/genui/catalogs/canvas/v1` and embedded
+`application/a2ui+json` resources with `v0.9` message arrays, not MCP Apps HTML.
+Actual per-call host catalog metadata overrides caller-reported lists; missing
+or incompatible support produces explicit text-only output. Never invent
+catalog support or force an unnegotiated preview. Resource emission does not
+verify visible rendering or image loading.
+
+The current sibling MCP's artifact manager replaces `show_weather_a2ui` and
+removes `tryUnnegotiatedCatalog`. The existing weather experiment below targets
+the legacy presenter and remains unchanged; on a manager-based deployment, use
+the new artifact skill with a `design` instead of the legacy `weather` input.
+Neither new plugin requires the other plugin to be installed.
+
+### Product card generator
+
+```text
+/techval-canvas-explorer:product-card-generator Create a product card and let me choose its styling
+/techval-canvas-explorer:product-card-generator Use a 560 x 280 card with image left and a divider above price
+/techval-canvas-explorer:product-card-generator Generate a Firefly sample image and render a first card with test data
+```
+
+The generator collects product facts and editable styling choices: card and image
+dimensions, top/bottom/left/right/no-image placement, fit, typography per text
+role, borders, dividers, spacing, alignment, background, and overflow. It offers
+defaults but honors user overrides, validates the complete design, and emits an
+unsaved preview. Revisions preserve facts and stable component IDs.
+
+For the first preview, users may choose supplied content, a text-only sample,
+or an Adobe Firefly-generated sample image with visibly labeled test data.
+Firefly is optional and requires a separately approved connected Firefly MCP.
+The skill discovers its actual generation/result schemas, requests one synthetic
+image after opt-in, obtains a compatible credential-free HTTPS result, then
+validates and previews the card with recommended or user-selected styling.
+It reuses that image for styling revisions instead of repeatedly generating.
+Unavailable Firefly tools, failed jobs, and incompatible image delivery are
+explicit limitations, not permission to substitute another provider or invent
+an image URL. Base64/local/resource-only results cannot be used as `Image.src`.
+
+The sibling explorer must include the native styling extension: Row/Column
+border, radius, border color, background, overflow, and Divider staticColor
+preview fields. No catalog snapshot or arbitrary CSS extension is needed.
+Font sizes and text styles are catalog tokens, not exact pixel sizes or custom
+font families/weights. Unsupported requests require an explicit limitation and
+approved alternative, not a silent approximation.
+
+Product data is user-supplied public content or a labeled synthetic sample;
+apart from optional Firefly sample generation, the skill does not fetch
+providers, invent commercial claims, or add purchases,
+navigation, uploads, or persistence. Host image fetches may disclose viewing
+context. Actual sizing, clipping, legibility, and image loading require host
+observation; schema validation does not verify a visible card.
+
+### Experimental A2UI weather display
+
+```text
+/techval-weather:weather-a2ui Denver
+/techval-weather:weather-a2ui 90204
+```
+
+This separate workflow retrieves current weather and five forecast days, then
+passes a validated snapshot to `show_weather_a2ui`. Its intended A2UI layout is
+current conditions above a row of five forecast sections, with colored
+current/day/night icons. The working native-form card is unchanged.
+
+The sibling MCP must include the experimental presenter and explicitly enable
+`WEATHER_A2UI_ENABLED=true` with IMS authentication. It receives data only and
+does not need forms storage or independently fetch weather.
+
+The presenter targets the verified `@quarry-s2/a2ui/v1` catalog and emits an
+embedded `application/a2ui+json` resource with `v0.9.1` messages. It does not
+assume the Coworker-native catalog has identical schemas. Actual host catalog
+IDs, when available, are passed as caller-reported capabilities, not claimed
+as server-verified negotiation.
+
+If catalog information is unavailable, explicit manual invocation may try the
+catalog with `tryUnnegotiatedCatalog:true`. This is a rendering trial, not
+proof of compatibility. A known incompatible list is not overridden. Without
+a catalog or trial request, the presenter returns a labeled text-only fallback.
+Resource emission alone does not establish that the host rendered the surface
+or loaded its images. The skill must report the observed result honestly.
 
 ### Single-location weather card
 
@@ -189,6 +318,17 @@ host's supported image mechanism supplies the visual assets.
 - All five weather/location tools require `AZURE_MAPS_ENABLED=true`, IMS,
   enabled access policy, and a managed Azure Maps key file. Keys stay on the
   server; callers do not supply them. This is not IMS OBO.
+- The separate `show_weather_a2ui` presenter requires
+  `WEATHER_A2UI_ENABLED=true` and IMS. Its flag defaults off and does not change
+  the existing Maps or forms feature flags.
+- The current artifact manager requires `A2UI_MANAGER_ENABLED=true` and IMS
+  access policy. `WEATHER_A2UI_ENABLED` is a legacy alias only when the new flag
+  is absent. Saves/get/list separately require enabled form-manager MongoDB
+  storage; validation and preview do not. The host connector must independently
+  enable A2UI and report compatible catalog support.
+- The independent explorer requires `A2UI_EXPLORER_ENABLED=true` and approved
+  IMS access. It defaults off and does not enable storage, providers, actions,
+  or the artifact manager.
 
 Skills do not turn on these flags. They discover the current tool schemas and
 stop with an explicit explanation if a capability is unavailable. Tool names
@@ -235,6 +375,36 @@ Manifest validation does not exercise live authentication, storage, or UI:
 13. With an observed host image-loading failure, preserve the weather data and
     condition phrases and report the actual image error. Do not infer this
     failure merely from the MCP field list or replace images with emoji.
+14. Explicitly invoke `weather-a2ui`; expect the three weather reads followed
+    by the A2UI presenter, not native form save/preview calls. Check the actual
+    current section, five forecast sections and icon loading in the host.
+15. Without advertised catalogs, verify an explicit trial is labeled
+    unnegotiated. With an incompatible list, expect text-only output and an
+    explicit reason, never a false claim of catalog or rendering support.
+16. Invoke the new artifact skill; expect manager capabilities, validation,
+    and preview of a normalized display-only design, with no save unless
+    explicitly approved. Verify a confirmed save's ID/revision and reconcile
+    uncertain saves without changing the original save tuple.
+17. For either new Canvas workflow, absent/incompatible catalog support must
+    produce text only, and malformed authoritative metadata must not be
+    bypassed by a caller list. Never use the legacy unnegotiated trial option.
+18. Explicitly invoke the explorer; expect capabilities, bounded list/schema
+    discovery, validation, and only a preview-safe synthetic design. Distinguish
+    catalog validity from preview validity and disclose all normalizations.
+    Confirm visible controls are disabled; no functions, exports, saves,
+    bindings, or downstream actions may execute.
+19. Invoke the product card generator with missing choices; expect one focused
+    specification interaction and editable defaults. Try top/bottom/left/right
+    image placement, different dimensions and typography tokens, border/radius,
+    backgrounds, and dividers. Unsupported pixel fonts or arbitrary CSS must
+    not be invented or silently substituted. Verify the actual card in the host,
+    including text overflow and image failures; no purchase or save may execute.
+20. Select Firefly sample-first mode; expect discovery of the actual Adobe
+    Firefly tools, one opted-in synthetic generation, a compatible actual image
+    URL, visible test-data disclosure, and explorer validation/preview. Styling
+    revisions must reuse the image. Without Firefly access or a compatible URL,
+    expect an explicit limitation and a choice of supplied image or text-only,
+    not another provider, invented URL, or a false rendered-card claim.
 
 ## References
 

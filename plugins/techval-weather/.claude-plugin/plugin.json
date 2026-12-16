@@ -1,7 +1,7 @@
 {
   "name": "techval-weather",
-  "version": "0.2.2",
-  "description": "Weather discovery and visual current-weather/five-day forecast cards using the techval-cjmcowork weather and forms tools.",
+  "version": "0.3.0",
+  "description": "Weather discovery, native-form weather cards, and a separate experimental A2UI current-weather/five-day forecast display.",
   "author": {
     "name": "TechVal"
   }
