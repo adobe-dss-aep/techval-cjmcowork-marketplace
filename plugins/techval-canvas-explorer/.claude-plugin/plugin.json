@@ -1,7 +1,7 @@
 {
   "name": "techval-canvas-explorer",
-  "version": "0.2.4",
-  "description": "Extended merged Canvas catalog discovery and native Coworker previews, including metrics, badges, tables, disabled controls, and configurable product cards. No MCP saving or function execution.",
+  "version": "0.2.5",
+  "description": "Native CJA chart tests through Coworker's existing connector and the verified AJO-enabled data view for the active org/sandbox, plus extended Canvas discovery and synthetic previews. No MCP saving or CJA resource mutations.",
   "author": {
     "name": "TechVal"
   }
