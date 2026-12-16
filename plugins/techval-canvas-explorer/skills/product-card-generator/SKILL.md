@@ -1,6 +1,6 @@
 ---
 name: product-card-generator
-description: "Explicitly generate or revise a merged Canvas product card with configurable dimensions, image placement, typography, borders, dividers, and spacing. Optionally use any connected image-generation model and labeled test data for the first unsaved preview. Not purchases, interactive forms, or persistence."
+description: "Explicitly generate or revise an actionless merged Canvas product card, validate through explorer tools, and display with native Coworker add_artifact/update_artifact. Disclose chat retention; no MCP snapshot saving. Configure native styling and optional generated test images."
 disable-model-invocation: true
 ---
 
@@ -26,6 +26,12 @@ investigation belongs to [canvas-catalog-explorer](../canvas-catalog-explorer/SK
    Divider omits `staticColor`, explain that the product-styling extension
    needs approved deployment and refreshed discovery. Do not silently drop
    requested styling, change flags, or request credentials.
+4. Discover native Coworker `add_artifact`/`update_artifact` and load its
+   `visual-artifacts` skill before display. Explain that native display retains
+   an artifact in chat history, not in this MCP's snapshot store. If strictly
+   unsaved output is required, offer validation/text only instead. Check native
+   tools/catalog availability before consuming generation quota. An attached
+   MCP JSON resource alone is not a visible Coworker artifact.
 
 ## Collect the user's card specification
 
@@ -196,19 +202,33 @@ disclosure as a Text component referenced by the content column.
 3. If metadata is absent and the host exposes its actual supported catalog
    list, pass that list as `supportedCatalogIds`; label caller-reported support
    honestly. Never fabricate support or use `tryUnnegotiatedCatalog`.
-4. Check `valid`, `a2uiIncluded`, `reason`, and verification fields. On text
-   fallback or `isError:true`, report the actual limitation, not visual success.
-   Let the host process the embedded `application/a2ui+json` v0.9 resource;
-   pasted JSON is not a rendered card.
-5. Report the requested dimensions, image placement/fit, typography tokens,
+4. Require `valid:true`, no tool error, and normalized actionless components.
+   Check `reason`, `capabilitySource` and `nativeDisplay.status`. Explicitly
+   incompatible/malformed metadata or a blocked handoff must not be bypassed.
+   Missing per-call MCP metadata is not evidence that Coworker's independently
+   advertised native display tool is absent. Resource emission and
+   `a2uiIncluded:true` are not visual delivery.
+5. On requested display, call native `add_artifact` using the exact
+   `nativeDisplay.arguments` when status is `requires_host_tool`.
+   Older MCP versions without that field: use normalized
+   `preview.design.components`, its title, `display_mode:"inline"` and a
+   literal `text_fallback`. Load `visual-artifacts`; let native display validate
+   the actual session catalog. Never pass raw unnormalized controls, MCP
+   message envelopes, guessed catalog IDs or `source_tool_call_id`.
+   Report native tool/catalog errors explicitly rather than stopping at a
+   styling table. Retain the returned native artifact ID separately.
+6. Report the requested dimensions, image placement/fit, typography tokens,
    border/divider choices, and any unavailable styling. Verify visible layout,
    clipping, text legibility, theme contrast, and image loading if the host
    provides observation tools. Leave actual dimensions and unobserved behavior
    unverified; resource emission alone proves none of these.
-6. For revisions, retain stable component IDs, change only requested choices
+7. For revisions, retain stable component IDs, change only requested choices
    and directly dependent layout dimensions, then revalidate and preview.
+   Use native `update_artifact` with its returned ID for requested display
+   revisions; never create duplicates or substitute an MCP draft ID.
    Do not silently change product facts. There is no explorer save operation;
-   preserve `saved:false` and `actionsEnabled:false`.
+   preserve `saved:false` and `actionsEnabled:false`. Explain that these refer
+   to MCP storage/actions, not absence of native Coworker chat retention.
 
 ## Examples
 

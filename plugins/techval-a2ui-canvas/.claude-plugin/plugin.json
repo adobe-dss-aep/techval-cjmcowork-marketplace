@@ -1,6 +1,6 @@
 {
   "name": "techval-a2ui-canvas",
-  "version": "0.2.2",
+  "version": "0.2.3",
   "description": "Advertised-only merged Canvas product cards with supported styling and optional model-generated samples, plus artifact authoring and confirmed creator-private persistence.",
   "author": {
     "name": "TechVal"
