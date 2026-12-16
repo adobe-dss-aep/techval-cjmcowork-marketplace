@@ -1,6 +1,6 @@
 ---
 name: canvas-catalog-explorer
-description: "Explicitly discover the extended merged Canvas catalog and render synthetic actionless compositions through explorer validation/preview followed by native Coworker add_artifact/update_artifact. Use live preview-safe components; disclose chat retention. For real CJA charts use cja-chart-preview. No function execution or MCP saving."
+description: "Explicitly discover the extended merged Canvas catalog and render synthetic actionless compositions through explorer validation/preview followed by native Coworker add_artifact/update_artifact. Use live preview-safe components; disclose chat retention. For reporting-dashboard cards use ajo-cja-chart-cards. No function execution or MCP saving."
 disable-model-invocation: true
 ---
 
@@ -12,8 +12,8 @@ preview-safe component contract, not the artifact manager's five-component
 subset. "Extended catalog" means more components from the merged Canvas catalog,
 not a different catalog ID or permission to preview every discovered schema.
 
-For real CJA chart testing, use
-[cja-chart-preview](../cja-chart-preview/SKILL.md). It uses Coworker's existing
+For dashboard-style cards containing real CJA charts and reporting data, use
+[ajo-cja-chart-cards](../ajo-cja-chart-cards/SKILL.md). It uses Coworker's existing
 CJA connector, the verified AJO-enabled org/sandbox data view, and the session's
 native CJA visualization contract. That separate workflow does not enable
 charts, live analytics data, functions or legacy wrappers in this MCP's

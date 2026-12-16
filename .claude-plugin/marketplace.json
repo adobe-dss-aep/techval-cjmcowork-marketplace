@@ -23,7 +23,7 @@
     {
       "name": "techval-canvas-explorer",
       "source": "./plugins/techval-canvas-explorer",
-      "description": "Native CJA chart tests through Coworker's existing connector and the verified AJO-enabled data view for the active org/sandbox, plus extended Canvas discovery and synthetic previews. No MCP saving or CJA resource mutations."
+      "description": "ajo-cja-chart-cards: configurable reporting-dashboard cards with native CJA charts and report-backed KPI data from the verified AJO-enabled org/sandbox data view, plus extended Canvas discovery. No MCP saves or CJA resource mutations."
     }
   ]
 }
