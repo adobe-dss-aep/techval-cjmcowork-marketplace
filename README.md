@@ -204,8 +204,17 @@ The manager must include the product-styling contract, reported in its exact
 design schema: Text typography, Image fit, Row/Column styling, and Divider.
 Preview is unsaved; optional save/get/list uses the existing creator-private,
 confirmed revisioned persistence workflow. No force-catalog or arbitrary CSS
-support is added. The catalog is the supported merged Canvas ID above, not a
-standalone Quarry or chat-artifact catalog.
+support is added. Both supported A2UI skills call only currently advertised
+manager tools and use only the live capabilities schema. Styling from a local
+extension is unavailable until advertised by the connected server.
+
+Rendering requires actual host-advertised merged Canvas support through per-call
+A2UI metadata. These skills never supply `supportedCatalogIds` arguments,
+synthesize host metadata, accept caller-reported catalog support, or fall back
+to explorer tools. Missing/incompatible/malformed advertisements mean rendering
+is unavailable; validation or text-only output is not visual success. The
+catalog is the supported merged Canvas ID above, not an unadvertised,
+standalone Quarry, or chat-artifact catalog.
 
 The separate experimental explorer route remains available:
 
@@ -432,6 +441,12 @@ Manifest validation does not exercise live authentication, storage, or UI:
     Verify native styling and Divider against the deployed manager schema.
     Save only after explicit confirmation and verify styling survives retrieve,
     revisioned edits, and preview without a new save.
+22. For both supported A2UI skills, hide a tool or styling field from live
+    discovery; expect an unavailable-capability report, not a call based on
+    local source. Without valid host-advertised merged Canvas metadata, expect
+    no caller-list/metadata injection, unadvertised catalog, or explorer
+    fallback. Accept visual delivery only with `a2uiIncluded:true` and
+    `capabilitySource:"request_metadata"`; actual rendering remains unverified.
 
 ## References
 

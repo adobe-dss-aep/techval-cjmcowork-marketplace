@@ -1,6 +1,6 @@
 ---
 name: product-card-generator
-description: "Explicitly generate or revise a product card using the supported merged Canvas catalog and techval-cjmcowork artifact-manager tools. Configure dimensions, image placement, typography, borders, dividers, and spacing; optionally use an Adobe Firefly sample image and labeled test data. Preview unsaved; persist only after explicit confirmation."
+description: "Explicitly generate or revise a product card using only advertised techval-cjmcowork artifact-manager tools and host-advertised merged Canvas support. Configure supported styling and optionally use an Adobe Firefly sample image with test data. No caller-reported catalog overrides or explorer fallback; save only after confirmation."
 disable-model-invocation: true
 ---
 
@@ -9,6 +9,8 @@ disable-model-invocation: true
 Use the supported artifact-manager workflow, not the experimental explorer.
 Both target `https://ns.adobe.com/genui/catalogs/canvas/v1`, but this skill uses
 only manager tools and its exact validated display-only design contract.
+The catalog identifier in this skill is not evidence that the host advertises
+it. Never select an unadvertised catalog or supply a catalog-support override.
 
 ## Discover the supported contract
 
@@ -17,17 +19,24 @@ only manager tools and its exact validated display-only design contract.
    `techval_a2ui_manager_validate`, `techval_a2ui_manager_preview`,
    `techval_a2ui_manager_save`, `techval_a2ui_manager_get`, and
    `techval_a2ui_manager_list`. Do not substitute explorer or unrelated tools.
-2. Call capabilities with `{}`. Inspect `designSchema`, limits,
-   `componentTypes`, and `storageConfigured`. The product-styling contract
-   supports `Text`, `Image`, `Row`, `Column`, and `Divider`, with literal
-   typography, layout borders/backgrounds, and image fit. If these fields are
-   absent, report that the manager extension needs approved deployment and
-   refreshed discovery. Do not silently drop requested styling.
+2. Call the advertised capabilities tool with `{}`. Inspect its live
+   `designSchema`, limits, `componentTypes`, and `storageConfigured`. Use only
+   components, properties, and enum values that this connected server actually
+   advertises. The styling recommendations below are not permission to use
+   fields from a newer local implementation or catalog snapshot. If a requested
+   field/tool is absent, report it as unavailable and ask before using an
+   advertised alternative; do not silently drop styling or call explorer tools.
 3. Tools require `A2UI_MANAGER_ENABLED=true` and approved IMS/access policy.
    The host connector independently needs A2UI support and compatible catalog
    negotiation. Storage is needed only for saves/get/list, not preview.
    Do not enable flags, edit manifests, request credentials, or claim local
    validation proves the deployed host renders the card.
+4. Rendering requires the host itself to advertise the supported merged Canvas
+   catalog through its actual per-call A2UI metadata. Do not construct or
+   modify that metadata, infer support from the server's catalog ID, or pass a
+   `supportedCatalogIds` argument. If the host's advertisement is unavailable
+   or incompatible, report that rendering is unavailable; validation or a
+   clearly labeled text-only result is not a rendered card.
 
 ## Collect an editable card specification
 
@@ -35,6 +44,8 @@ Gather missing choices together through the host's question/form interface.
 Honor supplied values without asking again. Offer recommendations as editable
 defaults; an explicit request for defaults or a sample does not require real
 product details. Confirm supported alternatives before substituting them.
+Offer only choices present in the live capabilities schema; label any requested
+but unadvertised control unavailable rather than offering it as supported.
 
 | Choice | Supported values and recommendation |
 | --- | --- |
@@ -60,6 +71,9 @@ styling with HTML/Markdown or invent properties.
 1. Generate only after explicit selection/request for a Firefly sample.
    Explain the separate provider operation may consume quota; it does not
    authorize saves, repeated generations, or variations.
+   If host-advertised Canvas support is unavailable, explain that limitation
+   before consuming generation quota; do not generate solely for a first-card
+   render that cannot proceed unless the user separately requests the image.
 2. Discover the connected Adobe Firefly MCP's actual generation and result
    schemas; verify that provider, never substitute another generator or invent
    tool names. Missing tools or failed access require an explicit explanation
@@ -112,16 +126,19 @@ styling with HTML/Markdown or invent properties.
    draft; retain `artifactId` and `expectedRevision`. For draft revisions,
    preserve those values. For a saved edit, get the artifact first and pass
    its ID/current revision as `expectedRevision`.
-6. Only the supported merged Canvas catalog ID above is accepted. Authoritative
-   per-call `_meta.a2ui.clientCapabilities["v0.9"].supportedCatalogIds` overrides
-   caller lists, including empty/incompatible/malformed metadata. When metadata
-   is absent and the host exposes its actual catalog list, pass it as
-   `supportedCatalogIds` and label caller-reported support honestly.
-   Never fabricate support or use a force/unnegotiated switch.
+6. Use only the supported merged Canvas catalog actually advertised by the
+   host in `_meta.a2ui.clientCapabilities["v0.9"].supportedCatalogIds`.
+   Let the host supply its metadata; never synthesize it, pass caller
+   `supportedCatalogIds`, or use a force/unnegotiated switch. Missing, empty,
+   incompatible, or malformed advertisements must not be bypassed.
 7. Check `valid`, `a2uiIncluded`, `reason`, `capabilitySource`, and verification
    fields. Text fallback and `isError:true` are not visual success. Let the host
    process the embedded `application/a2ui+json` resource's v0.9 createSurface,
    updateComponents, and updateDataModel messages; pasted JSON is not rendering.
+   Accept visual delivery only when `a2uiIncluded:true` and
+   `capabilitySource:"request_metadata"` confirm the host-advertised route.
+   An unexpected `caller_reported_catalog` result is not acceptable support:
+   report the mismatch and do not treat its resource as an approved preview.
 8. Report requested styling and observed layout, clipping, legibility, theme
    contrast, and image loading. Leave unobserved behavior unverified.
    A valid design or emitted resource does not prove actual dimensions,

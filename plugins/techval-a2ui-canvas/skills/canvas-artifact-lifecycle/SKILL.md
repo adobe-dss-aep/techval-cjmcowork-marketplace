@@ -12,6 +12,9 @@ schemas for `techval_a2ui_manager_capabilities`, `techval_a2ui_manager_validate`
 `techval_a2ui_manager_preview`, `techval_a2ui_manager_save`,
 `techval_a2ui_manager_get`, and `techval_a2ui_manager_list`. Do not substitute
 similarly named tools from unrelated servers.
+Call only tools in the connected server's current advertised tool list, and
+author only properties/component types from its live capabilities schema.
+Local source, planned extensions, and catalog snapshots are not advertisements.
 
 These tools require `A2UI_MANAGER_ENABLED=true`, approved IMS authentication,
 and the existing access policy. Persistence separately requires the configured
@@ -32,8 +35,9 @@ silently switch to native forms, MCP Apps HTML, or the explorer.
 2. Clarify the intended content and layout if missing. Compose a complete
    `schemaVersion:1` design with a title and flat `components` array. Prefer a
    JSON object; JSON text is parsed once, never fenced or double-encoded.
-3. Use only the supported display-only `Text`, `Image`, `Row`, `Column`, and `Divider`
-   types. This is a subset of the merged catalog, not its full schema:
+3. Use only the display-only types advertised by capabilities. The current
+   implementation can expose `Text`, `Image`, `Row`, `Column`, and `Divider`,
+   but do not assume all are deployed. This is a subset of the merged catalog:
    - At most 100 components and 48 KiB normalized UTF-8.
    - Unique IDs starting with a letter, followed by at most 63 letters,
      digits, underscores, or hyphens.
@@ -69,21 +73,25 @@ silently switch to native forms, MCP Apps HTML, or the explorer.
    For an edit, first get the saved artifact, then pass its exact `artifactId`
    and current `revision` as `expectedRevision`. A nonzero expected revision
    requires an artifact ID.
-2. Only `https://ns.adobe.com/genui/catalogs/canvas/v1` is supported.
-   Per-call `_meta.a2ui.clientCapabilities["v0.9"].supportedCatalogIds` is
-   authoritative over the optional `supportedCatalogIds` argument, including
-   empty/incompatible lists. Malformed metadata returns
-   `invalid_catalog_metadata`; never bypass it.
-3. When metadata is absent and the host actually exposes a supported catalog
-   list, pass that real list as `supportedCatalogIds`. Label
-   `caller_reported_catalog` honestly; never invent support or set a forced
-   catalog switch. Quarry and chat-artifact catalog IDs are not alternatives.
+2. Only `https://ns.adobe.com/genui/catalogs/canvas/v1` is supported, and only
+   when the host actually advertises it through per-call
+   `_meta.a2ui.clientCapabilities["v0.9"].supportedCatalogIds`. Let the host
+   supply this metadata; never synthesize or modify it. The server's supported
+   catalog ID alone is not evidence of host support.
+3. Never pass a caller `supportedCatalogIds` argument or use
+   `caller_reported_catalog` as a rendering path. Without a valid host
+   advertisement, report rendering unavailable; do not force negotiation,
+   use unadvertised catalogs, or fall back to the explorer. Quarry and
+   chat-artifact catalog IDs are not alternatives.
 4. Check `valid`, `a2uiIncluded`, `reason`, and `capabilitySource`. With no
    matching advertised catalog, report `catalog_not_advertised` or
    `unsupported_catalog` and the text-only result, not visual success.
-5. If included, let the host process the embedded `application/a2ui+json`
+5. Only when `a2uiIncluded:true` and `capabilitySource:"request_metadata"`
+   confirm host-advertised support, let the host process the embedded `application/a2ui+json`
    resource: a JSON array of `v0.9` `createSurface`, `updateComponents`, and
    `updateDataModel` messages. Pasting JSON in chat is not rendering.
+   An unexpected caller-reported result must be reported as a mismatch, not
+   accepted as an approved visual preview.
 6. Preserve verification fields. Resource emission does not prove visible
    layout, catalog compatibility, or image loading. Report observed rendering
    and image failures separately; leave unobserved results unverified.
