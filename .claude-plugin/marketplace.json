@@ -23,7 +23,7 @@
     {
       "name": "techval-canvas-explorer",
       "source": "./plugins/techval-canvas-explorer",
-      "description": "Product cards with configurable native styling and optional model-generated sample images/test data, plus merged Canvas discovery and unsaved previews."
+      "description": "Extended merged Canvas catalog discovery and native Coworker previews, including metrics, badges, tables, disabled controls, and configurable product cards. No MCP saving or function execution."
     }
   ]
 }
