@@ -1,7 +1,7 @@
 {
   "name": "techval-weather",
-  "version": "0.3.0",
-  "description": "Weather discovery, native-form weather cards, and a separate experimental A2UI current-weather/five-day forecast display.",
+  "version": "0.4.0",
+  "description": "Weather discovery and skill-authored A2UI current-weather and five-day forecast cards.",
   "author": {
     "name": "TechVal"
   }

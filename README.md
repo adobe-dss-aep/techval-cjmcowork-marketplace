@@ -9,7 +9,7 @@ artifacts, and experimental catalog exploration:
 - `techval-forms`: all five skills from the former `cjmcowork` plugin, including
   identity diagnostics and Adobe reads alongside the form workflows.
 - `techval-weather`: weather discovery across five Azure Maps tools, plus a
-  native-form weather card and a separate experimental A2UI weather display.
+  skill-authored A2UI Canvas weather cards.
 - `techval-a2ui-canvas`: six artifact-manager tools for display-only Canvas
   designs, styled product cards with optional generated-image samples, validation,
   preview, and explicitly confirmed creator-private saves.
@@ -153,8 +153,8 @@ invocation; the other skills can be selected automatically.
 | [campaign-request-intake](plugins/techval-forms/skills/campaign-request-intake/SKILL.md) | `show_ajo_campaign_form` | Request intake only, not campaign creation. |
 | [native-form-test](plugins/techval-forms/skills/native-form-test/SKILL.md) | `show_native_form_test` | Manual invocation only; synthetic, echo-only experiment. |
 | [weather-discovery](plugins/techval-weather/skills/weather-discovery/SKILL.md) | `search_location`, `get_current_weather`, `get_historical_weather_actuals`, `get_n_day_forecast`, `get_region_weather` | Subscription-backed reads; provider units/dates, regional sampling limitations, and partial failures preserved. |
-| [current-weather-card](plugins/techval-weather/skills/current-weather-card/SKILL.md) | `search_location`, `get_current_weather`, `get_n_day_forecast`, `techval_form_manager_capabilities`, `techval_form_manager_validate`, `techval_form_manager_preview` | Standard form fields plus host image assets; one location, current conditions and five forecast days, no save. |
-| [weather-a2ui](plugins/techval-weather/skills/weather-a2ui/SKILL.md) | `search_location`, `get_current_weather`, `get_n_day_forecast`, `show_weather_a2ui` | Manual-only, catalog-specific A2UI experiment; separate from native forms, no save. |
+| [current-weather-card](plugins/techval-weather/skills/current-weather-card/SKILL.md) | `search_location`, `get_current_weather`, `get_n_day_forecast`, `get_solar_times`, `techval_a2ui_manager_capabilities`, `techval_a2ui_manager_validate`, `techval_a2ui_manager_preview` | Skill-authored Canvas card with current conditions and five day/night forecasts. |
+| [weather-a2ui](plugins/techval-weather/skills/weather-a2ui/SKILL.md) | Same as `current-weather-card` | Manual alias for the generic A2UI weather workflow. |
 | [canvas-artifact-lifecycle](plugins/techval-a2ui-canvas/skills/canvas-artifact-lifecycle/SKILL.md) | `techval_a2ui_manager_capabilities`, `techval_a2ui_manager_validate`, `techval_a2ui_manager_preview`, `techval_a2ui_manager_save`, `techval_a2ui_manager_get`, `techval_a2ui_manager_list` | Display-only merged Canvas subset; confirmed creator-private snapshot persistence, optimistic revisions, no provider execution. |
 | [supported product-card-generator](plugins/techval-a2ui-canvas/skills/product-card-generator/SKILL.md) | `techval_a2ui_manager_capabilities`, `techval_a2ui_manager_validate`, `techval_a2ui_manager_preview`, `techval_a2ui_manager_save`, `techval_a2ui_manager_get`, `techval_a2ui_manager_list`; optional available image-generation interface | Manual-only supported merged Canvas card styling and generated-image/test-data samples; unsaved preview, persistence only after explicit confirmation. |
 | [ajo-cja-chart-cards](plugins/techval-canvas-explorer/skills/ajo-cja-chart-cards/SKILL.md) | Existing Coworker CJA connector discovery/metadata/aggregate-report tools and native `add_artifact`/`update_artifact`, discovered by schema | Manual-only dashboard-style cards with native CJA charts, report-backed KPIs and context from the verified AJO-enabled org/sandbox data view; no new MCP provider, resource mutations or project saves. |
@@ -284,9 +284,8 @@ The CJA skill instead uses the native session's CJA chart contract directly;
 it does not pass live chart data through the MCP Explorer.
 
 The current sibling MCP's artifact manager replaces `show_weather_a2ui` and
-removes `tryUnnegotiatedCatalog`. The existing weather experiment below targets
-the legacy presenter and remains unchanged; on a manager-based deployment, use
-the new artifact skill with a `design` instead of the legacy `weather` input.
+removes `tryUnnegotiatedCatalog`. The weather skill uses the manager with a
+`design` instead of the legacy `weather` input.
 Neither new plugin requires the other plugin to be installed.
 
 ### Product card generator
@@ -411,34 +410,15 @@ tools, metadata or native catalog support are explicit blockers. Plugin
 validation alone cannot establish that a real data view was queried or a
 native CJA chart rendered; those require a connected CX Coworker retest.
 
-### Experimental A2UI weather display
+### A2UI weather display
 
 ```text
 /techval-weather:weather-a2ui Denver
 /techval-weather:weather-a2ui 90204
 ```
 
-This separate workflow retrieves current weather and five forecast days, then
-passes a validated snapshot to `show_weather_a2ui`. Its intended A2UI layout is
-current conditions above a row of five forecast sections, with colored
-current/day/night icons. The working native-form card is unchanged.
-
-The sibling MCP must include the experimental presenter and explicitly enable
-`WEATHER_A2UI_ENABLED=true` with IMS authentication. It receives data only and
-does not need forms storage or independently fetch weather.
-
-The presenter targets the verified `@quarry-s2/a2ui/v1` catalog and emits an
-embedded `application/a2ui+json` resource with `v0.9.1` messages. It does not
-assume the Coworker-native catalog has identical schemas. Actual host catalog
-IDs, when available, are passed as caller-reported capabilities, not claimed
-as server-verified negotiation.
-
-If catalog information is unavailable, explicit manual invocation may try the
-catalog with `tryUnnegotiatedCatalog:true`. This is a rendering trial, not
-proof of compatibility. A known incompatible list is not overridden. Without
-a catalog or trial request, the presenter returns a labeled text-only fallback.
-Resource emission alone does not establish that the host rendered the surface
-or loaded its images. The skill must report the observed result honestly.
+This manual alias follows the same generic Canvas manager workflow as
+`current-weather-card`. The obsolete `show_weather_a2ui` presenter is not used.
 
 ### Single-location weather card
 
@@ -447,50 +427,29 @@ or loaded its images. The skill must report the observed result honestly.
 /techval-weather:current-weather-card 90204
 ```
 
-The weather skill resolves the supplied city or ZIP and retrieves current
-conditions and exactly five forecast days. The forms workflow builds the
-populated ordinary form design with six `info` sections, validates it, and
-calls `techval_form_manager_preview`. The host renders the form with colored
-image assets associated with the current/day/night sections. Weather tools
-supply data only; they never need a card schema or display support.
-It preserves returned dates, units, and day/night icon codes. Colored icons use
-the approved asset pattern:
+The weather skill resolves the supplied city or ZIP, retrieves current
+conditions and five forecast days, and composes a Canvas component tree for
+the generic A2UI manager. It preserves returned dates, units and day/night
+icon codes. Colored icons use the approved asset pattern:
 
 ```text
 https://publish-p236661-e2388956.adobeaemcloud.com/content/dam/ma11126/weather/{code}-s.svg
 ```
 
-This uses the host's image-capable native form renderer, not a custom weather
-field or weather-preview tool. No weather-specific MCP update or MCP Apps
-resource is required. Image bindings are host presentation data, not undeclared
-keys in the MCP form design. Missing icon codes, failed images, observed host
-rendering failures, and unavailable weather data must be reported explicitly.
-A preview is not a saved form or proof of rendering.
-Installing `techval-forms` is not required for this skill: the forms tools come
-from the connected MCP, not from the other plugin. When installed, its
-`form-design-lifecycle` skill owns the weather-display branch; otherwise the
-weather skill contains the equivalent forms-tool procedure.
+The host's native artifact tool displays the validated Canvas tree. Native
+artifacts are retained in chat history, separately from explicit MCP database
+saves. A preview is not proof of rendering. `get_solar_times` looks up each
+forecast timestamp separately; missing, mismatched and polar times remain unavailable.
+Current manager styling does not guarantee a responsive width cap or a gradient.
 
 ### Diagnosing a missing display
 
 Check the layer that failed rather than attributing every display problem to
 the weather API:
 
-1. Use `techval_form_manager_capabilities` to construct a valid ordinary form.
-   The standard semantic field list is sufficient; it does not describe all
-   host image/layout features.
-2. Validate and call `techval_form_manager_preview`, then use the host's actual
-   image/form interface with the approved asset URLs and section bindings.
-3. Do not refuse because `weather_card` or
-   `techval_form_manager_preview_weather` is absent. Those were unnecessary
-   prerequisites in earlier skill versions.
-4. Report a rendering limitation only from an unavailable host operation or an
-   observed failure, not from an MCP list lacking an image field. Diagnose
-   blocked image assets separately from form rendering.
-
-Do not invent image properties in strict MCP tool arguments or assume plain
-`info` text interprets Markdown images. The server validates the design; the
-host's supported image mechanism supplies the visual assets.
+1. Discover the generic A2UI manager, validate the Canvas design and preview it.
+2. Follow its native-display handoff without bypassing incompatible metadata.
+3. Report missing tools, failed image loading and unverified rendering separately.
 
 ### Availability
 
@@ -501,12 +460,9 @@ host's supported image mechanism supplies the visual assets.
 - Adobe reads are independently gated by `AJO_READ_ENABLED` and
   `AEP_UNIFIED_TAGS_READ_ENABLED`.
 - Both campaign/UI tools require `AJO_CAMPAIGN_FORM_ENABLED=true`.
-- All five weather/location tools require `AZURE_MAPS_ENABLED=true`, IMS,
+- All weather/location tools require `AZURE_MAPS_ENABLED=true`, IMS,
   enabled access policy, and a managed Azure Maps key file. Keys stay on the
   server; callers do not supply them. This is not IMS OBO.
-- The separate `show_weather_a2ui` presenter requires
-  `WEATHER_A2UI_ENABLED=true` and IMS. Its flag defaults off and does not change
-  the existing Maps or forms feature flags.
 - The current artifact manager requires `A2UI_MANAGER_ENABLED=true` and IMS
   access policy. `WEATHER_A2UI_ENABLED` is a legacy alias only when the new flag
   is absent. Saves/get/list separately require enabled form-manager MongoDB
@@ -555,18 +511,16 @@ Manifest validation does not exercise live authentication, storage, or UI:
 11. Confirm the supported host displays colored current/day/night icons for
     returned codes. Missing/unknown codes or blocked images must retain condition
     text and disclose icon unavailability, not invent codes or show emoji.
-12. With only standard form fields and generic preview exposed, expect six
-    validated `info` sections plus host-native color image bindings, not a
-    refusal demanding a weather-card field, special preview, or MCP Apps.
+12. Expect a validated Canvas tree with five day/night columns and the generic
+    A2UI manager, not a bespoke weather-card presenter or MCP Apps resource.
 13. With an observed host image-loading failure, preserve the weather data and
     condition phrases and report the actual image error. Do not infer this
     failure merely from the MCP field list or replace images with emoji.
-14. Explicitly invoke `weather-a2ui`; expect the three weather reads followed
-    by the A2UI presenter, not native form save/preview calls. Check the actual
+14. Explicitly invoke `weather-a2ui`; expect weather reads followed
+    by the generic A2UI manager, not native form save/preview calls. Check the actual
     current section, five forecast sections and icon loading in the host.
-15. Without advertised catalogs, verify an explicit trial is labeled
-    unnegotiated. With an incompatible list, expect text-only output and an
-    explicit reason, never a false claim of catalog or rendering support.
+15. Without an advertised catalog, use the native handoff where permitted.
+    With incompatible metadata, do not bypass the blocked handoff.
 16. Invoke the new artifact skill; expect manager capabilities, validation,
     and preview of a normalized display-only design, with no save unless
     explicitly approved. Verify a confirmed save's ID/revision and reconcile
