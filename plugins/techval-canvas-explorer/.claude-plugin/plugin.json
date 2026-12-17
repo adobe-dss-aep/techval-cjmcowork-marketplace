@@ -1,7 +1,7 @@
 {
   "name": "techval-canvas-explorer",
-  "version": "0.2.7",
-  "description": "AJO CJA reporting cards and extended Canvas discovery with native display, plus explicitly confirmed creator-private MongoDB snapshots of synthetic designs and bounded chart cards. Existing CJA connector; no CJA resource mutations.",
+  "version": "0.2.8",
+  "description": "AJO CJA reporting cards and extended Canvas discovery with native display, plus explicitly confirmed creator-private lossless MongoDB snapshots of any Canvas design JSON. Storage is separate from rendering; no CJA resource mutations.",
   "author": {
     "name": "TechVal"
   }

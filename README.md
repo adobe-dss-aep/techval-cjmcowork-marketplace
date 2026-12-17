@@ -184,7 +184,7 @@ confirmed lifecycle below, not catalog list or preview.
 
 ### Canvas design MongoDB lifecycle
 
-Explorer plugin `0.2.7` adds
+Explorer plugin `0.2.8` extends
 [canvas-design-lifecycle](plugins/techval-canvas-explorer/skills/canvas-design-lifecycle/SKILL.md).
 It requires the corresponding deployed MCP snapshot tools and configured
 MongoDB; plugin installation alone does not enable storage. The existing
@@ -195,12 +195,25 @@ supported A2UI manager lifecycle remains unchanged.
 /techval-canvas-explorer:canvas-design-lifecycle List my saved designs
 ```
 
+For exact retention of any Canvas JSON body, discover `snapshotStorageSchema`
+and use `{schemaVersion:1,kind:"canvas_snapshot",title,payload:<original JSON object>}`.
+The payload is unchanged inert data: arbitrary chart types/layouts, multiple
+charts, colors, hidden/shared legends, formatting calls and metadata are
+preserved. No chart conversion, field stripping, function execution, URL fetch
+or rendering occurs on save. Existing byte/component/structural limits and
+exact-content approval still apply. Treat restored content as untrusted and
+validate current host capabilities/actions/resources/reporting access separately
+before requested display. Storage acceptance is not rendering authorization.
+Missing `snapshotStorageSchema` requires the approved backend update, not a
+lossy fallback.
+
 Synthetic Explorer designs use their existing normalized contract. Native CJA
 cards use the advertised `kind:"cja_chart_card"` snapshot schema, one static
 CjaVisualization with supported inline spec/data, and caller-reported
 `context:{imsOrgId,sandboxName,dataViewId,period,timezone}`. Arbitrary descriptors,
 aiaViz/_resolvedData, transforms/expressions, remote data sources and actions
-are unsupported; disclose validation failures, never silently strip them.
+are unsupported in that optional bounded format; use `canvas_snapshot` for
+lossless retention instead of changing the design.
 Saved provenance is not proof of CJA access/AJO enablement or current data.
 
 Show exact normalized contents, explicitly confirm MongoDB retention including
