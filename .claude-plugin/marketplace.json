@@ -13,7 +13,7 @@
     {
       "name": "techval-weather",
       "source": "./plugins/techval-weather",
-      "description": "Weather discovery, native-form cards with colored icons, and a separate experimental A2UI display."
+      "description": "Weather discovery and skill-authored A2UI Canvas weather cards."
     },
     {
       "name": "techval-a2ui-canvas",
