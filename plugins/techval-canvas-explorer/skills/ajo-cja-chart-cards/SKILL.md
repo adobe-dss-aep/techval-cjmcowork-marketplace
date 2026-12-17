@@ -228,10 +228,12 @@ allowlist; charts remain discovery-only there. Native CJA reporting/display is
 independently authorized by Coworker's connector and current session catalog.
 Rendering alone requests no MCP/MongoDB writes, CJA resource mutations or image
 generation. For a separate explicit save/retrieve request, use
-[canvas-design-lifecycle](../canvas-design-lifecycle/SKILL.md). Native CJA cards
-have a bounded, separately advertised MongoDB storage contract; preserve
-supported inline spec/data and provenance, validate before confirmation, and
-explain any unsupported descriptor rather than silently losing chart content.
+[canvas-design-lifecycle](../canvas-design-lifecycle/SKILL.md). To preserve an
+existing design exactly, use its generic `canvas_snapshot` JSON format with
+the full original body in `payload`. Multiple charts, custom colors/legends,
+formatting calls and metadata are retained as inert data without conversion
+to CjaVisualization. Discover `snapshotStorageSchema`, validate and confirm;
+do not downgrade charts merely to satisfy the optional bounded CJA format.
 Explicitly confirm aggregate CJA data retention before saving. Retrieving a
 snapshot does not refresh CJA data or establish current access; recheck context
 before display and keep snapshot IDs/revisions separate from native IDs.
