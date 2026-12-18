@@ -15,10 +15,10 @@ not a different catalog ID or permission to preview every discovered schema.
 For dashboard-style cards containing real CJA charts and reporting data, use
 [ajo-cja-chart-cards](../ajo-cja-chart-cards/SKILL.md). It uses Coworker's existing
 CJA connector, the verified AJO-enabled org/sandbox data view, and the session's
-native CJA visualization contract. That separate workflow does not enable
-charts, live analytics data, functions or legacy wrappers in this MCP's
-synthetic-only preview allowlist. Do not route a CJA chart request through the
-generic preview steps below or replace it with a product card.
+native CJA visualization contract. Generic Explorer preview can test chart
+components using synthetic literal data, including bounded legacy wrapper
+specs, but does not query CJA or establish host rendering support. Do not route
+live CJA reporting through the generic preview or replace it with a product card.
 
 For a request to show, render, or preview a composition, complete this sequence:
 discover capabilities and schemas, compose, validate, preview, then native
@@ -70,8 +70,8 @@ replaced with the artifact-manager workflow.
    types, legacy wrappers, and discovery-only schemas remain inspectable,
    but must not be authored into an unsupported preview.
 6. Select from the live `previewTypes`, not the manager's narrow subset.
-   The current snapshot exposes 114 component schemas, 93 function entries,
-   and 39 previewable component types; these counts describe the snapshot,
+   The current snapshot exposes 114 component schemas and 93 function entries;
+   use the live `previewTypes` for previewable types. These counts describe the snapshot,
    not a promise about the connected server or native host. Examples include
    Grid, Badge, StatusLight, LabeledValue, Metric, ProgressBar, plain TableView,
    and disabled controls when their live schemas permit them. Inspect the
@@ -94,14 +94,19 @@ replaced with the artifact-manager workflow.
    `isDisabled` schema field form a smaller subset of discovery.
 4. Controls normalize to `isDisabled:true`; table export normalizes off and
    table/card selection to `none`. Do not try to restore interactions.
-   `Canvas`/`Tile` chrome, controls without a disable contract, legacy cards,
-   HTML/Markdown, charts, and other uncleared renderers are discovery-only.
+   `Canvas`/`Tile` chrome, controls without a disable contract, other legacy cards,
+   HTML/Markdown, and uncleared renderers are discovery-only. Charts use literal
+   scalar data rows, never bindings or remote data. For `CjaVisualization`,
+   `AaVisualization`, and `McaVisualization`, inspect `previewChartSpecSchema`
+   and use only its bounded inline spec; actions, `_resolvedData`, `aiaViz`,
+   layers and transforms are not supported. Legacy wrappers may need host support.
 5. No event actions, functions, bindings, navigation, API declarations,
    lifecycle hooks, computed expressions, arbitrary CSS, uploads, or saving.
    Table cells are scalar literals; thumbnails/custom presentations are
    blocked. Only top-level `Image.src` may use credential-free HTTPS; other
    image/URL-bearing properties are rejected. Use trusted public assets and
    explain potential viewing-context disclosure to their host-fetched origin.
+   Host renderers may also fetch their own resources, especially geographic charts.
 6. Call `techval_a2ui_explorer_validate` with `{design}`. Distinguish
    `catalogValid` from preview-safe `valid`: catalog validity alone is not
    permission to preview. Report issues and disclosed `normalizations`.
