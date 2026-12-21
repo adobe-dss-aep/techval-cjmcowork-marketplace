@@ -166,7 +166,7 @@ invocation; the other skills can be selected automatically.
 
 ### PostEvent inbound-channel submission
 
-Forms plugin `0.3.6` provides
+Forms plugin `0.3.7` provides
 [postevent-inbound-channels](plugins/techval-forms/skills/postevent-inbound-channels/SKILL.md).
 It can be invoked explicitly or selected when Coworker receives this form's
 `postevent_inbound_channels_submit` chat event:
@@ -213,10 +213,16 @@ and [preview workflow](plugins/techval-forms/skills/postevent-inbound-channels/r
 add six channel cards under **Events**, up to five across at wide widths and
 wrapping down with the available container width. They retain the K-card
 presentation defaults: a 15px content inset, 3px borders, semantic light/dark
-colors and content-sized cards. Each has a top-left activation checkbox,
-a channel icon, an unbounded nonnegative integer event count, authenticated
-percentage slider/readout, and four event-pattern percentages that must total
-100 for an active card. Public channel SVGs are served by `api.iconify.design`.
+colors and content-sized cards. Each has a captionless top-left activation
+checkbox, no image/icon, an unbounded nonnegative integer event count,
+authenticated and **New Profiles** percentage sliders/readouts, and four
+event-pattern percentages that must total 100 for an active card. New Profiles
+is an independent 0-100% value, initially 0, not part of that total.
+
+Typography uses a 20% smaller shared Spectrum font-size base (14 to 11.2),
+with native pixel rounding; layout and control hit areas are not zoomed.
+The host must support a nonvisual accessible name for captionless checkboxes;
+the reference schema does not expose a separate naming property.
 
 The title is automatically generated on valid preview submission from its
 UTC timestamp and retained UUID, then applied to the native artifact and
