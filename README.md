@@ -166,7 +166,7 @@ invocation; the other skills can be selected automatically.
 
 ### PostEvent inbound-channel submission
 
-Forms plugin `0.3.5` provides
+Forms plugin `0.3.6` provides
 [postevent-inbound-channels](plugins/techval-forms/skills/postevent-inbound-channels/SKILL.md).
 It can be invoked explicitly or selected when Coworker receives this form's
 `postevent_inbound_channels_submit` chat event:
@@ -201,6 +201,29 @@ arguments. The skill must discover the live host schemas and load
 `visual-artifacts` to mount/update it. Do not route it through the generic
 Explorer's actionless preview. Local schema/package validation does not test
 the live Submit-to-chat transport or write any production submissions.
+
+### New PostEvent Events design preview
+
+```text
+/techval-forms:postevent-inbound-channels Preview the new Events card design with five-up responsive channel cards.
+```
+
+The [Events design](plugins/techval-forms/skills/postevent-inbound-channels/references/events-form.json)
+and [preview workflow](plugins/techval-forms/skills/postevent-inbound-channels/references/events-preview.md)
+add six channel cards under **Events**, up to five across at wide widths and
+wrapping down with the available container width. They retain the K-card
+presentation defaults: a 15px content inset, 3px borders, semantic light/dark
+colors and content-sized cards. Each has a top-left activation checkbox,
+a channel icon, an unbounded nonnegative integer event count, authenticated
+percentage slider/readout, and four event-pattern percentages that must total
+100 for an active card. Public channel SVGs are served by `api.iconify.design`.
+
+The title is automatically generated on valid preview submission from its
+UTC timestamp and retained UUID, then applied to the native artifact and
+visible form title. This initial design does not write event settings or
+titles to MongoDB: the deployed receiver accepts only channel selections.
+Preview Submit validates and names the draft, keeps it visible and explicitly
+says nothing was saved. The existing legacy checkbox save flow is unchanged.
 
 ### Merged Canvas artifacts and explorer
 
