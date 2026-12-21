@@ -36,15 +36,26 @@
         "call": "sendToChat",
         "args": {
           "message": {
-            "call": "stringify",
+            "call": "join",
             "args": {
-              "value": {
-                "event": "postevent_inbound_channels_submit",
-                "formInstanceId": "__FORM_INSTANCE_ID__",
-                "channels": {
-                  "path": "/draft/postevent/channels"
-                }
-              }
+              "value": [
+                "### Inbound channel submission\n\n```json\n",
+                {
+                  "call": "stringify",
+                  "args": {
+                    "value": {
+                      "event": "postevent_inbound_channels_submit",
+                      "formInstanceId": "__FORM_INSTANCE_ID__",
+                      "channels": {
+                        "path": "/draft/postevent/channels"
+                      }
+                    },
+                    "indent": 2
+                  }
+                },
+                "\n```"
+              ],
+              "separator": ""
             }
           }
         }

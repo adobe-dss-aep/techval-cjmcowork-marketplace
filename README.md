@@ -166,7 +166,7 @@ invocation; the other skills can be selected automatically.
 
 ### PostEvent inbound-channel submission
 
-Forms plugin `0.3.4` adds
+Forms plugin `0.3.5` provides
 [postevent-inbound-channels](plugins/techval-forms/skills/postevent-inbound-channels/SKILL.md).
 It can be invoked explicitly or selected when Coworker receives this form's
 `postevent_inbound_channels_submit` chat event:
@@ -178,7 +178,11 @@ It can be invoked explicitly or selected when Coworker receives this form's
 The skill retrieves the existing creator-private Explorer snapshot
 `ae2c5838-0d72-4264-ae85-373d6d1e8aad` when needed, binds its six enabled
 checkboxes to native form state, and uses the Form's submit action to send the
-current selections to Coworker. The button remains an accent `type:"submit"`
+current selections to Coworker. The visible handoff has an **Inbound channel
+submission** heading and a fenced `json` block with two-space indentation,
+instead of a compact JSON blob. The skill also accepts the earlier raw event
+from forms that are already mounted. Formatting is not a save confirmation.
+The button remains an accent `type:"submit"`
 button; it does not hide the form or claim success on its own. Coworker then
 calls the deployed `techval_postevent_submit_form` receiver with a stable
 submission UUID and selected channel IDs, respecting any additional host
