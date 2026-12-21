@@ -1,6 +1,6 @@
 {
   "name": "techval-forms",
-  "version": "0.3.4",
+  "version": "0.3.5",
   "description": "Six workflow skills for techval-cjmcowork MCP identity, Adobe reads, form designs, campaign intake, experimental UI testing, and confirmed PostEvent channel submission.",
   "author": {
     "name": "TechVal"
