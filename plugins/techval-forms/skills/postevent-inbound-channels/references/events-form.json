@@ -10,6 +10,7 @@
             "enabled": false,
             "eventCount": 0,
             "authenticatedPercentage": 0,
+            "newProfilesPercentage": 0,
             "patterns": {
               "discovering": 25,
               "searching": 25,
@@ -21,6 +22,7 @@
             "enabled": false,
             "eventCount": 0,
             "authenticatedPercentage": 0,
+            "newProfilesPercentage": 0,
             "patterns": {
               "discovering": 25,
               "searching": 25,
@@ -32,6 +34,7 @@
             "enabled": false,
             "eventCount": 0,
             "authenticatedPercentage": 0,
+            "newProfilesPercentage": 0,
             "patterns": {
               "discovering": 25,
               "searching": 25,
@@ -43,6 +46,7 @@
             "enabled": false,
             "eventCount": 0,
             "authenticatedPercentage": 0,
+            "newProfilesPercentage": 0,
             "patterns": {
               "discovering": 25,
               "searching": 25,
@@ -54,6 +58,7 @@
             "enabled": false,
             "eventCount": 0,
             "authenticatedPercentage": 0,
+            "newProfilesPercentage": 0,
             "patterns": {
               "discovering": 25,
               "searching": 25,
@@ -65,6 +70,7 @@
             "enabled": false,
             "eventCount": 0,
             "authenticatedPercentage": 0,
+            "newProfilesPercentage": 0,
             "patterns": {
               "discovering": 25,
               "searching": 25,
@@ -98,7 +104,7 @@
                   "args": {
                     "value": {
                       "event": "postevent_events_preview_submit",
-                      "designVersion": 2,
+                      "designVersion": 3,
                       "formInstanceId": "__FORM_INSTANCE_ID__",
                       "channelConfigs": {
                         "path": "/draft/postevent/channels"
@@ -123,7 +129,8 @@
         "padding": 15,
         "boxSizing": "border-box",
         "width": "100%",
-        "minWidth": 0
+        "minWidth": 0,
+        "--s2-font-size-base": 11.2
       },
       "children": [
         "form-title",
@@ -459,11 +466,13 @@
         "borderWidth": 3
       },
       "children": [
-        "web-header",
+        "web-enabled",
         "web-title",
         "web-count",
         "web-authenticated",
         "web-authenticated-value",
+        "web-new-profiles",
+        "web-new-profiles-value",
         "web-pattern-heading",
         "web-discovering",
         "web-searching",
@@ -474,33 +483,13 @@
       ]
     },
     {
-      "id": "web-header",
-      "component": "Row",
-      "gap": 8,
-      "justify": "space-between",
-      "align": "start",
-      "children": [
-        "web-enabled",
-        "web-icon"
-      ]
-    },
-    {
       "id": "web-enabled",
       "component": "Checkbox",
-      "label": "Activate Web",
+      "label": "",
       "isSelected": {
         "path": "/draft/postevent/channels/web/enabled"
       },
       "isDisabled": false
-    },
-    {
-      "id": "web-icon",
-      "component": "Image",
-      "width": 28,
-      "height": 28,
-      "fit": "contain",
-      "src": "https://api.iconify.design/lucide/globe.svg?color=%237363db",
-      "alt": "Web channel"
     },
     {
       "id": "web-title",
@@ -561,6 +550,42 @@
               "path": "/draft/postevent/channels/web/authenticatedPercentage"
             },
             "% authenticated"
+          ],
+          "separator": ""
+        }
+      }
+    },
+    {
+      "id": "web-new-profiles",
+      "component": "Slider",
+      "label": "New Profiles",
+      "value": {
+        "path": "/draft/postevent/channels/web/newProfilesPercentage"
+      },
+      "minValue": 0,
+      "maxValue": 100,
+      "step": 1,
+      "isDisabled": {
+        "call": "not",
+        "args": {
+          "value": {
+            "path": "/draft/postevent/channels/web/enabled"
+          }
+        }
+      }
+    },
+    {
+      "id": "web-new-profiles-value",
+      "component": "Text",
+      "style": "detail",
+      "text": {
+        "call": "join",
+        "args": {
+          "value": [
+            {
+              "path": "/draft/postevent/channels/web/newProfilesPercentage"
+            },
+            "% new profiles"
           ],
           "separator": ""
         }
@@ -804,11 +829,13 @@
         "borderWidth": 3
       },
       "children": [
-        "mobileApp-header",
+        "mobileApp-enabled",
         "mobileApp-title",
         "mobileApp-count",
         "mobileApp-authenticated",
         "mobileApp-authenticated-value",
+        "mobileApp-new-profiles",
+        "mobileApp-new-profiles-value",
         "mobileApp-pattern-heading",
         "mobileApp-discovering",
         "mobileApp-searching",
@@ -819,33 +846,13 @@
       ]
     },
     {
-      "id": "mobileApp-header",
-      "component": "Row",
-      "gap": 8,
-      "justify": "space-between",
-      "align": "start",
-      "children": [
-        "mobileApp-enabled",
-        "mobileApp-icon"
-      ]
-    },
-    {
       "id": "mobileApp-enabled",
       "component": "Checkbox",
-      "label": "Activate Mobile app",
+      "label": "",
       "isSelected": {
         "path": "/draft/postevent/channels/mobileApp/enabled"
       },
       "isDisabled": false
-    },
-    {
-      "id": "mobileApp-icon",
-      "component": "Image",
-      "width": 28,
-      "height": 28,
-      "fit": "contain",
-      "src": "https://api.iconify.design/lucide/smartphone.svg?color=%237363db",
-      "alt": "Mobile app channel"
     },
     {
       "id": "mobileApp-title",
@@ -906,6 +913,42 @@
               "path": "/draft/postevent/channels/mobileApp/authenticatedPercentage"
             },
             "% authenticated"
+          ],
+          "separator": ""
+        }
+      }
+    },
+    {
+      "id": "mobileApp-new-profiles",
+      "component": "Slider",
+      "label": "New Profiles",
+      "value": {
+        "path": "/draft/postevent/channels/mobileApp/newProfilesPercentage"
+      },
+      "minValue": 0,
+      "maxValue": 100,
+      "step": 1,
+      "isDisabled": {
+        "call": "not",
+        "args": {
+          "value": {
+            "path": "/draft/postevent/channels/mobileApp/enabled"
+          }
+        }
+      }
+    },
+    {
+      "id": "mobileApp-new-profiles-value",
+      "component": "Text",
+      "style": "detail",
+      "text": {
+        "call": "join",
+        "args": {
+          "value": [
+            {
+              "path": "/draft/postevent/channels/mobileApp/newProfilesPercentage"
+            },
+            "% new profiles"
           ],
           "separator": ""
         }
@@ -1149,11 +1192,13 @@
         "borderWidth": 3
       },
       "children": [
-        "sms-header",
+        "sms-enabled",
         "sms-title",
         "sms-count",
         "sms-authenticated",
         "sms-authenticated-value",
+        "sms-new-profiles",
+        "sms-new-profiles-value",
         "sms-pattern-heading",
         "sms-discovering",
         "sms-searching",
@@ -1164,33 +1209,13 @@
       ]
     },
     {
-      "id": "sms-header",
-      "component": "Row",
-      "gap": 8,
-      "justify": "space-between",
-      "align": "start",
-      "children": [
-        "sms-enabled",
-        "sms-icon"
-      ]
-    },
-    {
       "id": "sms-enabled",
       "component": "Checkbox",
-      "label": "Activate Mobile (SMS)",
+      "label": "",
       "isSelected": {
         "path": "/draft/postevent/channels/sms/enabled"
       },
       "isDisabled": false
-    },
-    {
-      "id": "sms-icon",
-      "component": "Image",
-      "width": 28,
-      "height": 28,
-      "fit": "contain",
-      "src": "https://api.iconify.design/lucide/message-square-text.svg?color=%237363db",
-      "alt": "Mobile (SMS) channel"
     },
     {
       "id": "sms-title",
@@ -1251,6 +1276,42 @@
               "path": "/draft/postevent/channels/sms/authenticatedPercentage"
             },
             "% authenticated"
+          ],
+          "separator": ""
+        }
+      }
+    },
+    {
+      "id": "sms-new-profiles",
+      "component": "Slider",
+      "label": "New Profiles",
+      "value": {
+        "path": "/draft/postevent/channels/sms/newProfilesPercentage"
+      },
+      "minValue": 0,
+      "maxValue": 100,
+      "step": 1,
+      "isDisabled": {
+        "call": "not",
+        "args": {
+          "value": {
+            "path": "/draft/postevent/channels/sms/enabled"
+          }
+        }
+      }
+    },
+    {
+      "id": "sms-new-profiles-value",
+      "component": "Text",
+      "style": "detail",
+      "text": {
+        "call": "join",
+        "args": {
+          "value": [
+            {
+              "path": "/draft/postevent/channels/sms/newProfilesPercentage"
+            },
+            "% new profiles"
           ],
           "separator": ""
         }
@@ -1494,11 +1555,13 @@
         "borderWidth": 3
       },
       "children": [
-        "crm-header",
+        "crm-enabled",
         "crm-title",
         "crm-count",
         "crm-authenticated",
         "crm-authenticated-value",
+        "crm-new-profiles",
+        "crm-new-profiles-value",
         "crm-pattern-heading",
         "crm-discovering",
         "crm-searching",
@@ -1509,33 +1572,13 @@
       ]
     },
     {
-      "id": "crm-header",
-      "component": "Row",
-      "gap": 8,
-      "justify": "space-between",
-      "align": "start",
-      "children": [
-        "crm-enabled",
-        "crm-icon"
-      ]
-    },
-    {
       "id": "crm-enabled",
       "component": "Checkbox",
-      "label": "Activate CRM",
+      "label": "",
       "isSelected": {
         "path": "/draft/postevent/channels/crm/enabled"
       },
       "isDisabled": false
-    },
-    {
-      "id": "crm-icon",
-      "component": "Image",
-      "width": 28,
-      "height": 28,
-      "fit": "contain",
-      "src": "https://api.iconify.design/lucide/contact-round.svg?color=%237363db",
-      "alt": "CRM channel"
     },
     {
       "id": "crm-title",
@@ -1596,6 +1639,42 @@
               "path": "/draft/postevent/channels/crm/authenticatedPercentage"
             },
             "% authenticated"
+          ],
+          "separator": ""
+        }
+      }
+    },
+    {
+      "id": "crm-new-profiles",
+      "component": "Slider",
+      "label": "New Profiles",
+      "value": {
+        "path": "/draft/postevent/channels/crm/newProfilesPercentage"
+      },
+      "minValue": 0,
+      "maxValue": 100,
+      "step": 1,
+      "isDisabled": {
+        "call": "not",
+        "args": {
+          "value": {
+            "path": "/draft/postevent/channels/crm/enabled"
+          }
+        }
+      }
+    },
+    {
+      "id": "crm-new-profiles-value",
+      "component": "Text",
+      "style": "detail",
+      "text": {
+        "call": "join",
+        "args": {
+          "value": [
+            {
+              "path": "/draft/postevent/channels/crm/newProfilesPercentage"
+            },
+            "% new profiles"
           ],
           "separator": ""
         }
@@ -1839,11 +1918,13 @@
         "borderWidth": 3
       },
       "children": [
-        "social-header",
+        "social-enabled",
         "social-title",
         "social-count",
         "social-authenticated",
         "social-authenticated-value",
+        "social-new-profiles",
+        "social-new-profiles-value",
         "social-pattern-heading",
         "social-discovering",
         "social-searching",
@@ -1854,33 +1935,13 @@
       ]
     },
     {
-      "id": "social-header",
-      "component": "Row",
-      "gap": 8,
-      "justify": "space-between",
-      "align": "start",
-      "children": [
-        "social-enabled",
-        "social-icon"
-      ]
-    },
-    {
       "id": "social-enabled",
       "component": "Checkbox",
-      "label": "Activate Social",
+      "label": "",
       "isSelected": {
         "path": "/draft/postevent/channels/social/enabled"
       },
       "isDisabled": false
-    },
-    {
-      "id": "social-icon",
-      "component": "Image",
-      "width": 28,
-      "height": 28,
-      "fit": "contain",
-      "src": "https://api.iconify.design/lucide/share-2.svg?color=%237363db",
-      "alt": "Social channel"
     },
     {
       "id": "social-title",
@@ -1941,6 +2002,42 @@
               "path": "/draft/postevent/channels/social/authenticatedPercentage"
             },
             "% authenticated"
+          ],
+          "separator": ""
+        }
+      }
+    },
+    {
+      "id": "social-new-profiles",
+      "component": "Slider",
+      "label": "New Profiles",
+      "value": {
+        "path": "/draft/postevent/channels/social/newProfilesPercentage"
+      },
+      "minValue": 0,
+      "maxValue": 100,
+      "step": 1,
+      "isDisabled": {
+        "call": "not",
+        "args": {
+          "value": {
+            "path": "/draft/postevent/channels/social/enabled"
+          }
+        }
+      }
+    },
+    {
+      "id": "social-new-profiles-value",
+      "component": "Text",
+      "style": "detail",
+      "text": {
+        "call": "join",
+        "args": {
+          "value": [
+            {
+              "path": "/draft/postevent/channels/social/newProfilesPercentage"
+            },
+            "% new profiles"
           ],
           "separator": ""
         }
@@ -2184,11 +2281,13 @@
         "borderWidth": 3
       },
       "children": [
-        "chat-header",
+        "chat-enabled",
         "chat-title",
         "chat-count",
         "chat-authenticated",
         "chat-authenticated-value",
+        "chat-new-profiles",
+        "chat-new-profiles-value",
         "chat-pattern-heading",
         "chat-discovering",
         "chat-searching",
@@ -2199,33 +2298,13 @@
       ]
     },
     {
-      "id": "chat-header",
-      "component": "Row",
-      "gap": 8,
-      "justify": "space-between",
-      "align": "start",
-      "children": [
-        "chat-enabled",
-        "chat-icon"
-      ]
-    },
-    {
       "id": "chat-enabled",
       "component": "Checkbox",
-      "label": "Activate Chat (WhatsApp, Stackchat)",
+      "label": "",
       "isSelected": {
         "path": "/draft/postevent/channels/chat/enabled"
       },
       "isDisabled": false
-    },
-    {
-      "id": "chat-icon",
-      "component": "Image",
-      "width": 28,
-      "height": 28,
-      "fit": "contain",
-      "src": "https://api.iconify.design/lucide/messages-square.svg?color=%237363db",
-      "alt": "Chat (WhatsApp, Stackchat) channel"
     },
     {
       "id": "chat-title",
@@ -2286,6 +2365,42 @@
               "path": "/draft/postevent/channels/chat/authenticatedPercentage"
             },
             "% authenticated"
+          ],
+          "separator": ""
+        }
+      }
+    },
+    {
+      "id": "chat-new-profiles",
+      "component": "Slider",
+      "label": "New Profiles",
+      "value": {
+        "path": "/draft/postevent/channels/chat/newProfilesPercentage"
+      },
+      "minValue": 0,
+      "maxValue": 100,
+      "step": 1,
+      "isDisabled": {
+        "call": "not",
+        "args": {
+          "value": {
+            "path": "/draft/postevent/channels/chat/enabled"
+          }
+        }
+      }
+    },
+    {
+      "id": "chat-new-profiles-value",
+      "component": "Text",
+      "style": "detail",
+      "text": {
+        "call": "join",
+        "args": {
+          "value": [
+            {
+              "path": "/draft/postevent/channels/chat/newProfilesPercentage"
+            },
+            "% new profiles"
           ],
           "separator": ""
         }
