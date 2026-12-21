@@ -6,8 +6,8 @@ Claude Code plugin marketplace for skills supporting the sibling
 Four plugins provide workflow skills for forms, weather, merged Canvas A2UI
 artifacts, and experimental catalog exploration:
 
-- `techval-forms`: all five skills from the former `cjmcowork` plugin, including
-  identity diagnostics and Adobe reads alongside the form workflows.
+- `techval-forms`: the five skills from the former `cjmcowork` plugin, including
+  identity diagnostics and Adobe reads, plus PostEvent inbound-channel submission.
 - `techval-weather`: weather discovery across five Azure Maps tools, plus a
   skill-authored A2UI Canvas weather cards.
 - `techval-a2ui-canvas`: six artifact-manager tools for display-only Canvas
@@ -39,6 +39,8 @@ plugins/
       adobe-read-discovery/SKILL.md
       campaign-request-intake/SKILL.md
       native-form-test/SKILL.md
+      postevent-inbound-channels/SKILL.md
+      postevent-inbound-channels/references/form.json
   techval-weather/
     .claude-plugin/
       plugin.json
@@ -152,6 +154,7 @@ invocation; the other skills can be selected automatically.
 | [adobe-read-discovery](plugins/techval-forms/skills/adobe-read-discovery/SKILL.md) | `list_ajo_channel_configurations`, `list_aep_unified_tags` | Approved read-only OBO access; first page only. |
 | [campaign-request-intake](plugins/techval-forms/skills/campaign-request-intake/SKILL.md) | `show_ajo_campaign_form` | Request intake only, not campaign creation. |
 | [native-form-test](plugins/techval-forms/skills/native-form-test/SKILL.md) | `show_native_form_test` | Manual invocation only; synthetic, echo-only experiment. |
+| [postevent-inbound-channels](plugins/techval-forms/skills/postevent-inbound-channels/SKILL.md) | `techval_a2ui_explorer_get`, `techval_postevent_submit_form`, native Coworker artifact reads and `add_artifact`/`update_artifact` | Submit actual selected channels after host confirmation; hide only the submitted native form after confirmed MongoDB success, then reply briefly. No downstream PostEvent processing. |
 | [weather-discovery](plugins/techval-weather/skills/weather-discovery/SKILL.md) | `search_location`, `get_current_weather`, `get_historical_weather_actuals`, `get_n_day_forecast`, `get_region_weather` | Subscription-backed reads; provider units/dates, regional sampling limitations, and partial failures preserved. |
 | [current-weather-card](plugins/techval-weather/skills/current-weather-card/SKILL.md) | `search_location`, `get_current_weather`, `get_n_day_forecast`, `get_solar_times`, `techval_a2ui_manager_capabilities`, `techval_a2ui_manager_validate`, `techval_a2ui_manager_preview` | Skill-authored Canvas card with current conditions and five day/night forecasts. |
 | [weather-a2ui](plugins/techval-weather/skills/weather-a2ui/SKILL.md) | Same as `current-weather-card` | Manual alias for the generic A2UI weather workflow. |
@@ -160,6 +163,40 @@ invocation; the other skills can be selected automatically.
 | [ajo-cja-chart-cards](plugins/techval-canvas-explorer/skills/ajo-cja-chart-cards/SKILL.md) | Existing Coworker CJA connector discovery/metadata/aggregate-report tools and native `add_artifact`/`update_artifact`, discovered by schema | Manual-only dashboard-style cards with native CJA charts, report-backed KPIs and context from the verified AJO-enabled org/sandbox data view; no new MCP provider, resource mutations or project saves. |
 | [canvas-catalog-explorer](plugins/techval-canvas-explorer/skills/canvas-catalog-explorer/SKILL.md) | `techval_a2ui_explorer_capabilities`, `techval_a2ui_explorer_list`, `techval_a2ui_explorer_schema`, `techval_a2ui_explorer_validate`, `techval_a2ui_explorer_preview` | Manual-only discovery/actionless preview; disabled controls, separate confirmed saves, no function execution. |
 | [canvas-design-lifecycle](plugins/techval-canvas-explorer/skills/canvas-design-lifecycle/SKILL.md) | `techval_a2ui_explorer_capabilities`, `techval_a2ui_explorer_validate_saved_design`, `techval_a2ui_explorer_save`, `techval_a2ui_explorer_get`, `techval_a2ui_explorer_saved_list` | Explicitly confirmed creator-private MongoDB snapshots; synthetic or bounded native CJA cards, separate from native chat retention and A2UI manager storage. |
+
+### PostEvent inbound-channel submission
+
+Forms plugin `0.3.4` adds
+[postevent-inbound-channels](plugins/techval-forms/skills/postevent-inbound-channels/SKILL.md).
+It can be invoked explicitly or selected when Coworker receives this form's
+`postevent_inbound_channels_submit` chat event:
+
+```text
+/techval-forms:postevent-inbound-channels Connect the saved PostEvent inbound channels form so Submit saves my selections, then hides the form and confirms in chat.
+```
+
+The skill retrieves the existing creator-private Explorer snapshot
+`ae2c5838-0d72-4264-ae85-373d6d1e8aad` when needed, binds its six enabled
+checkboxes to native form state, and uses the Form's submit action to send the
+current selections to Coworker. The button remains an accent `type:"submit"`
+button; it does not hide the form or claim success on its own. Coworker then
+calls the deployed `techval_postevent_submit_form` receiver with a stable
+submission UUID and selected channel IDs, respecting any additional host
+approval. Only a confirmed `saved:true` result permits updating that native
+form to `visible:false` and replying **Your inbound channels were submitted.**
+
+Cancellation and failed/unconfirmed writes leave the form visible. Retries
+retain the same submission ID and selections; a visibility-update failure
+after a successful save never triggers another write. The source design
+snapshot is not overwritten, and no downstream PostEvent processing runs.
+Answer data and the submit handoff may be retained in Coworker chat history.
+
+The [reference fragment](plugins/techval-forms/skills/postevent-inbound-channels/references/form.json)
+contains component bindings and an initial data model, not native tool
+arguments. The skill must discover the live host schemas and load
+`visual-artifacts` to mount/update it. Do not route it through the generic
+Explorer's actionless preview. Local schema/package validation does not test
+the live Submit-to-chat transport or write any production submissions.
 
 ### Merged Canvas artifacts and explorer
 
