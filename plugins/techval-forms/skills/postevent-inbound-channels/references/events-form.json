@@ -1,0 +1,2517 @@
+{
+  "catalogId": "https://ns.adobe.com/genui/catalogs/canvas/v1",
+  "title": "PostEvent events - initial preview",
+  "dataModel": {
+    "draft": {
+      "postevent": {
+        "formTitle": "PostEvent - new submission",
+        "channels": {
+          "web": {
+            "enabled": false,
+            "eventCount": 0,
+            "authenticatedPercentage": 0,
+            "patterns": {
+              "discovering": 25,
+              "searching": 25,
+              "considering": 25,
+              "buying": 25
+            }
+          },
+          "mobileApp": {
+            "enabled": false,
+            "eventCount": 0,
+            "authenticatedPercentage": 0,
+            "patterns": {
+              "discovering": 25,
+              "searching": 25,
+              "considering": 25,
+              "buying": 25
+            }
+          },
+          "sms": {
+            "enabled": false,
+            "eventCount": 0,
+            "authenticatedPercentage": 0,
+            "patterns": {
+              "discovering": 25,
+              "searching": 25,
+              "considering": 25,
+              "buying": 25
+            }
+          },
+          "crm": {
+            "enabled": false,
+            "eventCount": 0,
+            "authenticatedPercentage": 0,
+            "patterns": {
+              "discovering": 25,
+              "searching": 25,
+              "considering": 25,
+              "buying": 25
+            }
+          },
+          "social": {
+            "enabled": false,
+            "eventCount": 0,
+            "authenticatedPercentage": 0,
+            "patterns": {
+              "discovering": 25,
+              "searching": 25,
+              "considering": 25,
+              "buying": 25
+            }
+          },
+          "chat": {
+            "enabled": false,
+            "eventCount": 0,
+            "authenticatedPercentage": 0,
+            "patterns": {
+              "discovering": 25,
+              "searching": 25,
+              "considering": 25,
+              "buying": 25
+            }
+          }
+        }
+      }
+    }
+  },
+  "components": [
+    {
+      "id": "root",
+      "component": "Form",
+      "visible": true,
+      "isDisabled": false,
+      "children": [
+        "content"
+      ],
+      "action": {
+        "call": "sendToChat",
+        "args": {
+          "message": {
+            "call": "join",
+            "args": {
+              "value": [
+                "### Inbound events preview\n\n```json\n",
+                {
+                  "call": "stringify",
+                  "args": {
+                    "value": {
+                      "event": "postevent_events_preview_submit",
+                      "designVersion": 2,
+                      "formInstanceId": "__FORM_INSTANCE_ID__",
+                      "channelConfigs": {
+                        "path": "/draft/postevent/channels"
+                      }
+                    },
+                    "indent": 2
+                  }
+                },
+                "\n```"
+              ],
+              "separator": ""
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "content",
+      "component": "Column",
+      "gap": 12,
+      "style": {
+        "padding": 15,
+        "boxSizing": "border-box",
+        "width": "100%",
+        "minWidth": 0
+      },
+      "children": [
+        "form-title",
+        "title-hint",
+        "events-heading",
+        "events-help",
+        "events-cards",
+        "preview-note",
+        "events-submit"
+      ]
+    },
+    {
+      "id": "form-title",
+      "component": "Text",
+      "style": "title",
+      "size": "xl",
+      "text": {
+        "path": "/draft/postevent/formTitle"
+      }
+    },
+    {
+      "id": "title-hint",
+      "component": "Text",
+      "style": "detail",
+      "text": "A reference title will be assigned automatically when you submit."
+    },
+    {
+      "id": "events-heading",
+      "component": "Text",
+      "style": "heading",
+      "size": "lg",
+      "text": "Events"
+    },
+    {
+      "id": "events-help",
+      "component": "Text",
+      "text": "Activate any channels to configure their events. Each active event pattern must total 100%."
+    },
+    {
+      "id": "events-cards",
+      "component": "Column",
+      "style": {
+        "display": "grid",
+        "width": "100%",
+        "minWidth": 0,
+        "gap": 12,
+        "alignItems": "start",
+        "gridTemplateColumns": "repeat(auto-fit, minmax(min(100%, max(224px, calc((100% - 48px) / 5))), 1fr))"
+      },
+      "children": [
+        "web-card",
+        "mobileApp-card",
+        "sms-card",
+        "crm-card",
+        "social-card",
+        "chat-card"
+      ]
+    },
+    {
+      "id": "preview-note",
+      "component": "Text",
+      "style": "detail",
+      "color": "notice",
+      "text": "Design preview: event settings and the generated title are not yet saved to MongoDB."
+    },
+    {
+      "id": "events-submit",
+      "component": "Button",
+      "label": "Submit",
+      "variant": "accent",
+      "type": "submit",
+      "isDisabled": {
+        "call": "or",
+        "args": {
+          "values": [
+            {
+              "call": "and",
+              "args": {
+                "values": [
+                  {
+                    "path": "/draft/postevent/channels/web/enabled"
+                  },
+                  {
+                    "call": "not",
+                    "args": {
+                      "value": {
+                        "call": "equals",
+                        "args": {
+                          "value": {
+                            "call": "sum",
+                            "args": {
+                              "value": [
+                                {
+                                  "path": "/draft/postevent/channels/web/patterns/discovering"
+                                },
+                                {
+                                  "path": "/draft/postevent/channels/web/patterns/searching"
+                                },
+                                {
+                                  "path": "/draft/postevent/channels/web/patterns/considering"
+                                },
+                                {
+                                  "path": "/draft/postevent/channels/web/patterns/buying"
+                                }
+                              ]
+                            }
+                          },
+                          "to": 100
+                        }
+                      }
+                    }
+                  }
+                ]
+              }
+            },
+            {
+              "call": "and",
+              "args": {
+                "values": [
+                  {
+                    "path": "/draft/postevent/channels/mobileApp/enabled"
+                  },
+                  {
+                    "call": "not",
+                    "args": {
+                      "value": {
+                        "call": "equals",
+                        "args": {
+                          "value": {
+                            "call": "sum",
+                            "args": {
+                              "value": [
+                                {
+                                  "path": "/draft/postevent/channels/mobileApp/patterns/discovering"
+                                },
+                                {
+                                  "path": "/draft/postevent/channels/mobileApp/patterns/searching"
+                                },
+                                {
+                                  "path": "/draft/postevent/channels/mobileApp/patterns/considering"
+                                },
+                                {
+                                  "path": "/draft/postevent/channels/mobileApp/patterns/buying"
+                                }
+                              ]
+                            }
+                          },
+                          "to": 100
+                        }
+                      }
+                    }
+                  }
+                ]
+              }
+            },
+            {
+              "call": "and",
+              "args": {
+                "values": [
+                  {
+                    "path": "/draft/postevent/channels/sms/enabled"
+                  },
+                  {
+                    "call": "not",
+                    "args": {
+                      "value": {
+                        "call": "equals",
+                        "args": {
+                          "value": {
+                            "call": "sum",
+                            "args": {
+                              "value": [
+                                {
+                                  "path": "/draft/postevent/channels/sms/patterns/discovering"
+                                },
+                                {
+                                  "path": "/draft/postevent/channels/sms/patterns/searching"
+                                },
+                                {
+                                  "path": "/draft/postevent/channels/sms/patterns/considering"
+                                },
+                                {
+                                  "path": "/draft/postevent/channels/sms/patterns/buying"
+                                }
+                              ]
+                            }
+                          },
+                          "to": 100
+                        }
+                      }
+                    }
+                  }
+                ]
+              }
+            },
+            {
+              "call": "and",
+              "args": {
+                "values": [
+                  {
+                    "path": "/draft/postevent/channels/crm/enabled"
+                  },
+                  {
+                    "call": "not",
+                    "args": {
+                      "value": {
+                        "call": "equals",
+                        "args": {
+                          "value": {
+                            "call": "sum",
+                            "args": {
+                              "value": [
+                                {
+                                  "path": "/draft/postevent/channels/crm/patterns/discovering"
+                                },
+                                {
+                                  "path": "/draft/postevent/channels/crm/patterns/searching"
+                                },
+                                {
+                                  "path": "/draft/postevent/channels/crm/patterns/considering"
+                                },
+                                {
+                                  "path": "/draft/postevent/channels/crm/patterns/buying"
+                                }
+                              ]
+                            }
+                          },
+                          "to": 100
+                        }
+                      }
+                    }
+                  }
+                ]
+              }
+            },
+            {
+              "call": "and",
+              "args": {
+                "values": [
+                  {
+                    "path": "/draft/postevent/channels/social/enabled"
+                  },
+                  {
+                    "call": "not",
+                    "args": {
+                      "value": {
+                        "call": "equals",
+                        "args": {
+                          "value": {
+                            "call": "sum",
+                            "args": {
+                              "value": [
+                                {
+                                  "path": "/draft/postevent/channels/social/patterns/discovering"
+                                },
+                                {
+                                  "path": "/draft/postevent/channels/social/patterns/searching"
+                                },
+                                {
+                                  "path": "/draft/postevent/channels/social/patterns/considering"
+                                },
+                                {
+                                  "path": "/draft/postevent/channels/social/patterns/buying"
+                                }
+                              ]
+                            }
+                          },
+                          "to": 100
+                        }
+                      }
+                    }
+                  }
+                ]
+              }
+            },
+            {
+              "call": "and",
+              "args": {
+                "values": [
+                  {
+                    "path": "/draft/postevent/channels/chat/enabled"
+                  },
+                  {
+                    "call": "not",
+                    "args": {
+                      "value": {
+                        "call": "equals",
+                        "args": {
+                          "value": {
+                            "call": "sum",
+                            "args": {
+                              "value": [
+                                {
+                                  "path": "/draft/postevent/channels/chat/patterns/discovering"
+                                },
+                                {
+                                  "path": "/draft/postevent/channels/chat/patterns/searching"
+                                },
+                                {
+                                  "path": "/draft/postevent/channels/chat/patterns/considering"
+                                },
+                                {
+                                  "path": "/draft/postevent/channels/chat/patterns/buying"
+                                }
+                              ]
+                            }
+                          },
+                          "to": 100
+                        }
+                      }
+                    }
+                  }
+                ]
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "web-card",
+      "component": "Column",
+      "gap": 12,
+      "padding": 12,
+      "borderWidth": 2,
+      "borderRadius": "lg",
+      "borderColor": "gray-300",
+      "backgroundColor": "gray-75",
+      "style": {
+        "minWidth": 0,
+        "width": "100%",
+        "boxSizing": "border-box",
+        "borderWidth": 3
+      },
+      "children": [
+        "web-header",
+        "web-title",
+        "web-count",
+        "web-authenticated",
+        "web-authenticated-value",
+        "web-pattern-heading",
+        "web-discovering",
+        "web-searching",
+        "web-considering",
+        "web-buying",
+        "web-total",
+        "web-error"
+      ]
+    },
+    {
+      "id": "web-header",
+      "component": "Row",
+      "gap": 8,
+      "justify": "space-between",
+      "align": "start",
+      "children": [
+        "web-enabled",
+        "web-icon"
+      ]
+    },
+    {
+      "id": "web-enabled",
+      "component": "Checkbox",
+      "label": "Activate Web",
+      "isSelected": {
+        "path": "/draft/postevent/channels/web/enabled"
+      },
+      "isDisabled": false
+    },
+    {
+      "id": "web-icon",
+      "component": "Image",
+      "width": 28,
+      "height": 28,
+      "fit": "contain",
+      "src": "https://api.iconify.design/lucide/globe.svg?color=%237363db",
+      "alt": "Web channel"
+    },
+    {
+      "id": "web-title",
+      "component": "Text",
+      "style": "heading",
+      "text": "Web"
+    },
+    {
+      "id": "web-count",
+      "component": "NumberField",
+      "label": "Event count",
+      "description": "Whole events; no upper limit.",
+      "value": {
+        "path": "/draft/postevent/channels/web/eventCount"
+      },
+      "minValue": 0,
+      "step": 1,
+      "isRequired": {
+        "path": "/draft/postevent/channels/web/enabled"
+      },
+      "isDisabled": {
+        "call": "not",
+        "args": {
+          "value": {
+            "path": "/draft/postevent/channels/web/enabled"
+          }
+        }
+      }
+    },
+    {
+      "id": "web-authenticated",
+      "component": "Slider",
+      "label": "Percentage authenticated",
+      "value": {
+        "path": "/draft/postevent/channels/web/authenticatedPercentage"
+      },
+      "minValue": 0,
+      "maxValue": 100,
+      "step": 1,
+      "isDisabled": {
+        "call": "not",
+        "args": {
+          "value": {
+            "path": "/draft/postevent/channels/web/enabled"
+          }
+        }
+      }
+    },
+    {
+      "id": "web-authenticated-value",
+      "component": "Text",
+      "style": "detail",
+      "text": {
+        "call": "join",
+        "args": {
+          "value": [
+            {
+              "path": "/draft/postevent/channels/web/authenticatedPercentage"
+            },
+            "% authenticated"
+          ],
+          "separator": ""
+        }
+      }
+    },
+    {
+      "id": "web-pattern-heading",
+      "component": "Text",
+      "style": "heading",
+      "text": "Event pattern (% of clicks)"
+    },
+    {
+      "id": "web-discovering",
+      "component": "NumberField",
+      "label": "Discovering (%)",
+      "value": {
+        "path": "/draft/postevent/channels/web/patterns/discovering"
+      },
+      "minValue": 0,
+      "maxValue": 100,
+      "step": 1,
+      "isRequired": {
+        "path": "/draft/postevent/channels/web/enabled"
+      },
+      "isDisabled": {
+        "call": "not",
+        "args": {
+          "value": {
+            "path": "/draft/postevent/channels/web/enabled"
+          }
+        }
+      }
+    },
+    {
+      "id": "web-searching",
+      "component": "NumberField",
+      "label": "Searching (%)",
+      "value": {
+        "path": "/draft/postevent/channels/web/patterns/searching"
+      },
+      "minValue": 0,
+      "maxValue": 100,
+      "step": 1,
+      "isRequired": {
+        "path": "/draft/postevent/channels/web/enabled"
+      },
+      "isDisabled": {
+        "call": "not",
+        "args": {
+          "value": {
+            "path": "/draft/postevent/channels/web/enabled"
+          }
+        }
+      }
+    },
+    {
+      "id": "web-considering",
+      "component": "NumberField",
+      "label": "Considering (%)",
+      "value": {
+        "path": "/draft/postevent/channels/web/patterns/considering"
+      },
+      "minValue": 0,
+      "maxValue": 100,
+      "step": 1,
+      "isRequired": {
+        "path": "/draft/postevent/channels/web/enabled"
+      },
+      "isDisabled": {
+        "call": "not",
+        "args": {
+          "value": {
+            "path": "/draft/postevent/channels/web/enabled"
+          }
+        }
+      }
+    },
+    {
+      "id": "web-buying",
+      "component": "NumberField",
+      "label": "Buying (%)",
+      "value": {
+        "path": "/draft/postevent/channels/web/patterns/buying"
+      },
+      "minValue": 0,
+      "maxValue": 100,
+      "step": 1,
+      "isRequired": {
+        "path": "/draft/postevent/channels/web/enabled"
+      },
+      "isDisabled": {
+        "call": "not",
+        "args": {
+          "value": {
+            "path": "/draft/postevent/channels/web/enabled"
+          }
+        }
+      }
+    },
+    {
+      "id": "web-total",
+      "component": "Text",
+      "style": "detail",
+      "text": {
+        "call": "join",
+        "args": {
+          "value": [
+            "Total: ",
+            {
+              "call": "sum",
+              "args": {
+                "value": [
+                  {
+                    "path": "/draft/postevent/channels/web/patterns/discovering"
+                  },
+                  {
+                    "path": "/draft/postevent/channels/web/patterns/searching"
+                  },
+                  {
+                    "path": "/draft/postevent/channels/web/patterns/considering"
+                  },
+                  {
+                    "path": "/draft/postevent/channels/web/patterns/buying"
+                  }
+                ]
+              }
+            },
+            "% / 100%"
+          ],
+          "separator": ""
+        }
+      },
+      "color": {
+        "call": "if",
+        "args": {
+          "test": {
+            "call": "and",
+            "args": {
+              "values": [
+                {
+                  "path": "/draft/postevent/channels/web/enabled"
+                },
+                {
+                  "call": "not",
+                  "args": {
+                    "value": {
+                      "call": "equals",
+                      "args": {
+                        "value": {
+                          "call": "sum",
+                          "args": {
+                            "value": [
+                              {
+                                "path": "/draft/postevent/channels/web/patterns/discovering"
+                              },
+                              {
+                                "path": "/draft/postevent/channels/web/patterns/searching"
+                              },
+                              {
+                                "path": "/draft/postevent/channels/web/patterns/considering"
+                              },
+                              {
+                                "path": "/draft/postevent/channels/web/patterns/buying"
+                              }
+                            ]
+                          }
+                        },
+                        "to": 100
+                      }
+                    }
+                  }
+                }
+              ]
+            }
+          },
+          "then": "negative",
+          "else": "default"
+        }
+      }
+    },
+    {
+      "id": "web-error",
+      "component": "Text",
+      "style": "detail",
+      "color": "negative",
+      "visible": {
+        "call": "and",
+        "args": {
+          "values": [
+            {
+              "path": "/draft/postevent/channels/web/enabled"
+            },
+            {
+              "call": "not",
+              "args": {
+                "value": {
+                  "call": "equals",
+                  "args": {
+                    "value": {
+                      "call": "sum",
+                      "args": {
+                        "value": [
+                          {
+                            "path": "/draft/postevent/channels/web/patterns/discovering"
+                          },
+                          {
+                            "path": "/draft/postevent/channels/web/patterns/searching"
+                          },
+                          {
+                            "path": "/draft/postevent/channels/web/patterns/considering"
+                          },
+                          {
+                            "path": "/draft/postevent/channels/web/patterns/buying"
+                          }
+                        ]
+                      }
+                    },
+                    "to": 100
+                  }
+                }
+              }
+            }
+          ]
+        }
+      },
+      "text": "Event pattern must total 100%."
+    },
+    {
+      "id": "mobileApp-card",
+      "component": "Column",
+      "gap": 12,
+      "padding": 12,
+      "borderWidth": 2,
+      "borderRadius": "lg",
+      "borderColor": "gray-300",
+      "backgroundColor": "gray-75",
+      "style": {
+        "minWidth": 0,
+        "width": "100%",
+        "boxSizing": "border-box",
+        "borderWidth": 3
+      },
+      "children": [
+        "mobileApp-header",
+        "mobileApp-title",
+        "mobileApp-count",
+        "mobileApp-authenticated",
+        "mobileApp-authenticated-value",
+        "mobileApp-pattern-heading",
+        "mobileApp-discovering",
+        "mobileApp-searching",
+        "mobileApp-considering",
+        "mobileApp-buying",
+        "mobileApp-total",
+        "mobileApp-error"
+      ]
+    },
+    {
+      "id": "mobileApp-header",
+      "component": "Row",
+      "gap": 8,
+      "justify": "space-between",
+      "align": "start",
+      "children": [
+        "mobileApp-enabled",
+        "mobileApp-icon"
+      ]
+    },
+    {
+      "id": "mobileApp-enabled",
+      "component": "Checkbox",
+      "label": "Activate Mobile app",
+      "isSelected": {
+        "path": "/draft/postevent/channels/mobileApp/enabled"
+      },
+      "isDisabled": false
+    },
+    {
+      "id": "mobileApp-icon",
+      "component": "Image",
+      "width": 28,
+      "height": 28,
+      "fit": "contain",
+      "src": "https://api.iconify.design/lucide/smartphone.svg?color=%237363db",
+      "alt": "Mobile app channel"
+    },
+    {
+      "id": "mobileApp-title",
+      "component": "Text",
+      "style": "heading",
+      "text": "Mobile app"
+    },
+    {
+      "id": "mobileApp-count",
+      "component": "NumberField",
+      "label": "Event count",
+      "description": "Whole events; no upper limit.",
+      "value": {
+        "path": "/draft/postevent/channels/mobileApp/eventCount"
+      },
+      "minValue": 0,
+      "step": 1,
+      "isRequired": {
+        "path": "/draft/postevent/channels/mobileApp/enabled"
+      },
+      "isDisabled": {
+        "call": "not",
+        "args": {
+          "value": {
+            "path": "/draft/postevent/channels/mobileApp/enabled"
+          }
+        }
+      }
+    },
+    {
+      "id": "mobileApp-authenticated",
+      "component": "Slider",
+      "label": "Percentage authenticated",
+      "value": {
+        "path": "/draft/postevent/channels/mobileApp/authenticatedPercentage"
+      },
+      "minValue": 0,
+      "maxValue": 100,
+      "step": 1,
+      "isDisabled": {
+        "call": "not",
+        "args": {
+          "value": {
+            "path": "/draft/postevent/channels/mobileApp/enabled"
+          }
+        }
+      }
+    },
+    {
+      "id": "mobileApp-authenticated-value",
+      "component": "Text",
+      "style": "detail",
+      "text": {
+        "call": "join",
+        "args": {
+          "value": [
+            {
+              "path": "/draft/postevent/channels/mobileApp/authenticatedPercentage"
+            },
+            "% authenticated"
+          ],
+          "separator": ""
+        }
+      }
+    },
+    {
+      "id": "mobileApp-pattern-heading",
+      "component": "Text",
+      "style": "heading",
+      "text": "Event pattern (% of clicks)"
+    },
+    {
+      "id": "mobileApp-discovering",
+      "component": "NumberField",
+      "label": "Discovering (%)",
+      "value": {
+        "path": "/draft/postevent/channels/mobileApp/patterns/discovering"
+      },
+      "minValue": 0,
+      "maxValue": 100,
+      "step": 1,
+      "isRequired": {
+        "path": "/draft/postevent/channels/mobileApp/enabled"
+      },
+      "isDisabled": {
+        "call": "not",
+        "args": {
+          "value": {
+            "path": "/draft/postevent/channels/mobileApp/enabled"
+          }
+        }
+      }
+    },
+    {
+      "id": "mobileApp-searching",
+      "component": "NumberField",
+      "label": "Searching (%)",
+      "value": {
+        "path": "/draft/postevent/channels/mobileApp/patterns/searching"
+      },
+      "minValue": 0,
+      "maxValue": 100,
+      "step": 1,
+      "isRequired": {
+        "path": "/draft/postevent/channels/mobileApp/enabled"
+      },
+      "isDisabled": {
+        "call": "not",
+        "args": {
+          "value": {
+            "path": "/draft/postevent/channels/mobileApp/enabled"
+          }
+        }
+      }
+    },
+    {
+      "id": "mobileApp-considering",
+      "component": "NumberField",
+      "label": "Considering (%)",
+      "value": {
+        "path": "/draft/postevent/channels/mobileApp/patterns/considering"
+      },
+      "minValue": 0,
+      "maxValue": 100,
+      "step": 1,
+      "isRequired": {
+        "path": "/draft/postevent/channels/mobileApp/enabled"
+      },
+      "isDisabled": {
+        "call": "not",
+        "args": {
+          "value": {
+            "path": "/draft/postevent/channels/mobileApp/enabled"
+          }
+        }
+      }
+    },
+    {
+      "id": "mobileApp-buying",
+      "component": "NumberField",
+      "label": "Buying (%)",
+      "value": {
+        "path": "/draft/postevent/channels/mobileApp/patterns/buying"
+      },
+      "minValue": 0,
+      "maxValue": 100,
+      "step": 1,
+      "isRequired": {
+        "path": "/draft/postevent/channels/mobileApp/enabled"
+      },
+      "isDisabled": {
+        "call": "not",
+        "args": {
+          "value": {
+            "path": "/draft/postevent/channels/mobileApp/enabled"
+          }
+        }
+      }
+    },
+    {
+      "id": "mobileApp-total",
+      "component": "Text",
+      "style": "detail",
+      "text": {
+        "call": "join",
+        "args": {
+          "value": [
+            "Total: ",
+            {
+              "call": "sum",
+              "args": {
+                "value": [
+                  {
+                    "path": "/draft/postevent/channels/mobileApp/patterns/discovering"
+                  },
+                  {
+                    "path": "/draft/postevent/channels/mobileApp/patterns/searching"
+                  },
+                  {
+                    "path": "/draft/postevent/channels/mobileApp/patterns/considering"
+                  },
+                  {
+                    "path": "/draft/postevent/channels/mobileApp/patterns/buying"
+                  }
+                ]
+              }
+            },
+            "% / 100%"
+          ],
+          "separator": ""
+        }
+      },
+      "color": {
+        "call": "if",
+        "args": {
+          "test": {
+            "call": "and",
+            "args": {
+              "values": [
+                {
+                  "path": "/draft/postevent/channels/mobileApp/enabled"
+                },
+                {
+                  "call": "not",
+                  "args": {
+                    "value": {
+                      "call": "equals",
+                      "args": {
+                        "value": {
+                          "call": "sum",
+                          "args": {
+                            "value": [
+                              {
+                                "path": "/draft/postevent/channels/mobileApp/patterns/discovering"
+                              },
+                              {
+                                "path": "/draft/postevent/channels/mobileApp/patterns/searching"
+                              },
+                              {
+                                "path": "/draft/postevent/channels/mobileApp/patterns/considering"
+                              },
+                              {
+                                "path": "/draft/postevent/channels/mobileApp/patterns/buying"
+                              }
+                            ]
+                          }
+                        },
+                        "to": 100
+                      }
+                    }
+                  }
+                }
+              ]
+            }
+          },
+          "then": "negative",
+          "else": "default"
+        }
+      }
+    },
+    {
+      "id": "mobileApp-error",
+      "component": "Text",
+      "style": "detail",
+      "color": "negative",
+      "visible": {
+        "call": "and",
+        "args": {
+          "values": [
+            {
+              "path": "/draft/postevent/channels/mobileApp/enabled"
+            },
+            {
+              "call": "not",
+              "args": {
+                "value": {
+                  "call": "equals",
+                  "args": {
+                    "value": {
+                      "call": "sum",
+                      "args": {
+                        "value": [
+                          {
+                            "path": "/draft/postevent/channels/mobileApp/patterns/discovering"
+                          },
+                          {
+                            "path": "/draft/postevent/channels/mobileApp/patterns/searching"
+                          },
+                          {
+                            "path": "/draft/postevent/channels/mobileApp/patterns/considering"
+                          },
+                          {
+                            "path": "/draft/postevent/channels/mobileApp/patterns/buying"
+                          }
+                        ]
+                      }
+                    },
+                    "to": 100
+                  }
+                }
+              }
+            }
+          ]
+        }
+      },
+      "text": "Event pattern must total 100%."
+    },
+    {
+      "id": "sms-card",
+      "component": "Column",
+      "gap": 12,
+      "padding": 12,
+      "borderWidth": 2,
+      "borderRadius": "lg",
+      "borderColor": "gray-300",
+      "backgroundColor": "gray-75",
+      "style": {
+        "minWidth": 0,
+        "width": "100%",
+        "boxSizing": "border-box",
+        "borderWidth": 3
+      },
+      "children": [
+        "sms-header",
+        "sms-title",
+        "sms-count",
+        "sms-authenticated",
+        "sms-authenticated-value",
+        "sms-pattern-heading",
+        "sms-discovering",
+        "sms-searching",
+        "sms-considering",
+        "sms-buying",
+        "sms-total",
+        "sms-error"
+      ]
+    },
+    {
+      "id": "sms-header",
+      "component": "Row",
+      "gap": 8,
+      "justify": "space-between",
+      "align": "start",
+      "children": [
+        "sms-enabled",
+        "sms-icon"
+      ]
+    },
+    {
+      "id": "sms-enabled",
+      "component": "Checkbox",
+      "label": "Activate Mobile (SMS)",
+      "isSelected": {
+        "path": "/draft/postevent/channels/sms/enabled"
+      },
+      "isDisabled": false
+    },
+    {
+      "id": "sms-icon",
+      "component": "Image",
+      "width": 28,
+      "height": 28,
+      "fit": "contain",
+      "src": "https://api.iconify.design/lucide/message-square-text.svg?color=%237363db",
+      "alt": "Mobile (SMS) channel"
+    },
+    {
+      "id": "sms-title",
+      "component": "Text",
+      "style": "heading",
+      "text": "Mobile (SMS)"
+    },
+    {
+      "id": "sms-count",
+      "component": "NumberField",
+      "label": "Event count",
+      "description": "Whole events; no upper limit.",
+      "value": {
+        "path": "/draft/postevent/channels/sms/eventCount"
+      },
+      "minValue": 0,
+      "step": 1,
+      "isRequired": {
+        "path": "/draft/postevent/channels/sms/enabled"
+      },
+      "isDisabled": {
+        "call": "not",
+        "args": {
+          "value": {
+            "path": "/draft/postevent/channels/sms/enabled"
+          }
+        }
+      }
+    },
+    {
+      "id": "sms-authenticated",
+      "component": "Slider",
+      "label": "Percentage authenticated",
+      "value": {
+        "path": "/draft/postevent/channels/sms/authenticatedPercentage"
+      },
+      "minValue": 0,
+      "maxValue": 100,
+      "step": 1,
+      "isDisabled": {
+        "call": "not",
+        "args": {
+          "value": {
+            "path": "/draft/postevent/channels/sms/enabled"
+          }
+        }
+      }
+    },
+    {
+      "id": "sms-authenticated-value",
+      "component": "Text",
+      "style": "detail",
+      "text": {
+        "call": "join",
+        "args": {
+          "value": [
+            {
+              "path": "/draft/postevent/channels/sms/authenticatedPercentage"
+            },
+            "% authenticated"
+          ],
+          "separator": ""
+        }
+      }
+    },
+    {
+      "id": "sms-pattern-heading",
+      "component": "Text",
+      "style": "heading",
+      "text": "Event pattern (% of clicks)"
+    },
+    {
+      "id": "sms-discovering",
+      "component": "NumberField",
+      "label": "Discovering (%)",
+      "value": {
+        "path": "/draft/postevent/channels/sms/patterns/discovering"
+      },
+      "minValue": 0,
+      "maxValue": 100,
+      "step": 1,
+      "isRequired": {
+        "path": "/draft/postevent/channels/sms/enabled"
+      },
+      "isDisabled": {
+        "call": "not",
+        "args": {
+          "value": {
+            "path": "/draft/postevent/channels/sms/enabled"
+          }
+        }
+      }
+    },
+    {
+      "id": "sms-searching",
+      "component": "NumberField",
+      "label": "Searching (%)",
+      "value": {
+        "path": "/draft/postevent/channels/sms/patterns/searching"
+      },
+      "minValue": 0,
+      "maxValue": 100,
+      "step": 1,
+      "isRequired": {
+        "path": "/draft/postevent/channels/sms/enabled"
+      },
+      "isDisabled": {
+        "call": "not",
+        "args": {
+          "value": {
+            "path": "/draft/postevent/channels/sms/enabled"
+          }
+        }
+      }
+    },
+    {
+      "id": "sms-considering",
+      "component": "NumberField",
+      "label": "Considering (%)",
+      "value": {
+        "path": "/draft/postevent/channels/sms/patterns/considering"
+      },
+      "minValue": 0,
+      "maxValue": 100,
+      "step": 1,
+      "isRequired": {
+        "path": "/draft/postevent/channels/sms/enabled"
+      },
+      "isDisabled": {
+        "call": "not",
+        "args": {
+          "value": {
+            "path": "/draft/postevent/channels/sms/enabled"
+          }
+        }
+      }
+    },
+    {
+      "id": "sms-buying",
+      "component": "NumberField",
+      "label": "Buying (%)",
+      "value": {
+        "path": "/draft/postevent/channels/sms/patterns/buying"
+      },
+      "minValue": 0,
+      "maxValue": 100,
+      "step": 1,
+      "isRequired": {
+        "path": "/draft/postevent/channels/sms/enabled"
+      },
+      "isDisabled": {
+        "call": "not",
+        "args": {
+          "value": {
+            "path": "/draft/postevent/channels/sms/enabled"
+          }
+        }
+      }
+    },
+    {
+      "id": "sms-total",
+      "component": "Text",
+      "style": "detail",
+      "text": {
+        "call": "join",
+        "args": {
+          "value": [
+            "Total: ",
+            {
+              "call": "sum",
+              "args": {
+                "value": [
+                  {
+                    "path": "/draft/postevent/channels/sms/patterns/discovering"
+                  },
+                  {
+                    "path": "/draft/postevent/channels/sms/patterns/searching"
+                  },
+                  {
+                    "path": "/draft/postevent/channels/sms/patterns/considering"
+                  },
+                  {
+                    "path": "/draft/postevent/channels/sms/patterns/buying"
+                  }
+                ]
+              }
+            },
+            "% / 100%"
+          ],
+          "separator": ""
+        }
+      },
+      "color": {
+        "call": "if",
+        "args": {
+          "test": {
+            "call": "and",
+            "args": {
+              "values": [
+                {
+                  "path": "/draft/postevent/channels/sms/enabled"
+                },
+                {
+                  "call": "not",
+                  "args": {
+                    "value": {
+                      "call": "equals",
+                      "args": {
+                        "value": {
+                          "call": "sum",
+                          "args": {
+                            "value": [
+                              {
+                                "path": "/draft/postevent/channels/sms/patterns/discovering"
+                              },
+                              {
+                                "path": "/draft/postevent/channels/sms/patterns/searching"
+                              },
+                              {
+                                "path": "/draft/postevent/channels/sms/patterns/considering"
+                              },
+                              {
+                                "path": "/draft/postevent/channels/sms/patterns/buying"
+                              }
+                            ]
+                          }
+                        },
+                        "to": 100
+                      }
+                    }
+                  }
+                }
+              ]
+            }
+          },
+          "then": "negative",
+          "else": "default"
+        }
+      }
+    },
+    {
+      "id": "sms-error",
+      "component": "Text",
+      "style": "detail",
+      "color": "negative",
+      "visible": {
+        "call": "and",
+        "args": {
+          "values": [
+            {
+              "path": "/draft/postevent/channels/sms/enabled"
+            },
+            {
+              "call": "not",
+              "args": {
+                "value": {
+                  "call": "equals",
+                  "args": {
+                    "value": {
+                      "call": "sum",
+                      "args": {
+                        "value": [
+                          {
+                            "path": "/draft/postevent/channels/sms/patterns/discovering"
+                          },
+                          {
+                            "path": "/draft/postevent/channels/sms/patterns/searching"
+                          },
+                          {
+                            "path": "/draft/postevent/channels/sms/patterns/considering"
+                          },
+                          {
+                            "path": "/draft/postevent/channels/sms/patterns/buying"
+                          }
+                        ]
+                      }
+                    },
+                    "to": 100
+                  }
+                }
+              }
+            }
+          ]
+        }
+      },
+      "text": "Event pattern must total 100%."
+    },
+    {
+      "id": "crm-card",
+      "component": "Column",
+      "gap": 12,
+      "padding": 12,
+      "borderWidth": 2,
+      "borderRadius": "lg",
+      "borderColor": "gray-300",
+      "backgroundColor": "gray-75",
+      "style": {
+        "minWidth": 0,
+        "width": "100%",
+        "boxSizing": "border-box",
+        "borderWidth": 3
+      },
+      "children": [
+        "crm-header",
+        "crm-title",
+        "crm-count",
+        "crm-authenticated",
+        "crm-authenticated-value",
+        "crm-pattern-heading",
+        "crm-discovering",
+        "crm-searching",
+        "crm-considering",
+        "crm-buying",
+        "crm-total",
+        "crm-error"
+      ]
+    },
+    {
+      "id": "crm-header",
+      "component": "Row",
+      "gap": 8,
+      "justify": "space-between",
+      "align": "start",
+      "children": [
+        "crm-enabled",
+        "crm-icon"
+      ]
+    },
+    {
+      "id": "crm-enabled",
+      "component": "Checkbox",
+      "label": "Activate CRM",
+      "isSelected": {
+        "path": "/draft/postevent/channels/crm/enabled"
+      },
+      "isDisabled": false
+    },
+    {
+      "id": "crm-icon",
+      "component": "Image",
+      "width": 28,
+      "height": 28,
+      "fit": "contain",
+      "src": "https://api.iconify.design/lucide/contact-round.svg?color=%237363db",
+      "alt": "CRM channel"
+    },
+    {
+      "id": "crm-title",
+      "component": "Text",
+      "style": "heading",
+      "text": "CRM"
+    },
+    {
+      "id": "crm-count",
+      "component": "NumberField",
+      "label": "Event count",
+      "description": "Whole events; no upper limit.",
+      "value": {
+        "path": "/draft/postevent/channels/crm/eventCount"
+      },
+      "minValue": 0,
+      "step": 1,
+      "isRequired": {
+        "path": "/draft/postevent/channels/crm/enabled"
+      },
+      "isDisabled": {
+        "call": "not",
+        "args": {
+          "value": {
+            "path": "/draft/postevent/channels/crm/enabled"
+          }
+        }
+      }
+    },
+    {
+      "id": "crm-authenticated",
+      "component": "Slider",
+      "label": "Percentage authenticated",
+      "value": {
+        "path": "/draft/postevent/channels/crm/authenticatedPercentage"
+      },
+      "minValue": 0,
+      "maxValue": 100,
+      "step": 1,
+      "isDisabled": {
+        "call": "not",
+        "args": {
+          "value": {
+            "path": "/draft/postevent/channels/crm/enabled"
+          }
+        }
+      }
+    },
+    {
+      "id": "crm-authenticated-value",
+      "component": "Text",
+      "style": "detail",
+      "text": {
+        "call": "join",
+        "args": {
+          "value": [
+            {
+              "path": "/draft/postevent/channels/crm/authenticatedPercentage"
+            },
+            "% authenticated"
+          ],
+          "separator": ""
+        }
+      }
+    },
+    {
+      "id": "crm-pattern-heading",
+      "component": "Text",
+      "style": "heading",
+      "text": "Event pattern (% of clicks)"
+    },
+    {
+      "id": "crm-discovering",
+      "component": "NumberField",
+      "label": "Discovering (%)",
+      "value": {
+        "path": "/draft/postevent/channels/crm/patterns/discovering"
+      },
+      "minValue": 0,
+      "maxValue": 100,
+      "step": 1,
+      "isRequired": {
+        "path": "/draft/postevent/channels/crm/enabled"
+      },
+      "isDisabled": {
+        "call": "not",
+        "args": {
+          "value": {
+            "path": "/draft/postevent/channels/crm/enabled"
+          }
+        }
+      }
+    },
+    {
+      "id": "crm-searching",
+      "component": "NumberField",
+      "label": "Searching (%)",
+      "value": {
+        "path": "/draft/postevent/channels/crm/patterns/searching"
+      },
+      "minValue": 0,
+      "maxValue": 100,
+      "step": 1,
+      "isRequired": {
+        "path": "/draft/postevent/channels/crm/enabled"
+      },
+      "isDisabled": {
+        "call": "not",
+        "args": {
+          "value": {
+            "path": "/draft/postevent/channels/crm/enabled"
+          }
+        }
+      }
+    },
+    {
+      "id": "crm-considering",
+      "component": "NumberField",
+      "label": "Considering (%)",
+      "value": {
+        "path": "/draft/postevent/channels/crm/patterns/considering"
+      },
+      "minValue": 0,
+      "maxValue": 100,
+      "step": 1,
+      "isRequired": {
+        "path": "/draft/postevent/channels/crm/enabled"
+      },
+      "isDisabled": {
+        "call": "not",
+        "args": {
+          "value": {
+            "path": "/draft/postevent/channels/crm/enabled"
+          }
+        }
+      }
+    },
+    {
+      "id": "crm-buying",
+      "component": "NumberField",
+      "label": "Buying (%)",
+      "value": {
+        "path": "/draft/postevent/channels/crm/patterns/buying"
+      },
+      "minValue": 0,
+      "maxValue": 100,
+      "step": 1,
+      "isRequired": {
+        "path": "/draft/postevent/channels/crm/enabled"
+      },
+      "isDisabled": {
+        "call": "not",
+        "args": {
+          "value": {
+            "path": "/draft/postevent/channels/crm/enabled"
+          }
+        }
+      }
+    },
+    {
+      "id": "crm-total",
+      "component": "Text",
+      "style": "detail",
+      "text": {
+        "call": "join",
+        "args": {
+          "value": [
+            "Total: ",
+            {
+              "call": "sum",
+              "args": {
+                "value": [
+                  {
+                    "path": "/draft/postevent/channels/crm/patterns/discovering"
+                  },
+                  {
+                    "path": "/draft/postevent/channels/crm/patterns/searching"
+                  },
+                  {
+                    "path": "/draft/postevent/channels/crm/patterns/considering"
+                  },
+                  {
+                    "path": "/draft/postevent/channels/crm/patterns/buying"
+                  }
+                ]
+              }
+            },
+            "% / 100%"
+          ],
+          "separator": ""
+        }
+      },
+      "color": {
+        "call": "if",
+        "args": {
+          "test": {
+            "call": "and",
+            "args": {
+              "values": [
+                {
+                  "path": "/draft/postevent/channels/crm/enabled"
+                },
+                {
+                  "call": "not",
+                  "args": {
+                    "value": {
+                      "call": "equals",
+                      "args": {
+                        "value": {
+                          "call": "sum",
+                          "args": {
+                            "value": [
+                              {
+                                "path": "/draft/postevent/channels/crm/patterns/discovering"
+                              },
+                              {
+                                "path": "/draft/postevent/channels/crm/patterns/searching"
+                              },
+                              {
+                                "path": "/draft/postevent/channels/crm/patterns/considering"
+                              },
+                              {
+                                "path": "/draft/postevent/channels/crm/patterns/buying"
+                              }
+                            ]
+                          }
+                        },
+                        "to": 100
+                      }
+                    }
+                  }
+                }
+              ]
+            }
+          },
+          "then": "negative",
+          "else": "default"
+        }
+      }
+    },
+    {
+      "id": "crm-error",
+      "component": "Text",
+      "style": "detail",
+      "color": "negative",
+      "visible": {
+        "call": "and",
+        "args": {
+          "values": [
+            {
+              "path": "/draft/postevent/channels/crm/enabled"
+            },
+            {
+              "call": "not",
+              "args": {
+                "value": {
+                  "call": "equals",
+                  "args": {
+                    "value": {
+                      "call": "sum",
+                      "args": {
+                        "value": [
+                          {
+                            "path": "/draft/postevent/channels/crm/patterns/discovering"
+                          },
+                          {
+                            "path": "/draft/postevent/channels/crm/patterns/searching"
+                          },
+                          {
+                            "path": "/draft/postevent/channels/crm/patterns/considering"
+                          },
+                          {
+                            "path": "/draft/postevent/channels/crm/patterns/buying"
+                          }
+                        ]
+                      }
+                    },
+                    "to": 100
+                  }
+                }
+              }
+            }
+          ]
+        }
+      },
+      "text": "Event pattern must total 100%."
+    },
+    {
+      "id": "social-card",
+      "component": "Column",
+      "gap": 12,
+      "padding": 12,
+      "borderWidth": 2,
+      "borderRadius": "lg",
+      "borderColor": "gray-300",
+      "backgroundColor": "gray-75",
+      "style": {
+        "minWidth": 0,
+        "width": "100%",
+        "boxSizing": "border-box",
+        "borderWidth": 3
+      },
+      "children": [
+        "social-header",
+        "social-title",
+        "social-count",
+        "social-authenticated",
+        "social-authenticated-value",
+        "social-pattern-heading",
+        "social-discovering",
+        "social-searching",
+        "social-considering",
+        "social-buying",
+        "social-total",
+        "social-error"
+      ]
+    },
+    {
+      "id": "social-header",
+      "component": "Row",
+      "gap": 8,
+      "justify": "space-between",
+      "align": "start",
+      "children": [
+        "social-enabled",
+        "social-icon"
+      ]
+    },
+    {
+      "id": "social-enabled",
+      "component": "Checkbox",
+      "label": "Activate Social",
+      "isSelected": {
+        "path": "/draft/postevent/channels/social/enabled"
+      },
+      "isDisabled": false
+    },
+    {
+      "id": "social-icon",
+      "component": "Image",
+      "width": 28,
+      "height": 28,
+      "fit": "contain",
+      "src": "https://api.iconify.design/lucide/share-2.svg?color=%237363db",
+      "alt": "Social channel"
+    },
+    {
+      "id": "social-title",
+      "component": "Text",
+      "style": "heading",
+      "text": "Social"
+    },
+    {
+      "id": "social-count",
+      "component": "NumberField",
+      "label": "Event count",
+      "description": "Whole events; no upper limit.",
+      "value": {
+        "path": "/draft/postevent/channels/social/eventCount"
+      },
+      "minValue": 0,
+      "step": 1,
+      "isRequired": {
+        "path": "/draft/postevent/channels/social/enabled"
+      },
+      "isDisabled": {
+        "call": "not",
+        "args": {
+          "value": {
+            "path": "/draft/postevent/channels/social/enabled"
+          }
+        }
+      }
+    },
+    {
+      "id": "social-authenticated",
+      "component": "Slider",
+      "label": "Percentage authenticated",
+      "value": {
+        "path": "/draft/postevent/channels/social/authenticatedPercentage"
+      },
+      "minValue": 0,
+      "maxValue": 100,
+      "step": 1,
+      "isDisabled": {
+        "call": "not",
+        "args": {
+          "value": {
+            "path": "/draft/postevent/channels/social/enabled"
+          }
+        }
+      }
+    },
+    {
+      "id": "social-authenticated-value",
+      "component": "Text",
+      "style": "detail",
+      "text": {
+        "call": "join",
+        "args": {
+          "value": [
+            {
+              "path": "/draft/postevent/channels/social/authenticatedPercentage"
+            },
+            "% authenticated"
+          ],
+          "separator": ""
+        }
+      }
+    },
+    {
+      "id": "social-pattern-heading",
+      "component": "Text",
+      "style": "heading",
+      "text": "Event pattern (% of clicks)"
+    },
+    {
+      "id": "social-discovering",
+      "component": "NumberField",
+      "label": "Discovering (%)",
+      "value": {
+        "path": "/draft/postevent/channels/social/patterns/discovering"
+      },
+      "minValue": 0,
+      "maxValue": 100,
+      "step": 1,
+      "isRequired": {
+        "path": "/draft/postevent/channels/social/enabled"
+      },
+      "isDisabled": {
+        "call": "not",
+        "args": {
+          "value": {
+            "path": "/draft/postevent/channels/social/enabled"
+          }
+        }
+      }
+    },
+    {
+      "id": "social-searching",
+      "component": "NumberField",
+      "label": "Searching (%)",
+      "value": {
+        "path": "/draft/postevent/channels/social/patterns/searching"
+      },
+      "minValue": 0,
+      "maxValue": 100,
+      "step": 1,
+      "isRequired": {
+        "path": "/draft/postevent/channels/social/enabled"
+      },
+      "isDisabled": {
+        "call": "not",
+        "args": {
+          "value": {
+            "path": "/draft/postevent/channels/social/enabled"
+          }
+        }
+      }
+    },
+    {
+      "id": "social-considering",
+      "component": "NumberField",
+      "label": "Considering (%)",
+      "value": {
+        "path": "/draft/postevent/channels/social/patterns/considering"
+      },
+      "minValue": 0,
+      "maxValue": 100,
+      "step": 1,
+      "isRequired": {
+        "path": "/draft/postevent/channels/social/enabled"
+      },
+      "isDisabled": {
+        "call": "not",
+        "args": {
+          "value": {
+            "path": "/draft/postevent/channels/social/enabled"
+          }
+        }
+      }
+    },
+    {
+      "id": "social-buying",
+      "component": "NumberField",
+      "label": "Buying (%)",
+      "value": {
+        "path": "/draft/postevent/channels/social/patterns/buying"
+      },
+      "minValue": 0,
+      "maxValue": 100,
+      "step": 1,
+      "isRequired": {
+        "path": "/draft/postevent/channels/social/enabled"
+      },
+      "isDisabled": {
+        "call": "not",
+        "args": {
+          "value": {
+            "path": "/draft/postevent/channels/social/enabled"
+          }
+        }
+      }
+    },
+    {
+      "id": "social-total",
+      "component": "Text",
+      "style": "detail",
+      "text": {
+        "call": "join",
+        "args": {
+          "value": [
+            "Total: ",
+            {
+              "call": "sum",
+              "args": {
+                "value": [
+                  {
+                    "path": "/draft/postevent/channels/social/patterns/discovering"
+                  },
+                  {
+                    "path": "/draft/postevent/channels/social/patterns/searching"
+                  },
+                  {
+                    "path": "/draft/postevent/channels/social/patterns/considering"
+                  },
+                  {
+                    "path": "/draft/postevent/channels/social/patterns/buying"
+                  }
+                ]
+              }
+            },
+            "% / 100%"
+          ],
+          "separator": ""
+        }
+      },
+      "color": {
+        "call": "if",
+        "args": {
+          "test": {
+            "call": "and",
+            "args": {
+              "values": [
+                {
+                  "path": "/draft/postevent/channels/social/enabled"
+                },
+                {
+                  "call": "not",
+                  "args": {
+                    "value": {
+                      "call": "equals",
+                      "args": {
+                        "value": {
+                          "call": "sum",
+                          "args": {
+                            "value": [
+                              {
+                                "path": "/draft/postevent/channels/social/patterns/discovering"
+                              },
+                              {
+                                "path": "/draft/postevent/channels/social/patterns/searching"
+                              },
+                              {
+                                "path": "/draft/postevent/channels/social/patterns/considering"
+                              },
+                              {
+                                "path": "/draft/postevent/channels/social/patterns/buying"
+                              }
+                            ]
+                          }
+                        },
+                        "to": 100
+                      }
+                    }
+                  }
+                }
+              ]
+            }
+          },
+          "then": "negative",
+          "else": "default"
+        }
+      }
+    },
+    {
+      "id": "social-error",
+      "component": "Text",
+      "style": "detail",
+      "color": "negative",
+      "visible": {
+        "call": "and",
+        "args": {
+          "values": [
+            {
+              "path": "/draft/postevent/channels/social/enabled"
+            },
+            {
+              "call": "not",
+              "args": {
+                "value": {
+                  "call": "equals",
+                  "args": {
+                    "value": {
+                      "call": "sum",
+                      "args": {
+                        "value": [
+                          {
+                            "path": "/draft/postevent/channels/social/patterns/discovering"
+                          },
+                          {
+                            "path": "/draft/postevent/channels/social/patterns/searching"
+                          },
+                          {
+                            "path": "/draft/postevent/channels/social/patterns/considering"
+                          },
+                          {
+                            "path": "/draft/postevent/channels/social/patterns/buying"
+                          }
+                        ]
+                      }
+                    },
+                    "to": 100
+                  }
+                }
+              }
+            }
+          ]
+        }
+      },
+      "text": "Event pattern must total 100%."
+    },
+    {
+      "id": "chat-card",
+      "component": "Column",
+      "gap": 12,
+      "padding": 12,
+      "borderWidth": 2,
+      "borderRadius": "lg",
+      "borderColor": "gray-300",
+      "backgroundColor": "gray-75",
+      "style": {
+        "minWidth": 0,
+        "width": "100%",
+        "boxSizing": "border-box",
+        "borderWidth": 3
+      },
+      "children": [
+        "chat-header",
+        "chat-title",
+        "chat-count",
+        "chat-authenticated",
+        "chat-authenticated-value",
+        "chat-pattern-heading",
+        "chat-discovering",
+        "chat-searching",
+        "chat-considering",
+        "chat-buying",
+        "chat-total",
+        "chat-error"
+      ]
+    },
+    {
+      "id": "chat-header",
+      "component": "Row",
+      "gap": 8,
+      "justify": "space-between",
+      "align": "start",
+      "children": [
+        "chat-enabled",
+        "chat-icon"
+      ]
+    },
+    {
+      "id": "chat-enabled",
+      "component": "Checkbox",
+      "label": "Activate Chat (WhatsApp, Stackchat)",
+      "isSelected": {
+        "path": "/draft/postevent/channels/chat/enabled"
+      },
+      "isDisabled": false
+    },
+    {
+      "id": "chat-icon",
+      "component": "Image",
+      "width": 28,
+      "height": 28,
+      "fit": "contain",
+      "src": "https://api.iconify.design/lucide/messages-square.svg?color=%237363db",
+      "alt": "Chat (WhatsApp, Stackchat) channel"
+    },
+    {
+      "id": "chat-title",
+      "component": "Text",
+      "style": "heading",
+      "text": "Chat (WhatsApp, Stackchat)"
+    },
+    {
+      "id": "chat-count",
+      "component": "NumberField",
+      "label": "Event count",
+      "description": "Whole events; no upper limit.",
+      "value": {
+        "path": "/draft/postevent/channels/chat/eventCount"
+      },
+      "minValue": 0,
+      "step": 1,
+      "isRequired": {
+        "path": "/draft/postevent/channels/chat/enabled"
+      },
+      "isDisabled": {
+        "call": "not",
+        "args": {
+          "value": {
+            "path": "/draft/postevent/channels/chat/enabled"
+          }
+        }
+      }
+    },
+    {
+      "id": "chat-authenticated",
+      "component": "Slider",
+      "label": "Percentage authenticated",
+      "value": {
+        "path": "/draft/postevent/channels/chat/authenticatedPercentage"
+      },
+      "minValue": 0,
+      "maxValue": 100,
+      "step": 1,
+      "isDisabled": {
+        "call": "not",
+        "args": {
+          "value": {
+            "path": "/draft/postevent/channels/chat/enabled"
+          }
+        }
+      }
+    },
+    {
+      "id": "chat-authenticated-value",
+      "component": "Text",
+      "style": "detail",
+      "text": {
+        "call": "join",
+        "args": {
+          "value": [
+            {
+              "path": "/draft/postevent/channels/chat/authenticatedPercentage"
+            },
+            "% authenticated"
+          ],
+          "separator": ""
+        }
+      }
+    },
+    {
+      "id": "chat-pattern-heading",
+      "component": "Text",
+      "style": "heading",
+      "text": "Event pattern (% of clicks)"
+    },
+    {
+      "id": "chat-discovering",
+      "component": "NumberField",
+      "label": "Discovering (%)",
+      "value": {
+        "path": "/draft/postevent/channels/chat/patterns/discovering"
+      },
+      "minValue": 0,
+      "maxValue": 100,
+      "step": 1,
+      "isRequired": {
+        "path": "/draft/postevent/channels/chat/enabled"
+      },
+      "isDisabled": {
+        "call": "not",
+        "args": {
+          "value": {
+            "path": "/draft/postevent/channels/chat/enabled"
+          }
+        }
+      }
+    },
+    {
+      "id": "chat-searching",
+      "component": "NumberField",
+      "label": "Searching (%)",
+      "value": {
+        "path": "/draft/postevent/channels/chat/patterns/searching"
+      },
+      "minValue": 0,
+      "maxValue": 100,
+      "step": 1,
+      "isRequired": {
+        "path": "/draft/postevent/channels/chat/enabled"
+      },
+      "isDisabled": {
+        "call": "not",
+        "args": {
+          "value": {
+            "path": "/draft/postevent/channels/chat/enabled"
+          }
+        }
+      }
+    },
+    {
+      "id": "chat-considering",
+      "component": "NumberField",
+      "label": "Considering (%)",
+      "value": {
+        "path": "/draft/postevent/channels/chat/patterns/considering"
+      },
+      "minValue": 0,
+      "maxValue": 100,
+      "step": 1,
+      "isRequired": {
+        "path": "/draft/postevent/channels/chat/enabled"
+      },
+      "isDisabled": {
+        "call": "not",
+        "args": {
+          "value": {
+            "path": "/draft/postevent/channels/chat/enabled"
+          }
+        }
+      }
+    },
+    {
+      "id": "chat-buying",
+      "component": "NumberField",
+      "label": "Buying (%)",
+      "value": {
+        "path": "/draft/postevent/channels/chat/patterns/buying"
+      },
+      "minValue": 0,
+      "maxValue": 100,
+      "step": 1,
+      "isRequired": {
+        "path": "/draft/postevent/channels/chat/enabled"
+      },
+      "isDisabled": {
+        "call": "not",
+        "args": {
+          "value": {
+            "path": "/draft/postevent/channels/chat/enabled"
+          }
+        }
+      }
+    },
+    {
+      "id": "chat-total",
+      "component": "Text",
+      "style": "detail",
+      "text": {
+        "call": "join",
+        "args": {
+          "value": [
+            "Total: ",
+            {
+              "call": "sum",
+              "args": {
+                "value": [
+                  {
+                    "path": "/draft/postevent/channels/chat/patterns/discovering"
+                  },
+                  {
+                    "path": "/draft/postevent/channels/chat/patterns/searching"
+                  },
+                  {
+                    "path": "/draft/postevent/channels/chat/patterns/considering"
+                  },
+                  {
+                    "path": "/draft/postevent/channels/chat/patterns/buying"
+                  }
+                ]
+              }
+            },
+            "% / 100%"
+          ],
+          "separator": ""
+        }
+      },
+      "color": {
+        "call": "if",
+        "args": {
+          "test": {
+            "call": "and",
+            "args": {
+              "values": [
+                {
+                  "path": "/draft/postevent/channels/chat/enabled"
+                },
+                {
+                  "call": "not",
+                  "args": {
+                    "value": {
+                      "call": "equals",
+                      "args": {
+                        "value": {
+                          "call": "sum",
+                          "args": {
+                            "value": [
+                              {
+                                "path": "/draft/postevent/channels/chat/patterns/discovering"
+                              },
+                              {
+                                "path": "/draft/postevent/channels/chat/patterns/searching"
+                              },
+                              {
+                                "path": "/draft/postevent/channels/chat/patterns/considering"
+                              },
+                              {
+                                "path": "/draft/postevent/channels/chat/patterns/buying"
+                              }
+                            ]
+                          }
+                        },
+                        "to": 100
+                      }
+                    }
+                  }
+                }
+              ]
+            }
+          },
+          "then": "negative",
+          "else": "default"
+        }
+      }
+    },
+    {
+      "id": "chat-error",
+      "component": "Text",
+      "style": "detail",
+      "color": "negative",
+      "visible": {
+        "call": "and",
+        "args": {
+          "values": [
+            {
+              "path": "/draft/postevent/channels/chat/enabled"
+            },
+            {
+              "call": "not",
+              "args": {
+                "value": {
+                  "call": "equals",
+                  "args": {
+                    "value": {
+                      "call": "sum",
+                      "args": {
+                        "value": [
+                          {
+                            "path": "/draft/postevent/channels/chat/patterns/discovering"
+                          },
+                          {
+                            "path": "/draft/postevent/channels/chat/patterns/searching"
+                          },
+                          {
+                            "path": "/draft/postevent/channels/chat/patterns/considering"
+                          },
+                          {
+                            "path": "/draft/postevent/channels/chat/patterns/buying"
+                          }
+                        ]
+                      }
+                    },
+                    "to": 100
+                  }
+                }
+              }
+            }
+          ]
+        }
+      },
+      "text": "Event pattern must total 100%."
+    }
+  ]
+}

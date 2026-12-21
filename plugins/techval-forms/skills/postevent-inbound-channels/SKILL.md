@@ -1,9 +1,25 @@
 ---
 name: postevent-inbound-channels
-description: "Show or connect the PostEvent inbound channels form and handle its postevent_inbound_channels_submit event. Save the submitted checkbox selections with techval_postevent_submit_form, respect Coworker confirmation, hide the submitted form only after MongoDB confirms the save, and reply briefly. Does not trigger downstream PostEvent processing."
+description: "Preview the responsive PostEvent Events cards with event counts, authenticated percentage sliders, event-pattern percentages and submission-time naming; handle postevent_events_preview_submit without writes. For the legacy checkbox form, handle postevent_inbound_channels_submit with approved MongoDB saving and hide-after-save confirmation. Does not trigger downstream PostEvent processing."
 ---
 
 # PostEvent inbound channels
+
+## New Events card design
+
+For the new form design or a request to preview the Events/channel cards,
+follow [Events card design preview](references/events-preview.md) and render
+[events-form.json](references/events-form.json). This branch includes all six
+channels, up to five cards across, and the complete event configuration.
+It also owns `postevent_events_preview_submit` and submission-time naming.
+Do not load the older source snapshot as a substitute for this design.
+
+This expanded design is **preview-only** until the receiver supports its
+new fields and generated title. Never send a lossy channel-only submission
+or claim its settings were saved. The remaining instructions below apply
+only to the legacy checkbox form and `postevent_inbound_channels_submit`.
+
+## Legacy checkbox submission
 
 Use this skill for the **PostEvent inbound channels** form, including its
 Submit interaction. This is answer submission, not the generic synthetic
