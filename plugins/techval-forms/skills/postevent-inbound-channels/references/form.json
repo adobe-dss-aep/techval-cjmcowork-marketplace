@@ -1,0 +1,115 @@
+{
+  "catalogId": "https://ns.adobe.com/genui/catalogs/canvas/v1",
+  "title": "PostEvent inbound channels",
+  "dataModel": {
+    "draft": {
+      "postevent": {
+        "channels": {
+          "web": false,
+          "mobileApp": false,
+          "sms": false,
+          "crm": false,
+          "social": false,
+          "chat": false
+        }
+      }
+    }
+  },
+  "components": [
+    {
+      "id": "root",
+      "component": "Form",
+      "visible": true,
+      "children": [
+        "heading",
+        "instructions",
+        "web",
+        "mobileApp",
+        "sms",
+        "crm",
+        "social",
+        "chat",
+        "submit"
+      ],
+      "isDisabled": false,
+      "action": {
+        "call": "sendToChat",
+        "args": {
+          "message": {
+            "call": "stringify",
+            "args": {
+              "value": {
+                "event": "postevent_inbound_channels_submit",
+                "formInstanceId": "__FORM_INSTANCE_ID__",
+                "channels": {
+                  "path": "/draft/postevent/channels"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "heading",
+      "component": "Text",
+      "text": "Inbound channels",
+      "style": "heading"
+    },
+    {
+      "id": "instructions",
+      "component": "Text",
+      "text": "Select all channels that apply."
+    },
+    {
+      "id": "web",
+      "component": "Checkbox",
+      "label": "Web",
+      "isSelected": { "path": "/draft/postevent/channels/web" },
+      "isDisabled": false
+    },
+    {
+      "id": "mobileApp",
+      "component": "Checkbox",
+      "label": "Mobile app",
+      "isSelected": { "path": "/draft/postevent/channels/mobileApp" },
+      "isDisabled": false
+    },
+    {
+      "id": "sms",
+      "component": "Checkbox",
+      "label": "Mobile (SMS)",
+      "isSelected": { "path": "/draft/postevent/channels/sms" },
+      "isDisabled": false
+    },
+    {
+      "id": "crm",
+      "component": "Checkbox",
+      "label": "CRM",
+      "isSelected": { "path": "/draft/postevent/channels/crm" },
+      "isDisabled": false
+    },
+    {
+      "id": "social",
+      "component": "Checkbox",
+      "label": "Social",
+      "isSelected": { "path": "/draft/postevent/channels/social" },
+      "isDisabled": false
+    },
+    {
+      "id": "chat",
+      "component": "Checkbox",
+      "label": "Chat (WhatsApp, Stackchat)",
+      "isSelected": { "path": "/draft/postevent/channels/chat" },
+      "isDisabled": false
+    },
+    {
+      "id": "submit",
+      "component": "Button",
+      "label": "Submit",
+      "variant": "accent",
+      "type": "submit",
+      "isDisabled": false
+    }
+  ]
+}

@@ -8,7 +8,7 @@
     {
       "name": "techval-forms",
       "source": "./plugins/techval-forms",
-      "description": "Workflow skills for MCP identity, Adobe reads, form designs, campaign intake, and experimental UI testing."
+      "description": "Workflow skills for MCP identity, Adobe reads, form designs, campaign intake, experimental UI testing, and confirmed PostEvent channel submission."
     },
     {
       "name": "techval-weather",
