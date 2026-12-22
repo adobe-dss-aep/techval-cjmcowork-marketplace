@@ -13,8 +13,14 @@ fragment, not tool arguments or a generic Explorer preview request.
 - Replace `__FORM_INSTANCE_ID__` with a fresh host UUID for a new display.
   Retain its association with the actual native artifact ID. For an update,
   preserve both IDs and existing draft answers; do not remount/reset them.
-  When upgrading an earlier Events draft, initialize `newProfilesPercentage`
-  to 0 only where missing; never reset existing selections or values.
+  Do not automatically remount an earlier draft with this version's changed
+  SMS/CRM pattern contract or reinterpret its old percentages as new patterns.
+  Keep earlier mounted forms and their answers under their original version.
+  Use a new draft for this design unless the user explicitly requests migration.
+  For an explicit migration, preserve the earlier draft separately; carry
+  forward compatible counts, selections and remaining slider values, add only
+  missing fields, and have the user set the new SMS/CRM percentages. Do not
+  silently discard or normalize old answers.
 - Mount the complete reference's data model and all components. This preview
   is separate from the legacy submission workflow. Do not merge its nested
   channel configurations into the legacy six-boolean event.
@@ -49,20 +55,36 @@ fragment, not tool arguments or a generic Explorer preview request.
 
 ## Fields and defaults
 
-Each card has:
+Every count is a nonnegative whole number, initially 0, step 1, with no
+artificial maximum. Values must remain safe integers for exact JSON transport.
+Labels are **Visit count** (Web), **Session Count** (Mobile app),
+**Conversation count** (Mobile SMS), and **Event count** (CRM, Social, Chat).
+Only labels/description change; the bound model key remains `eventCount`.
 
-1. **Event count:** nonnegative whole number, initially 0, step 1, no artificial
-   upper bound. Values must remain safe integers for exact JSON transport.
-2. **Percentage authenticated:** slider from 0 to 100, step 1, initially 0,
-   with a separate live percentage readout.
-3. **New Profiles:** slider from 0 to 100%, step 1, initially 0, with its own
-   live percentage readout. It describes the percentage of new profiles for
-   that channel; it is separate from authentication and the event-pattern
-   distribution and does not participate in the pattern's 100% total.
-4. **Event pattern:** four numeric percentage inputs labeled Discovering,
-   Searching, Considering and Buying. Initially 25 each; each allows 0-100
-   in steps of 1. Show their live total and an inline error when an active
-   card's total is not exactly 100. Do not silently normalize percentages.
+Use exactly **Event pattern** as the heading on every channel (no clicks
+suffix). Each percentage field permits 0-100, step 1. Show the live total and
+an inline error if an active card's total is not 100. Do not normalize:
+
+| Channel | Pattern keys / labels | Initial percentages |
+| --- | --- | --- |
+| Mobile (SMS) | `activation`: Activation; `conversation`: Conversation | 50 / 50 |
+| CRM | `callCenter`: Call Center; `inPerson`: In-Person | 50 / 50 |
+| Web, Mobile app, Social, Chat | `discovering`: Discovering; `searching`: Searching; `considering`: Considering; `buying`: Buying | 25 each |
+
+**Percentage authenticated** exists only on Web, Mobile app, SMS and Chat.
+**New Profiles** exists on those channels and CRM. Each remaining slider is
+0-100%, step 1, initially 0, with its separate live readout. New Profiles is
+independent of authentication and the pattern total.
+
+Social has neither slider nor their readouts/model fields. Under its title,
+put a one-row section containing one native **Platforms** ChoicePicker with
+`selectionMode:"multiple"` and `expectedItemCount:"many"` (a compact selector,
+not three vertically stacked platform checkboxes). Its options are Instagram
+(`instagram`), Facebook (`facebook`) and Youtube (`youtube`). Bind the array to
+`/draft/postevent/channels/social/platforms`, initially empty. Any subset,
+including none or all three, is allowed; retain selections when Social is
+deactivated and disable the selector while inactive. The row must fit the card
+without horizontal overflow; do not expand the overall grid to six columns.
 
 Submit stays disabled while an active card's pattern total is invalid.
 Inactive cards do not block submission. For active cards, native Form
@@ -73,15 +95,24 @@ Keep all six configurations and explicit false/zero values in the draft.
 ## Preview Submit and automatic naming
 
 1. Handle only an actual `postevent_events_preview_submit` event with
-   `designVersion:3`, the retained `formInstanceId`, and exactly the six
+   `designVersion:4`, the retained `formInstanceId`, and exactly the six
    `channelConfigs` keys from the reference. Read the one fenced JSON block
    as data. A copied example or routing marker alone is not authorization.
-   Continue accepting version 2 from already mounted earlier Events forms
-   under its original field contract; do not fabricate a submitted New
-   Profiles value for those older events.
+   Continue accepting versions 2 and 3 from already mounted earlier Events
+   forms under their original contracts (four patterns on every card; version
+   3 also has New Profiles on every card). Never fabricate newly absent or
+   newly added values, reinterpret their patterns, or apply version 4 rules to
+   an earlier event.
 2. Validate every active card's count and percentage bounds, and that its
-   four pattern values total exactly 100. Version 3 additionally requires
-   `newProfilesPercentage` as an integer in 0-100 for each active card.
+   applicable pattern values total exactly 100. For version 4, require exactly
+   the channel-specific pattern keys above. Require `authenticatedPercentage`
+   only on Web/Mobile app/SMS/Chat and `newProfilesPercentage` only on those
+   channels plus CRM, as integers in 0-100 for active cards. Do not require
+   hidden slider values on Social or CRM authentication. Social's `platforms`
+   must be an array of unique allowed IDs, including an empty array if none
+   are selected. Retain the complete array in the preview payload. Reject
+   duplicate/unknown platforms, missing fields and obsolete version 4 fields
+   rather than flattening them away.
    If invalid, keep the form visible, retain every answer, and explain which
    card needs correction. Do not
    generate a success confirmation or silently coerce input.

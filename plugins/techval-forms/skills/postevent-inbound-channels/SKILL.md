@@ -1,6 +1,6 @@
 ---
 name: postevent-inbound-channels
-description: "Preview responsive PostEvent Events cards with event counts, authenticated and New Profiles percentage sliders, event-pattern percentages and submission-time naming; handle postevent_events_preview_submit without writes. For the legacy checkbox form, handle postevent_inbound_channels_submit with approved MongoDB saving and hide-after-save confirmation. Does not trigger downstream PostEvent processing."
+description: "Preview responsive PostEvent Events cards with channel-specific counts and patterns, Social platform multiselect, applicable authenticated and New Profiles sliders, and submission-time naming; handle postevent_events_preview_submit without writes. For the legacy checkbox form, handle postevent_inbound_channels_submit with approved MongoDB saving and hide-after-save confirmation. Does not trigger downstream PostEvent processing."
 ---
 
 # PostEvent inbound channels

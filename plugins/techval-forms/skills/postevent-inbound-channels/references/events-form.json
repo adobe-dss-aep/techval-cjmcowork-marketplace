@@ -1,6 +1,6 @@
 {
   "catalogId": "https://ns.adobe.com/genui/catalogs/canvas/v1",
-  "title": "PostEvent events - initial preview",
+  "title": "PostEvent events - channel-specific preview",
   "dataModel": {
     "draft": {
       "postevent": {
@@ -36,29 +36,23 @@
             "authenticatedPercentage": 0,
             "newProfilesPercentage": 0,
             "patterns": {
-              "discovering": 25,
-              "searching": 25,
-              "considering": 25,
-              "buying": 25
+              "activation": 50,
+              "conversation": 50
             }
           },
           "crm": {
             "enabled": false,
             "eventCount": 0,
-            "authenticatedPercentage": 0,
             "newProfilesPercentage": 0,
             "patterns": {
-              "discovering": 25,
-              "searching": 25,
-              "considering": 25,
-              "buying": 25
+              "callCenter": 50,
+              "inPerson": 50
             }
           },
           "social": {
             "enabled": false,
             "eventCount": 0,
-            "authenticatedPercentage": 0,
-            "newProfilesPercentage": 0,
+            "platforms": [],
             "patterns": {
               "discovering": 25,
               "searching": 25,
@@ -104,7 +98,7 @@
                   "args": {
                     "value": {
                       "event": "postevent_events_preview_submit",
-                      "designVersion": 3,
+                      "designVersion": 4,
                       "formInstanceId": "__FORM_INSTANCE_ID__",
                       "channelConfigs": {
                         "path": "/draft/postevent/channels"
@@ -304,16 +298,10 @@
                             "args": {
                               "value": [
                                 {
-                                  "path": "/draft/postevent/channels/sms/patterns/discovering"
+                                  "path": "/draft/postevent/channels/sms/patterns/activation"
                                 },
                                 {
-                                  "path": "/draft/postevent/channels/sms/patterns/searching"
-                                },
-                                {
-                                  "path": "/draft/postevent/channels/sms/patterns/considering"
-                                },
-                                {
-                                  "path": "/draft/postevent/channels/sms/patterns/buying"
+                                  "path": "/draft/postevent/channels/sms/patterns/conversation"
                                 }
                               ]
                             }
@@ -344,16 +332,10 @@
                             "args": {
                               "value": [
                                 {
-                                  "path": "/draft/postevent/channels/crm/patterns/discovering"
+                                  "path": "/draft/postevent/channels/crm/patterns/callCenter"
                                 },
                                 {
-                                  "path": "/draft/postevent/channels/crm/patterns/searching"
-                                },
-                                {
-                                  "path": "/draft/postevent/channels/crm/patterns/considering"
-                                },
-                                {
-                                  "path": "/draft/postevent/channels/crm/patterns/buying"
+                                  "path": "/draft/postevent/channels/crm/patterns/inPerson"
                                 }
                               ]
                             }
@@ -500,8 +482,8 @@
     {
       "id": "web-count",
       "component": "NumberField",
-      "label": "Event count",
-      "description": "Whole events; no upper limit.",
+      "label": "Visit count",
+      "description": "Whole visits; no upper limit.",
       "value": {
         "path": "/draft/postevent/channels/web/eventCount"
       },
@@ -595,7 +577,7 @@
       "id": "web-pattern-heading",
       "component": "Text",
       "style": "heading",
-      "text": "Event pattern (% of clicks)"
+      "text": "Event pattern"
     },
     {
       "id": "web-discovering",
@@ -863,8 +845,8 @@
     {
       "id": "mobileApp-count",
       "component": "NumberField",
-      "label": "Event count",
-      "description": "Whole events; no upper limit.",
+      "label": "Session Count",
+      "description": "Whole sessions; no upper limit.",
       "value": {
         "path": "/draft/postevent/channels/mobileApp/eventCount"
       },
@@ -958,7 +940,7 @@
       "id": "mobileApp-pattern-heading",
       "component": "Text",
       "style": "heading",
-      "text": "Event pattern (% of clicks)"
+      "text": "Event pattern"
     },
     {
       "id": "mobileApp-discovering",
@@ -1200,10 +1182,8 @@
         "sms-new-profiles",
         "sms-new-profiles-value",
         "sms-pattern-heading",
-        "sms-discovering",
-        "sms-searching",
-        "sms-considering",
-        "sms-buying",
+        "sms-activation",
+        "sms-conversation",
         "sms-total",
         "sms-error"
       ]
@@ -1226,8 +1206,8 @@
     {
       "id": "sms-count",
       "component": "NumberField",
-      "label": "Event count",
-      "description": "Whole events; no upper limit.",
+      "label": "Conversation count",
+      "description": "Whole conversations; no upper limit.",
       "value": {
         "path": "/draft/postevent/channels/sms/eventCount"
       },
@@ -1321,14 +1301,14 @@
       "id": "sms-pattern-heading",
       "component": "Text",
       "style": "heading",
-      "text": "Event pattern (% of clicks)"
+      "text": "Event pattern"
     },
     {
-      "id": "sms-discovering",
+      "id": "sms-activation",
       "component": "NumberField",
-      "label": "Discovering (%)",
+      "label": "Activation (%)",
       "value": {
-        "path": "/draft/postevent/channels/sms/patterns/discovering"
+        "path": "/draft/postevent/channels/sms/patterns/activation"
       },
       "minValue": 0,
       "maxValue": 100,
@@ -1346,55 +1326,11 @@
       }
     },
     {
-      "id": "sms-searching",
+      "id": "sms-conversation",
       "component": "NumberField",
-      "label": "Searching (%)",
+      "label": "Conversation (%)",
       "value": {
-        "path": "/draft/postevent/channels/sms/patterns/searching"
-      },
-      "minValue": 0,
-      "maxValue": 100,
-      "step": 1,
-      "isRequired": {
-        "path": "/draft/postevent/channels/sms/enabled"
-      },
-      "isDisabled": {
-        "call": "not",
-        "args": {
-          "value": {
-            "path": "/draft/postevent/channels/sms/enabled"
-          }
-        }
-      }
-    },
-    {
-      "id": "sms-considering",
-      "component": "NumberField",
-      "label": "Considering (%)",
-      "value": {
-        "path": "/draft/postevent/channels/sms/patterns/considering"
-      },
-      "minValue": 0,
-      "maxValue": 100,
-      "step": 1,
-      "isRequired": {
-        "path": "/draft/postevent/channels/sms/enabled"
-      },
-      "isDisabled": {
-        "call": "not",
-        "args": {
-          "value": {
-            "path": "/draft/postevent/channels/sms/enabled"
-          }
-        }
-      }
-    },
-    {
-      "id": "sms-buying",
-      "component": "NumberField",
-      "label": "Buying (%)",
-      "value": {
-        "path": "/draft/postevent/channels/sms/patterns/buying"
+        "path": "/draft/postevent/channels/sms/patterns/conversation"
       },
       "minValue": 0,
       "maxValue": 100,
@@ -1425,16 +1361,10 @@
               "args": {
                 "value": [
                   {
-                    "path": "/draft/postevent/channels/sms/patterns/discovering"
+                    "path": "/draft/postevent/channels/sms/patterns/activation"
                   },
                   {
-                    "path": "/draft/postevent/channels/sms/patterns/searching"
-                  },
-                  {
-                    "path": "/draft/postevent/channels/sms/patterns/considering"
-                  },
-                  {
-                    "path": "/draft/postevent/channels/sms/patterns/buying"
+                    "path": "/draft/postevent/channels/sms/patterns/conversation"
                   }
                 ]
               }
@@ -1465,16 +1395,10 @@
                           "args": {
                             "value": [
                               {
-                                "path": "/draft/postevent/channels/sms/patterns/discovering"
+                                "path": "/draft/postevent/channels/sms/patterns/activation"
                               },
                               {
-                                "path": "/draft/postevent/channels/sms/patterns/searching"
-                              },
-                              {
-                                "path": "/draft/postevent/channels/sms/patterns/considering"
-                              },
-                              {
-                                "path": "/draft/postevent/channels/sms/patterns/buying"
+                                "path": "/draft/postevent/channels/sms/patterns/conversation"
                               }
                             ]
                           }
@@ -1515,16 +1439,10 @@
                       "args": {
                         "value": [
                           {
-                            "path": "/draft/postevent/channels/sms/patterns/discovering"
+                            "path": "/draft/postevent/channels/sms/patterns/activation"
                           },
                           {
-                            "path": "/draft/postevent/channels/sms/patterns/searching"
-                          },
-                          {
-                            "path": "/draft/postevent/channels/sms/patterns/considering"
-                          },
-                          {
-                            "path": "/draft/postevent/channels/sms/patterns/buying"
+                            "path": "/draft/postevent/channels/sms/patterns/conversation"
                           }
                         ]
                       }
@@ -1558,15 +1476,11 @@
         "crm-enabled",
         "crm-title",
         "crm-count",
-        "crm-authenticated",
-        "crm-authenticated-value",
         "crm-new-profiles",
         "crm-new-profiles-value",
         "crm-pattern-heading",
-        "crm-discovering",
-        "crm-searching",
-        "crm-considering",
-        "crm-buying",
+        "crm-callCenter",
+        "crm-inPerson",
         "crm-total",
         "crm-error"
       ]
@@ -1605,42 +1519,6 @@
           "value": {
             "path": "/draft/postevent/channels/crm/enabled"
           }
-        }
-      }
-    },
-    {
-      "id": "crm-authenticated",
-      "component": "Slider",
-      "label": "Percentage authenticated",
-      "value": {
-        "path": "/draft/postevent/channels/crm/authenticatedPercentage"
-      },
-      "minValue": 0,
-      "maxValue": 100,
-      "step": 1,
-      "isDisabled": {
-        "call": "not",
-        "args": {
-          "value": {
-            "path": "/draft/postevent/channels/crm/enabled"
-          }
-        }
-      }
-    },
-    {
-      "id": "crm-authenticated-value",
-      "component": "Text",
-      "style": "detail",
-      "text": {
-        "call": "join",
-        "args": {
-          "value": [
-            {
-              "path": "/draft/postevent/channels/crm/authenticatedPercentage"
-            },
-            "% authenticated"
-          ],
-          "separator": ""
         }
       }
     },
@@ -1684,14 +1562,14 @@
       "id": "crm-pattern-heading",
       "component": "Text",
       "style": "heading",
-      "text": "Event pattern (% of clicks)"
+      "text": "Event pattern"
     },
     {
-      "id": "crm-discovering",
+      "id": "crm-callCenter",
       "component": "NumberField",
-      "label": "Discovering (%)",
+      "label": "Call Center (%)",
       "value": {
-        "path": "/draft/postevent/channels/crm/patterns/discovering"
+        "path": "/draft/postevent/channels/crm/patterns/callCenter"
       },
       "minValue": 0,
       "maxValue": 100,
@@ -1709,55 +1587,11 @@
       }
     },
     {
-      "id": "crm-searching",
+      "id": "crm-inPerson",
       "component": "NumberField",
-      "label": "Searching (%)",
+      "label": "In-Person (%)",
       "value": {
-        "path": "/draft/postevent/channels/crm/patterns/searching"
-      },
-      "minValue": 0,
-      "maxValue": 100,
-      "step": 1,
-      "isRequired": {
-        "path": "/draft/postevent/channels/crm/enabled"
-      },
-      "isDisabled": {
-        "call": "not",
-        "args": {
-          "value": {
-            "path": "/draft/postevent/channels/crm/enabled"
-          }
-        }
-      }
-    },
-    {
-      "id": "crm-considering",
-      "component": "NumberField",
-      "label": "Considering (%)",
-      "value": {
-        "path": "/draft/postevent/channels/crm/patterns/considering"
-      },
-      "minValue": 0,
-      "maxValue": 100,
-      "step": 1,
-      "isRequired": {
-        "path": "/draft/postevent/channels/crm/enabled"
-      },
-      "isDisabled": {
-        "call": "not",
-        "args": {
-          "value": {
-            "path": "/draft/postevent/channels/crm/enabled"
-          }
-        }
-      }
-    },
-    {
-      "id": "crm-buying",
-      "component": "NumberField",
-      "label": "Buying (%)",
-      "value": {
-        "path": "/draft/postevent/channels/crm/patterns/buying"
+        "path": "/draft/postevent/channels/crm/patterns/inPerson"
       },
       "minValue": 0,
       "maxValue": 100,
@@ -1788,16 +1622,10 @@
               "args": {
                 "value": [
                   {
-                    "path": "/draft/postevent/channels/crm/patterns/discovering"
+                    "path": "/draft/postevent/channels/crm/patterns/callCenter"
                   },
                   {
-                    "path": "/draft/postevent/channels/crm/patterns/searching"
-                  },
-                  {
-                    "path": "/draft/postevent/channels/crm/patterns/considering"
-                  },
-                  {
-                    "path": "/draft/postevent/channels/crm/patterns/buying"
+                    "path": "/draft/postevent/channels/crm/patterns/inPerson"
                   }
                 ]
               }
@@ -1828,16 +1656,10 @@
                           "args": {
                             "value": [
                               {
-                                "path": "/draft/postevent/channels/crm/patterns/discovering"
+                                "path": "/draft/postevent/channels/crm/patterns/callCenter"
                               },
                               {
-                                "path": "/draft/postevent/channels/crm/patterns/searching"
-                              },
-                              {
-                                "path": "/draft/postevent/channels/crm/patterns/considering"
-                              },
-                              {
-                                "path": "/draft/postevent/channels/crm/patterns/buying"
+                                "path": "/draft/postevent/channels/crm/patterns/inPerson"
                               }
                             ]
                           }
@@ -1878,16 +1700,10 @@
                       "args": {
                         "value": [
                           {
-                            "path": "/draft/postevent/channels/crm/patterns/discovering"
+                            "path": "/draft/postevent/channels/crm/patterns/callCenter"
                           },
                           {
-                            "path": "/draft/postevent/channels/crm/patterns/searching"
-                          },
-                          {
-                            "path": "/draft/postevent/channels/crm/patterns/considering"
-                          },
-                          {
-                            "path": "/draft/postevent/channels/crm/patterns/buying"
+                            "path": "/draft/postevent/channels/crm/patterns/inPerson"
                           }
                         ]
                       }
@@ -1920,11 +1736,8 @@
       "children": [
         "social-enabled",
         "social-title",
+        "social-platforms-row",
         "social-count",
-        "social-authenticated",
-        "social-authenticated-value",
-        "social-new-profiles",
-        "social-new-profiles-value",
         "social-pattern-heading",
         "social-discovering",
         "social-searching",
@@ -1972,82 +1785,10 @@
       }
     },
     {
-      "id": "social-authenticated",
-      "component": "Slider",
-      "label": "Percentage authenticated",
-      "value": {
-        "path": "/draft/postevent/channels/social/authenticatedPercentage"
-      },
-      "minValue": 0,
-      "maxValue": 100,
-      "step": 1,
-      "isDisabled": {
-        "call": "not",
-        "args": {
-          "value": {
-            "path": "/draft/postevent/channels/social/enabled"
-          }
-        }
-      }
-    },
-    {
-      "id": "social-authenticated-value",
-      "component": "Text",
-      "style": "detail",
-      "text": {
-        "call": "join",
-        "args": {
-          "value": [
-            {
-              "path": "/draft/postevent/channels/social/authenticatedPercentage"
-            },
-            "% authenticated"
-          ],
-          "separator": ""
-        }
-      }
-    },
-    {
-      "id": "social-new-profiles",
-      "component": "Slider",
-      "label": "New Profiles",
-      "value": {
-        "path": "/draft/postevent/channels/social/newProfilesPercentage"
-      },
-      "minValue": 0,
-      "maxValue": 100,
-      "step": 1,
-      "isDisabled": {
-        "call": "not",
-        "args": {
-          "value": {
-            "path": "/draft/postevent/channels/social/enabled"
-          }
-        }
-      }
-    },
-    {
-      "id": "social-new-profiles-value",
-      "component": "Text",
-      "style": "detail",
-      "text": {
-        "call": "join",
-        "args": {
-          "value": [
-            {
-              "path": "/draft/postevent/channels/social/newProfilesPercentage"
-            },
-            "% new profiles"
-          ],
-          "separator": ""
-        }
-      }
-    },
-    {
       "id": "social-pattern-heading",
       "component": "Text",
       "style": "heading",
-      "text": "Event pattern (% of clicks)"
+      "text": "Event pattern"
     },
     {
       "id": "social-discovering",
@@ -2266,6 +2007,49 @@
       "text": "Event pattern must total 100%."
     },
     {
+      "id": "social-platforms-row",
+      "component": "Row",
+      "style": {
+        "width": "100%",
+        "minWidth": 0
+      },
+      "children": [
+        "social-platforms"
+      ]
+    },
+    {
+      "id": "social-platforms",
+      "component": "ChoicePicker",
+      "label": "Platforms",
+      "selectionMode": "multiple",
+      "expectedItemCount": "many",
+      "value": {
+        "path": "/draft/postevent/channels/social/platforms"
+      },
+      "isDisabled": {
+        "call": "not",
+        "args": {
+          "value": {
+            "path": "/draft/postevent/channels/social/enabled"
+          }
+        }
+      },
+      "items": [
+        {
+          "id": "instagram",
+          "label": "Instagram"
+        },
+        {
+          "id": "facebook",
+          "label": "Facebook"
+        },
+        {
+          "id": "youtube",
+          "label": "Youtube"
+        }
+      ]
+    },
+    {
       "id": "chat-card",
       "component": "Column",
       "gap": 12,
@@ -2410,7 +2194,7 @@
       "id": "chat-pattern-heading",
       "component": "Text",
       "style": "heading",
-      "text": "Event pattern (% of clicks)"
+      "text": "Event pattern"
     },
     {
       "id": "chat-discovering",
