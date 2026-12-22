@@ -154,7 +154,7 @@ invocation; the other skills can be selected automatically.
 | [adobe-read-discovery](plugins/techval-forms/skills/adobe-read-discovery/SKILL.md) | `list_ajo_channel_configurations`, `list_aep_unified_tags` | Approved read-only OBO access; first page only. |
 | [campaign-request-intake](plugins/techval-forms/skills/campaign-request-intake/SKILL.md) | `show_ajo_campaign_form` | Request intake only, not campaign creation. |
 | [native-form-test](plugins/techval-forms/skills/native-form-test/SKILL.md) | `show_native_form_test` | Manual invocation only; synthetic, echo-only experiment. |
-| [postevent-inbound-channels](plugins/techval-forms/skills/postevent-inbound-channels/SKILL.md) | `techval_a2ui_explorer_get`, `techval_postevent_submit_form`, native Coworker artifact reads and `add_artifact`/`update_artifact` | Submit actual selected channels after host confirmation; hide only the submitted native form after confirmed MongoDB success, then reply briefly. No downstream PostEvent processing. |
+| [postevent-inbound-channels](plugins/techval-forms/skills/postevent-inbound-channels/SKILL.md) | `techval_a2ui_explorer_get`, `techval_postevent_submit_form`, `techval_postevent_submit_events_form`, native Coworker artifact reads and `add_artifact`/`update_artifact` | Submit legacy selections or complete Events JSON after user submission and any host approval; display a Markdown summary only after confirmed save. No downstream PostEvent processing. |
 | [weather-discovery](plugins/techval-weather/skills/weather-discovery/SKILL.md) | `search_location`, `get_current_weather`, `get_historical_weather_actuals`, `get_n_day_forecast`, `get_region_weather` | Subscription-backed reads; provider units/dates, regional sampling limitations, and partial failures preserved. |
 | [current-weather-card](plugins/techval-weather/skills/current-weather-card/SKILL.md) | `search_location`, `get_current_weather`, `get_n_day_forecast`, `get_solar_times`, `techval_a2ui_manager_capabilities`, `techval_a2ui_manager_validate`, `techval_a2ui_manager_preview` | Skill-authored Canvas card with current conditions and five day/night forecasts. |
 | [weather-a2ui](plugins/techval-weather/skills/weather-a2ui/SKILL.md) | Same as `current-weather-card` | Manual alias for the generic A2UI weather workflow. |
@@ -166,7 +166,7 @@ invocation; the other skills can be selected automatically.
 
 ### PostEvent inbound-channel submission
 
-Forms plugin `0.3.9` provides
+Forms plugin `0.3.10` provides
 [postevent-inbound-channels](plugins/techval-forms/skills/postevent-inbound-channels/SKILL.md).
 It can be invoked explicitly or selected when Coworker receives this form's
 `postevent_inbound_channels_submit` chat event:
@@ -175,8 +175,8 @@ It can be invoked explicitly or selected when Coworker receives this form's
 /techval-forms:postevent-inbound-channels Connect the saved PostEvent inbound channels form so Submit saves my selections, then hides the form and confirms in chat.
 ```
 
-The skill retrieves the existing creator-private Explorer snapshot
-`ae2c5838-0d72-4264-ae85-373d6d1e8aad` when needed, binds its six enabled
+For the legacy checkbox form, the skill retrieves the existing creator-private
+Explorer snapshot `ae2c5838-0d72-4264-ae85-373d6d1e8aad` when needed, binds its six enabled
 checkboxes to native form state, and uses the Form's submit action to send the
 current selections to Coworker. The visible handoff has an **Inbound channel
 submission** heading and a fenced `json` block with two-space indentation,
@@ -194,6 +194,21 @@ retain the same submission ID and selections; a visibility-update failure
 after a successful save never triggers another write. The source design
 snapshot is not overwritten, and no downstream PostEvent processing runs.
 Answer data and the submit handoff may be retained in Coworker chat history.
+
+The expanded Events form uses the native A2UI `postevent_events_submit` event
+context rather than `sendToChat`, so the form JSON is not emitted as a visible
+code-block message. Coworker must deliver/resume this event before the skill
+may validate or submit it; if it does not, the skill fails closed and does not
+fall back to posting JSON in chat. The skill sends the complete version-4 JSON
+and an optional rendered Markdown summary to
+`techval_postevent_submit_events_form`; only the JSON submission is stored.
+After confirmed persistence, it hides the submitted form and renders the
+summary. Tool-approval UI may expose tool arguments according to host behavior.
+Invoke it with:
+
+```text
+/techval-forms:postevent-inbound-channels Submit my current Events form and show a Markdown summary after saving.
+```
 
 The [reference fragment](plugins/techval-forms/skills/postevent-inbound-channels/references/form.json)
 contains component bindings and an initial data model, not native tool

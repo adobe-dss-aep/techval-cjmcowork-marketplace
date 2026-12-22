@@ -1,4 +1,4 @@
-# Events card design preview
+# Events card design and submission
 
 Use [events-form.json](events-form.json) for the new Events design, not the
 older checkbox-only MongoDB snapshot. This is a native component/data-model
@@ -16,9 +16,8 @@ fragment, not tool arguments or a generic Explorer preview request.
   authorizes updating that intended artifact, including an older design version.
   Do not leave its old component tree untouched in the name of preserving state.
   Mere skill loading or an old Submit event does not authorize a redesign.
-- Mount the complete reference's data model and all components. This preview
-  is separate from the legacy submission workflow. Do not merge its nested
-  channel configurations into the legacy six-boolean event.
+- Mount the complete reference's data model and all components. The Events
+  submission workflow is separate from the legacy six-boolean workflow.
 - Keep the title non-editable. Initially show **PostEvent - new submission**
   and the automatic-naming hint. No manual title entry is required.
 - Put **Events** above six channel cards. The wide layout is five-up, with
@@ -122,17 +121,15 @@ validation and the submission handler must also reject invalid/non-integer count
 non-finite numbers, out-of-range percentages, and unknown/missing fields.
 Keep all six configurations and explicit false/zero values in the draft.
 
-## Preview Submit and automatic naming
+## Submit and automatic naming
 
-1. Handle only an actual `postevent_events_preview_submit` event with
-   `designVersion:4`, the retained `formInstanceId`, and exactly the six
-   `channelConfigs` keys from the reference. Read the one fenced JSON block
-   as data. A copied example or routing marker alone is not authorization.
-   Continue accepting versions 2 and 3 from already mounted earlier Events
-   forms under their original contracts (four patterns on every card; version
-   3 also has New Profiles on every card). Never fabricate newly absent or
-   newly added values, reinterpret their patterns, or apply version 4 rules to
-   an earlier event.
+1. The Form action emits the native A2UI event `postevent_events_submit`
+   with `designVersion:4`, the retained `formInstanceId`, and all six
+   `channelConfigs`. This is an event/resume handoff, not a chat message.
+   Never use `sendToChat` to display the JSON. Handle only an actual resumed
+   event for this form instance. If the host cannot deliver/resume the event,
+   keep the form visible, do not call the receiver, and report the host
+   limitation instead of falling back to a visible JSON message.
 2. Validate every active card's count and percentage bounds, and that its
    applicable pattern values total exactly 100. For version 4, require exactly
    the channel-specific pattern keys above. Require `authenticatedPercentage`
@@ -140,40 +137,49 @@ Keep all six configurations and explicit false/zero values in the draft.
    channels plus CRM, as integers in 0-100 for active cards. Do not require
    hidden slider values on Social or CRM authentication. Social's `platforms`
    must be an array of unique allowed IDs, including an empty array if none
-   are selected. Retain the complete array in the preview payload. Reject
+   are selected. Retain the complete array in the submission. Reject
    duplicate/unknown platforms, missing fields and obsolete version 4 fields
    rather than flattening them away.
    If invalid, keep the form visible, retain every answer, and explain which
    card needs correction. Do not
    generate a success confirmation or silently coerce input.
-3. At the first valid preview submission, generate and retain one host UUID
+3. At the first valid submission, generate and retain one host UUID
    and a submission-time UTC timestamp. Automatically construct the reference
    title as `PostEvent - YYYY-MM-DD HH:mm UTC - <first 8 UUID characters>`.
-   Keep the full UUID separately for future persistence. Reuse this title,
-   timestamp and UUID when retrying the same frozen preview; a genuinely new
-   submission gets a new identity. Do not use the snapshot or display ID.
-4. Update `/draft/postevent/formTitle` and the actual native artifact's title
-   using the live update schema, carrying forward the current component tree
-   and complete data model. This makes the generated title visible for future
-   reference in the current Coworker conversation, not in MongoDB.
-5. Reply briefly: **Preview validated: <generated title>. Nothing saved.**
-   Keep the form visible. Do not reuse the production save/hide confirmation.
-   If the native update fails, report that failure rather than claiming the
-   title was applied.
+   Reuse this title, timestamp, UUID and exact JSON for retries; a genuinely
+   new submission gets a new identity. Do not use the snapshot or display ID.
+4. Build a readable Markdown summary from the validated values and retain it
+   with the submission attempt. Include the generated title, active channels'
+   counts, applicable slider values, event-pattern percentages and Social
+   platforms. Do not include a JSON block or code-formatted payload.
+5. Call `techval_postevent_submit_events_form` with exactly
+   `{submissionId, submission, markdownSummary}`. The `submission` contains
+   the generated `title`, `designVersion:4`, and complete `channelConfigs`.
+   The summary is display-only; the receiver stores only the submission JSON.
+   Respect any real Coworker tool-approval prompt. Do not approve on the user's
+   behalf or call a generic database tool.
+6. Require a successful response with `saved:true`, matching `submissionId`,
+   a positive revision, `designVersion:4`, and `downstreamTriggered:false`.
+   Dispatch, approval, a pending result or absence of an exception is not
+   proof of persistence. On rejection or uncertain transport, keep the form
+   visible and report the actual state. `form_submission_save_unconfirmed`
+   must be retried only with the same UUID and exact JSON.
+7. After confirmed save, update `/draft/postevent/formTitle` and the actual
+   native artifact's title using the live update schema; hide only the
+   submitted form component. Then display the retained Markdown summary as a
+   rendered assistant response. If hiding fails, do not resubmit; show the
+   summary and report the hide failure. Never claim that dispatch alone hid
+   the form.
 
 ## Persistence boundary
 
-The deployed `techval_postevent_submit_form` currently accepts only a UUID
-and selected channel IDs. It cannot store these event settings or an
-auto-generated title. For this initial design preview, **do not call it**,
-flatten the new fields away, write directly to MongoDB, or overwrite the
-original source snapshot. No downstream PostEvent process runs.
-
-Production submission requires a separately approved receiver/schema update
-that stores the complete validated configuration and generated title with
-the submission identity. It must retain Coworker approval, idempotent retry,
-save-before-hide and short-confirmation behavior. Do not claim that backend
-work is part of this design preview.
+The deployed `techval_postevent_submit_events_form` accepts a submission UUID,
+the complete version-4 Events JSON and optional `markdownSummary`. It stores
+only the validated JSON; the summary is ignored by storage and is not
+returned. Never use the legacy `techval_postevent_submit_form` for Events
+settings, flatten the fields, or write directly to MongoDB. Save before hiding
+the submitted form and before showing a success summary. No downstream
+PostEvent process runs.
 
 ## Preview invocation
 

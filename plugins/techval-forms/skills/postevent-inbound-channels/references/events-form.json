@@ -1,6 +1,6 @@
 {
   "catalogId": "https://ns.adobe.com/genui/catalogs/canvas/v1",
-  "title": "PostEvent events - channel-specific preview",
+  "title": "PostEvent Events submission form",
   "dataModel": {
     "draft": {
       "postevent": {
@@ -86,30 +86,17 @@
         "content"
       ],
       "action": {
-        "call": "sendToChat",
-        "args": {
-          "message": {
-            "call": "join",
-            "args": {
-              "value": [
-                "### Inbound events preview\n\n```json\n",
-                {
-                  "call": "stringify",
-                  "args": {
-                    "value": {
-                      "event": "postevent_events_preview_submit",
-                      "designVersion": 4,
-                      "formInstanceId": "__FORM_INSTANCE_ID__",
-                      "channelConfigs": {
-                        "path": "/draft/postevent/channels"
-                      }
-                    },
-                    "indent": 2
-                  }
-                },
-                "\n```"
-              ],
-              "separator": ""
+        "event": {
+          "name": "postevent_events_submit",
+          "context": {
+            "designVersion": {
+              "value": 4
+            },
+            "formInstanceId": {
+              "value": "__FORM_INSTANCE_ID__"
+            },
+            "channelConfigs": {
+              "path": "/draft/postevent/channels"
             }
           }
         }
@@ -188,7 +175,7 @@
       "component": "Text",
       "style": "detail",
       "color": "notice",
-      "text": "Design preview: event settings and the generated title are not yet saved to MongoDB."
+      "text": "Submitting saves these event settings with your generated title. It does not start PostEvent processing."
     },
     {
       "id": "events-submit",
