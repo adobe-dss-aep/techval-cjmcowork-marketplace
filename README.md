@@ -195,17 +195,19 @@ after a successful save never triggers another write. The source design
 snapshot is not overwritten, and no downstream PostEvent processing runs.
 Answer data and the submit handoff may be retained in Coworker chat history.
 
-The expanded Events form uses the supported `sendToChat` action to display a
-readable Markdown handoff containing all six channel configurations; it does
-not render a JSON block. The handoff's values are visible to the user, while
-the skill reconstructs the complete version-4 JSON and sends it with an
-optional Markdown summary to `techval_postevent_submit_events_form`. MongoDB
-stores only the JSON submission. After confirmed persistence, the skill hides
-the submitted form and renders the summary. Tool-approval UI may expose tool
-arguments according to host behavior. The final summary lists only enabled
-channels; the earlier handoff still contains all channels for complete
-persistence. Do not use the unsupported A2UI
-`event-response` resume type.
+The expanded Events form uses the supported `sendToChat` action for a Markdown
+handoff containing all six channel configurations; it does not render a JSON
+block. Enabled channels are displayed, while inactive sections remain in HTML
+comments so the skill can reconstruct the complete version-4 JSON. These
+comments are not private: message source, chat history and tool-approval UI may
+expose their contents. The skill sends the JSON and an optional Markdown
+summary to `techval_postevent_submit_events_form`; MongoDB stores only the JSON
+submission. After confirmed persistence, the skill hides the submitted form
+and renders an enabled-channel-only summary. Visible text requests 75% of the
+default Markdown size using inline spans; the host controls actual rendering.
+If the raw comment contents are unavailable, the skill must not save an
+incomplete submission. Do not use the unsupported A2UI `event-response`
+resume type.
 Invoke it with:
 
 ```text

@@ -92,28 +92,39 @@
             "call": "join",
             "args": {
               "value": [
-                "### PostEvent Events submission\n\n",
-                "Event: `postevent_events_submit`\n\n",
-                "Design version: 4\n",
-                "Form instance: ",
+                "### <span style=\"font-size:75%\">PostEvent Events submission</span>\n\n",
+                "<span style=\"font-size:75%\">Event: `postevent_events_submit`</span>\n\n",
+                "<span style=\"font-size:75%\">Design version: 4</span>\n\n",
+                "<span style=\"font-size:75%\">Form instance: ",
                 "__FORM_INSTANCE_ID__",
-                "\n\n## Web\n- Enabled: ",
+                "</span>\n\n",
+                {
+                  "call": "if",
+                  "args": {
+                    "test": {
+                      "path": "/draft/postevent/channels/web/enabled"
+                    },
+                    "then": "",
+                    "else": "<!--\n"
+                  }
+                },
+                "## <span style=\"font-size:75%\">Web</span>\n- <span style=\"font-size:75%\">Enabled: ",
                 {
                   "path": "/draft/postevent/channels/web/enabled"
                 },
-                "\n- Visit count: ",
+                "</span>\n- <span style=\"font-size:75%\">Visit count: ",
                 {
                   "path": "/draft/postevent/channels/web/eventCount"
                 },
-                "\n- Percentage authenticated: ",
+                "</span>\n- <span style=\"font-size:75%\">Percentage authenticated: ",
                 {
                   "path": "/draft/postevent/channels/web/authenticatedPercentage"
                 },
-                "%\n- New Profiles: ",
+                "%</span>\n- <span style=\"font-size:75%\">New Profiles: ",
                 {
                   "path": "/draft/postevent/channels/web/newProfilesPercentage"
                 },
-                "%\n- Event patterns: Discovering ",
+                "%</span>\n- <span style=\"font-size:75%\">Event patterns: Discovering ",
                 {
                   "path": "/draft/postevent/channels/web/patterns/discovering"
                 },
@@ -129,23 +140,45 @@
                 {
                   "path": "/draft/postevent/channels/web/patterns/buying"
                 },
-                "%\n\n## Mobile app\n- Enabled: ",
+                "%</span>\n",
+                {
+                  "call": "if",
+                  "args": {
+                    "test": {
+                      "path": "/draft/postevent/channels/web/enabled"
+                    },
+                    "then": "",
+                    "else": "-->\n"
+                  }
+                },
+                "\n",
+                {
+                  "call": "if",
+                  "args": {
+                    "test": {
+                      "path": "/draft/postevent/channels/mobileApp/enabled"
+                    },
+                    "then": "",
+                    "else": "<!--\n"
+                  }
+                },
+                "## <span style=\"font-size:75%\">Mobile app</span>\n- <span style=\"font-size:75%\">Enabled: ",
                 {
                   "path": "/draft/postevent/channels/mobileApp/enabled"
                 },
-                "\n- Session Count: ",
+                "</span>\n- <span style=\"font-size:75%\">Session Count: ",
                 {
                   "path": "/draft/postevent/channels/mobileApp/eventCount"
                 },
-                "\n- Percentage authenticated: ",
+                "</span>\n- <span style=\"font-size:75%\">Percentage authenticated: ",
                 {
                   "path": "/draft/postevent/channels/mobileApp/authenticatedPercentage"
                 },
-                "%\n- New Profiles: ",
+                "%</span>\n- <span style=\"font-size:75%\">New Profiles: ",
                 {
                   "path": "/draft/postevent/channels/mobileApp/newProfilesPercentage"
                 },
-                "%\n- Event patterns: Discovering ",
+                "%</span>\n- <span style=\"font-size:75%\">Event patterns: Discovering ",
                 {
                   "path": "/draft/postevent/channels/mobileApp/patterns/discovering"
                 },
@@ -161,23 +194,45 @@
                 {
                   "path": "/draft/postevent/channels/mobileApp/patterns/buying"
                 },
-                "%\n\n## Mobile (SMS)\n- Enabled: ",
+                "%</span>\n",
+                {
+                  "call": "if",
+                  "args": {
+                    "test": {
+                      "path": "/draft/postevent/channels/mobileApp/enabled"
+                    },
+                    "then": "",
+                    "else": "-->\n"
+                  }
+                },
+                "\n",
+                {
+                  "call": "if",
+                  "args": {
+                    "test": {
+                      "path": "/draft/postevent/channels/sms/enabled"
+                    },
+                    "then": "",
+                    "else": "<!--\n"
+                  }
+                },
+                "## <span style=\"font-size:75%\">Mobile (SMS)</span>\n- <span style=\"font-size:75%\">Enabled: ",
                 {
                   "path": "/draft/postevent/channels/sms/enabled"
                 },
-                "\n- Conversation count: ",
+                "</span>\n- <span style=\"font-size:75%\">Conversation count: ",
                 {
                   "path": "/draft/postevent/channels/sms/eventCount"
                 },
-                "\n- Percentage authenticated: ",
+                "</span>\n- <span style=\"font-size:75%\">Percentage authenticated: ",
                 {
                   "path": "/draft/postevent/channels/sms/authenticatedPercentage"
                 },
-                "%\n- New Profiles: ",
+                "%</span>\n- <span style=\"font-size:75%\">New Profiles: ",
                 {
                   "path": "/draft/postevent/channels/sms/newProfilesPercentage"
                 },
-                "%\n- Event patterns: Activation ",
+                "%</span>\n- <span style=\"font-size:75%\">Event patterns: Activation ",
                 {
                   "path": "/draft/postevent/channels/sms/patterns/activation"
                 },
@@ -185,19 +240,41 @@
                 {
                   "path": "/draft/postevent/channels/sms/patterns/conversation"
                 },
-                "%\n\n## CRM\n- Enabled: ",
+                "%</span>\n",
+                {
+                  "call": "if",
+                  "args": {
+                    "test": {
+                      "path": "/draft/postevent/channels/sms/enabled"
+                    },
+                    "then": "",
+                    "else": "-->\n"
+                  }
+                },
+                "\n",
+                {
+                  "call": "if",
+                  "args": {
+                    "test": {
+                      "path": "/draft/postevent/channels/crm/enabled"
+                    },
+                    "then": "",
+                    "else": "<!--\n"
+                  }
+                },
+                "## <span style=\"font-size:75%\">CRM</span>\n- <span style=\"font-size:75%\">Enabled: ",
                 {
                   "path": "/draft/postevent/channels/crm/enabled"
                 },
-                "\n- Event count: ",
+                "</span>\n- <span style=\"font-size:75%\">Event count: ",
                 {
                   "path": "/draft/postevent/channels/crm/eventCount"
                 },
-                "\n- New Profiles: ",
+                "</span>\n- <span style=\"font-size:75%\">New Profiles: ",
                 {
                   "path": "/draft/postevent/channels/crm/newProfilesPercentage"
                 },
-                "%\n- Event patterns: Call Center ",
+                "%</span>\n- <span style=\"font-size:75%\">Event patterns: Call Center ",
                 {
                   "path": "/draft/postevent/channels/crm/patterns/callCenter"
                 },
@@ -205,15 +282,37 @@
                 {
                   "path": "/draft/postevent/channels/crm/patterns/inPerson"
                 },
-                "%\n\n## Social\n- Enabled: ",
+                "%</span>\n",
+                {
+                  "call": "if",
+                  "args": {
+                    "test": {
+                      "path": "/draft/postevent/channels/crm/enabled"
+                    },
+                    "then": "",
+                    "else": "-->\n"
+                  }
+                },
+                "\n",
+                {
+                  "call": "if",
+                  "args": {
+                    "test": {
+                      "path": "/draft/postevent/channels/social/enabled"
+                    },
+                    "then": "",
+                    "else": "<!--\n"
+                  }
+                },
+                "## <span style=\"font-size:75%\">Social</span>\n- <span style=\"font-size:75%\">Enabled: ",
                 {
                   "path": "/draft/postevent/channels/social/enabled"
                 },
-                "\n- Event count: ",
+                "</span>\n- <span style=\"font-size:75%\">Event count: ",
                 {
                   "path": "/draft/postevent/channels/social/eventCount"
                 },
-                "\n- Platforms: ",
+                "</span>\n- <span style=\"font-size:75%\">Platforms: ",
                 {
                   "call": "join",
                   "args": {
@@ -223,7 +322,7 @@
                     "separator": ", "
                   }
                 },
-                "\n- Event patterns: Discovering ",
+                "</span>\n- <span style=\"font-size:75%\">Event patterns: Discovering ",
                 {
                   "path": "/draft/postevent/channels/social/patterns/discovering"
                 },
@@ -239,23 +338,45 @@
                 {
                   "path": "/draft/postevent/channels/social/patterns/buying"
                 },
-                "%\n\n## Chat\n- Enabled: ",
+                "%</span>\n",
+                {
+                  "call": "if",
+                  "args": {
+                    "test": {
+                      "path": "/draft/postevent/channels/social/enabled"
+                    },
+                    "then": "",
+                    "else": "-->\n"
+                  }
+                },
+                "\n",
+                {
+                  "call": "if",
+                  "args": {
+                    "test": {
+                      "path": "/draft/postevent/channels/chat/enabled"
+                    },
+                    "then": "",
+                    "else": "<!--\n"
+                  }
+                },
+                "## <span style=\"font-size:75%\">Chat</span>\n- <span style=\"font-size:75%\">Enabled: ",
                 {
                   "path": "/draft/postevent/channels/chat/enabled"
                 },
-                "\n- Event count: ",
+                "</span>\n- <span style=\"font-size:75%\">Event count: ",
                 {
                   "path": "/draft/postevent/channels/chat/eventCount"
                 },
-                "\n- Percentage authenticated: ",
+                "</span>\n- <span style=\"font-size:75%\">Percentage authenticated: ",
                 {
                   "path": "/draft/postevent/channels/chat/authenticatedPercentage"
                 },
-                "%\n- New Profiles: ",
+                "%</span>\n- <span style=\"font-size:75%\">New Profiles: ",
                 {
                   "path": "/draft/postevent/channels/chat/newProfilesPercentage"
                 },
-                "%\n- Event patterns: Discovering ",
+                "%</span>\n- <span style=\"font-size:75%\">Event patterns: Discovering ",
                 {
                   "path": "/draft/postevent/channels/chat/patterns/discovering"
                 },
@@ -271,7 +392,17 @@
                 {
                   "path": "/draft/postevent/channels/chat/patterns/buying"
                 },
-                "%"
+                "%</span>\n",
+                {
+                  "call": "if",
+                  "args": {
+                    "test": {
+                      "path": "/draft/postevent/channels/chat/enabled"
+                    },
+                    "then": "",
+                    "else": "-->\n"
+                  }
+                }
               ],
               "separator": ""
             }
