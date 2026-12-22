@@ -86,17 +86,194 @@
         "content"
       ],
       "action": {
-        "event": {
-          "name": "postevent_events_submit",
-          "context": {
-            "designVersion": {
-              "value": 4
-            },
-            "formInstanceId": {
-              "value": "__FORM_INSTANCE_ID__"
-            },
-            "channelConfigs": {
-              "path": "/draft/postevent/channels"
+        "call": "sendToChat",
+        "args": {
+          "message": {
+            "call": "join",
+            "args": {
+              "value": [
+                "### PostEvent Events submission\n\n",
+                "Event: `postevent_events_submit`\n\n",
+                "Design version: 4\n",
+                "Form instance: ",
+                "__FORM_INSTANCE_ID__",
+                "\n\n## Web\n- Enabled: ",
+                {
+                  "path": "/draft/postevent/channels/web/enabled"
+                },
+                "\n- Visit count: ",
+                {
+                  "path": "/draft/postevent/channels/web/eventCount"
+                },
+                "\n- Percentage authenticated: ",
+                {
+                  "path": "/draft/postevent/channels/web/authenticatedPercentage"
+                },
+                "%\n- New Profiles: ",
+                {
+                  "path": "/draft/postevent/channels/web/newProfilesPercentage"
+                },
+                "%\n- Event patterns: Discovering ",
+                {
+                  "path": "/draft/postevent/channels/web/patterns/discovering"
+                },
+                "%; Searching ",
+                {
+                  "path": "/draft/postevent/channels/web/patterns/searching"
+                },
+                "%; Considering ",
+                {
+                  "path": "/draft/postevent/channels/web/patterns/considering"
+                },
+                "%; Buying ",
+                {
+                  "path": "/draft/postevent/channels/web/patterns/buying"
+                },
+                "%\n\n## Mobile app\n- Enabled: ",
+                {
+                  "path": "/draft/postevent/channels/mobileApp/enabled"
+                },
+                "\n- Session Count: ",
+                {
+                  "path": "/draft/postevent/channels/mobileApp/eventCount"
+                },
+                "\n- Percentage authenticated: ",
+                {
+                  "path": "/draft/postevent/channels/mobileApp/authenticatedPercentage"
+                },
+                "%\n- New Profiles: ",
+                {
+                  "path": "/draft/postevent/channels/mobileApp/newProfilesPercentage"
+                },
+                "%\n- Event patterns: Discovering ",
+                {
+                  "path": "/draft/postevent/channels/mobileApp/patterns/discovering"
+                },
+                "%; Searching ",
+                {
+                  "path": "/draft/postevent/channels/mobileApp/patterns/searching"
+                },
+                "%; Considering ",
+                {
+                  "path": "/draft/postevent/channels/mobileApp/patterns/considering"
+                },
+                "%; Buying ",
+                {
+                  "path": "/draft/postevent/channels/mobileApp/patterns/buying"
+                },
+                "%\n\n## Mobile (SMS)\n- Enabled: ",
+                {
+                  "path": "/draft/postevent/channels/sms/enabled"
+                },
+                "\n- Conversation count: ",
+                {
+                  "path": "/draft/postevent/channels/sms/eventCount"
+                },
+                "\n- Percentage authenticated: ",
+                {
+                  "path": "/draft/postevent/channels/sms/authenticatedPercentage"
+                },
+                "%\n- New Profiles: ",
+                {
+                  "path": "/draft/postevent/channels/sms/newProfilesPercentage"
+                },
+                "%\n- Event patterns: Activation ",
+                {
+                  "path": "/draft/postevent/channels/sms/patterns/activation"
+                },
+                "%; Conversation ",
+                {
+                  "path": "/draft/postevent/channels/sms/patterns/conversation"
+                },
+                "%\n\n## CRM\n- Enabled: ",
+                {
+                  "path": "/draft/postevent/channels/crm/enabled"
+                },
+                "\n- Event count: ",
+                {
+                  "path": "/draft/postevent/channels/crm/eventCount"
+                },
+                "\n- New Profiles: ",
+                {
+                  "path": "/draft/postevent/channels/crm/newProfilesPercentage"
+                },
+                "%\n- Event patterns: Call Center ",
+                {
+                  "path": "/draft/postevent/channels/crm/patterns/callCenter"
+                },
+                "%; In-Person ",
+                {
+                  "path": "/draft/postevent/channels/crm/patterns/inPerson"
+                },
+                "%\n\n## Social\n- Enabled: ",
+                {
+                  "path": "/draft/postevent/channels/social/enabled"
+                },
+                "\n- Event count: ",
+                {
+                  "path": "/draft/postevent/channels/social/eventCount"
+                },
+                "\n- Platforms: ",
+                {
+                  "call": "join",
+                  "args": {
+                    "value": {
+                      "path": "/draft/postevent/channels/social/platforms"
+                    },
+                    "separator": ", "
+                  }
+                },
+                "\n- Event patterns: Discovering ",
+                {
+                  "path": "/draft/postevent/channels/social/patterns/discovering"
+                },
+                "%; Searching ",
+                {
+                  "path": "/draft/postevent/channels/social/patterns/searching"
+                },
+                "%; Considering ",
+                {
+                  "path": "/draft/postevent/channels/social/patterns/considering"
+                },
+                "%; Buying ",
+                {
+                  "path": "/draft/postevent/channels/social/patterns/buying"
+                },
+                "%\n\n## Chat\n- Enabled: ",
+                {
+                  "path": "/draft/postevent/channels/chat/enabled"
+                },
+                "\n- Event count: ",
+                {
+                  "path": "/draft/postevent/channels/chat/eventCount"
+                },
+                "\n- Percentage authenticated: ",
+                {
+                  "path": "/draft/postevent/channels/chat/authenticatedPercentage"
+                },
+                "%\n- New Profiles: ",
+                {
+                  "path": "/draft/postevent/channels/chat/newProfilesPercentage"
+                },
+                "%\n- Event patterns: Discovering ",
+                {
+                  "path": "/draft/postevent/channels/chat/patterns/discovering"
+                },
+                "%; Searching ",
+                {
+                  "path": "/draft/postevent/channels/chat/patterns/searching"
+                },
+                "%; Considering ",
+                {
+                  "path": "/draft/postevent/channels/chat/patterns/considering"
+                },
+                "%; Buying ",
+                {
+                  "path": "/draft/postevent/channels/chat/patterns/buying"
+                },
+                "%"
+              ],
+              "separator": ""
             }
           }
         }
