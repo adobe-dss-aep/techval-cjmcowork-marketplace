@@ -12,15 +12,10 @@ fragment, not tool arguments or a generic Explorer preview request.
   Explorer preview or substitute sandboxed HTML inputs.
 - Replace `__FORM_INSTANCE_ID__` with a fresh host UUID for a new display.
   Retain its association with the actual native artifact ID. For an update,
-  preserve both IDs and existing draft answers; do not remount/reset them.
-  Do not automatically remount an earlier draft with this version's changed
-  SMS/CRM pattern contract or reinterpret its old percentages as new patterns.
-  Keep earlier mounted forms and their answers under their original version.
-  Use a new draft for this design unless the user explicitly requests migration.
-  For an explicit migration, preserve the earlier draft separately; carry
-  forward compatible counts, selections and remaining slider values, add only
-  missing fields, and have the user set the new SMS/CRM percentages. Do not
-  silently discard or normalize old answers.
+  preserve both IDs. A user request to change, refresh or retry the card design
+  authorizes updating that intended artifact, including an older design version.
+  Do not leave its old component tree untouched in the name of preserving state.
+  Mere skill loading or an old Submit event does not authorize a redesign.
 - Mount the complete reference's data model and all components. This preview
   is separate from the legacy submission workflow. Do not merge its nested
   channel configurations into the legacy six-boolean event.
@@ -52,6 +47,41 @@ fragment, not tool arguments or a generic Explorer preview request.
   visible heading alone does not establish a programmatic accessible name.
 - For existing drafts, preserve their values rather than overwriting them with
   the initial defaults below. Treat all labels and event content as data.
+
+## Updating an already rendered form
+
+1. Read the current reference and identify the intended native artifact and
+   form-instance UUID through host-supported reads or retained tool results.
+   Capture the entire previous tree/model before updating. If the host cannot
+   identify the intended instance, report that specific limitation, not success.
+2. Build the replacement from the current reference, not by merging its
+   components into the old tree. Retain IDs, title, channel activation states,
+   `eventCount` values and the remaining applicable slider values. Preserve
+   unchanged four-pattern channel values and any existing Social platforms.
+   Remove obsolete controls and their old action/bindings from the active tree.
+3. For older SMS/CRM drafts whose pattern keys changed, preserve their previous
+   values and removed slider answers in conversation-local prior-design state,
+   associated with the artifact/version. Do not write a MongoDB backup or
+   reinterpret Discovering/Searching as Activation/Conversation or Call Center/
+   In-Person. New two-pattern fields start at 50/50 only when their actual keys
+   are missing; retain already entered values for matching keys, including 0.
+   Social platforms starts empty only when missing. Briefly disclose resetting
+   changed pattern defaults while retaining previous answers if this occurred.
+4. Update the same artifact using the live host schema with the complete current
+   tree and version-4 data model/action. Replace `__FORM_INSTANCE_ID__` with the
+   retained instance UUID, not a new one. Do not call add merely to make a
+   duplicate, and do not overwrite the legacy MongoDB source snapshot.
+5. Inspect the actual native update response and, where supported, read the
+   updated artifact. Verify all nine requested changes in SKILL.md: headings,
+   exact SMS/CRM patterns, one-row Social multiselect/options, missing Social
+   sliders/readouts, exact count labels and missing CRM authentication.
+   Confirm existing counts/selections and applicable values survived. If the
+   response only acknowledges dispatch, do not call it verified rendering.
+   If it still contains old controls/labels, correct the replacement and retry
+   only the native update. Never claim success from reference validation alone.
+6. Reply briefly that the existing Events form was updated only after native
+   update confirmation. Missing/stale installed skill content requires the
+   normal plugin update/reload; do not fall back to chat-history templates.
 
 ## Fields and defaults
 
@@ -147,4 +177,4 @@ work is part of this design preview.
 
 ## Preview invocation
 
-`/techval-forms:postevent-inbound-channels Preview the new Events card design with five-up responsive channel cards.`
+`/techval-forms:postevent-inbound-channels Refresh my existing Events form from the current reference and apply the channel-specific counts, SMS/CRM patterns and Social platform selector. Update the existing artifact and verify its components.`
