@@ -166,7 +166,7 @@ invocation; the other skills can be selected automatically.
 
 ### PostEvent inbound-channel submission
 
-Forms plugin `0.3.7` provides
+Forms plugin `0.3.8` provides
 [postevent-inbound-channels](plugins/techval-forms/skills/postevent-inbound-channels/SKILL.md).
 It can be invoked explicitly or selected when Coworker receives this form's
 `postevent_inbound_channels_submit` chat event:
@@ -214,10 +214,20 @@ add six channel cards under **Events**, up to five across at wide widths and
 wrapping down with the available container width. They retain the K-card
 presentation defaults: a 15px content inset, 3px borders, semantic light/dark
 colors and content-sized cards. Each has a captionless top-left activation
-checkbox, no image/icon, an unbounded nonnegative integer event count,
-authenticated and **New Profiles** percentage sliders/readouts, and four
-event-pattern percentages that must total 100 for an active card. New Profiles
-is an independent 0-100% value, initially 0, not part of that total.
+checkbox, no image/icon, and an unbounded nonnegative integer count. Web uses
+**Visit count**, Mobile app **Session Count**, and Mobile (SMS)
+**Conversation count**; other channels retain **Event count**.
+
+All **Event pattern** headings omit the clicks suffix. SMS has only
+**Activation** and **Conversation**; CRM only **Call Center** and **In-Person**.
+These two-pattern cards start at 50% each. Other channels keep their four
+patterns at 25% each; an active card's pattern total must still be 100%.
+
+Social has a one-row **Platforms** multiselect for **Instagram**, **Facebook**
+and **Youtube**, initially empty, and neither percentage slider/readout.
+CRM omits the authenticated slider/readout but retains **New Profiles**.
+Other channels retain both percentage sliders/readouts. New Profiles remains
+an independent 0-100% value, initially 0, not part of the pattern total.
 
 Typography uses a 20% smaller shared Spectrum font-size base (14 to 11.2),
 with native pixel rounding; layout and control hit areas are not zoomed.
