@@ -202,7 +202,9 @@ the skill reconstructs the complete version-4 JSON and sends it with an
 optional Markdown summary to `techval_postevent_submit_events_form`. MongoDB
 stores only the JSON submission. After confirmed persistence, the skill hides
 the submitted form and renders the summary. Tool-approval UI may expose tool
-arguments according to host behavior. Do not use the unsupported A2UI
+arguments according to host behavior. The final summary lists only enabled
+channels; the earlier handoff still contains all channels for complete
+persistence. Do not use the unsupported A2UI
 `event-response` resume type.
 Invoke it with:
 

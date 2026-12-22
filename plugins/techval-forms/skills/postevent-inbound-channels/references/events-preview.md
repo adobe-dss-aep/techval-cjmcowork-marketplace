@@ -155,9 +155,12 @@ Keep all six configurations and explicit false/zero values in the draft.
    Reuse this title, timestamp, UUID and exact JSON for retries; a genuinely
    new submission gets a new identity. Do not use the snapshot or display ID.
 5. Build a readable Markdown summary from the validated values and retain it
-   with the submission attempt. Include the generated title, active channels'
-   counts, applicable slider values, event-pattern percentages and Social
-   platforms. Do not include a JSON block or code-formatted payload.
+   with the submission attempt. Include the generated title and only channels
+   whose `enabled` value is `true`, with their counts, applicable slider
+   values, event-pattern percentages and Social platforms. Omit inactive
+   channel names and settings entirely. If no channels are enabled, say so
+   without listing any channels. Do not include a JSON block or code-formatted
+   payload.
 6. Call `techval_postevent_submit_events_form` with exactly
    `{submissionId, submission, markdownSummary}`. The `submission` contains
    the generated `title`, `designVersion:4`, and complete `channelConfigs`.

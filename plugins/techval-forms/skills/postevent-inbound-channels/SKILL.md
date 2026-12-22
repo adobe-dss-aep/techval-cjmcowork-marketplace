@@ -80,12 +80,15 @@ payload to the channel-only receiver or claim downstream PostEvent processing.
    Retain the UUID, timestamp, title, exact JSON and generated summary for
    retries. A changed form is a new submission and requires fresh authorization
    and a new UUID.
-5. Build a readable Markdown summary with the generated title and submitted
-   channel settings. Include active channels' counts, applicable slider
-   values, event-pattern percentages and Social platforms; do not include a
-   JSON block or code-formatted payload. Send both the complete JSON object
-   and `markdownSummary` to the Events receiver. The summary is display-only:
-   MongoDB stores the JSON submission, not the Markdown.
+5. Build a readable Markdown summary with the generated title and only
+   channels whose `enabled` value is `true`. Omit inactive channels entirely,
+   including their names and settings. For each enabled channel include its
+   count, applicable slider values, event-pattern percentages and Social
+   platforms. If no channels are enabled, say so without listing any channels.
+   Do not include a JSON block or code-formatted payload. Send both the
+   complete JSON object and `markdownSummary` to the Events receiver. The
+   summary is display-only: MongoDB stores the JSON submission, not the
+   Markdown.
 6. Respect Coworker's real tool-approval prompt if shown. Do not approve on the
    user's behalf, suppress approval, or call a generic database tool. Submit
    exactly `{submissionId, submission, markdownSummary}`, where `submission`
