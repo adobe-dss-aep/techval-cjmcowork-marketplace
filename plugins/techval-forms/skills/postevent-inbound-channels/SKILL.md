@@ -1,18 +1,45 @@
 ---
 name: postevent-inbound-channels
-description: "Preview responsive PostEvent Events cards with channel-specific counts and patterns, Social platform multiselect, applicable authenticated and New Profiles sliders, and submission-time naming; handle postevent_events_preview_submit without writes. For the legacy checkbox form, handle postevent_inbound_channels_submit with approved MongoDB saving and hide-after-save confirmation. Does not trigger downstream PostEvent processing."
+description: "Create, refresh or update rendered PostEvent Events cards: channel-specific counts/patterns, Social platform multiselect and applicable sliders. Apply requested edits to the existing native artifact, not a stale template; handle postevent_events_preview_submit without writes. Legacy checkbox submission uses approved MongoDB saving and hide-after-save confirmation. No downstream PostEvent processing."
 ---
 
 # PostEvent inbound channels
 
 ## New Events card design
 
-For the new form design or a request to preview the Events/channel cards,
-follow [Events card design preview](references/events-preview.md) and render
-[events-form.json](references/events-form.json). This branch includes all six
+For creating, previewing, refreshing, retrying or modifying Events/channel
+cards, including edits to an already rendered form, use this branch, not the
+legacy checkbox workflow. Read the current [events-form.json](references/events-form.json)
+and [Events card design preview](references/events-preview.md) on this turn;
+do not reconstruct an older form from chat history or a cached template.
+This branch includes all six
 channels, up to five cards across, and the complete event configuration.
 It also owns `postevent_events_preview_submit` and submission-time naming.
 Do not load the older source snapshot as a substitute for this design.
+
+### Required current card structure
+
+Check these actual components before rendering or updating:
+
+- All channel headings are exactly **Event pattern**, without `(% of clicks)`.
+- Mobile (SMS) has only **Activation (%)** and **Conversation (%)** patterns.
+- CRM has only **Call Center (%)** and **In-Person (%)** patterns.
+- Social has a single-row **Platforms** multiselect for **Instagram**,
+  **Facebook** and **Youtube**; neither authenticated nor New Profiles
+  sliders or their readouts are present.
+- Web's count label is **Visit count**; Mobile app's is **Session Count**;
+  Mobile (SMS)'s is **Conversation count**.
+- CRM has no authenticated slider/readout; keep its **New Profiles** control.
+
+When the user requests these changes on an existing form, that is an explicit
+design-update request. Retain the intended native artifact ID and form-instance
+UUID, but replace its component tree with the current reference and update its
+version-4 submit action. Merely preserving the old tree or changing skill text
+does not update a displayed artifact. Preserve compatible answers and keep
+superseded answers separately as described in the preview workflow. Do not
+silently merge obsolete pattern controls or removed sliders back into the tree.
+Check the native update result (and supported readback) against the list above;
+if it still describes the old layout, report failure instead of saying updated.
 
 This expanded design is **preview-only** until the receiver supports its
 new fields and generated title. Never send a lossy channel-only submission
@@ -208,5 +235,11 @@ and component IDs; apply only the bindings/action and visibility below.
   test submission is needed merely to install or describe the skill.
 
 ## Try it
+
+For the current Events cards:
+
+`/techval-forms:postevent-inbound-channels Refresh my existing Events form from the current reference and apply the channel-specific counts, SMS/CRM patterns and Social platform selector. Update the existing artifact and verify its components.`
+
+For the separate legacy checkbox form:
 
 `/techval-forms:postevent-inbound-channels Connect the saved PostEvent inbound channels form so Submit saves my selections, then hides the form and confirms in chat.`

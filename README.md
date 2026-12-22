@@ -166,7 +166,7 @@ invocation; the other skills can be selected automatically.
 
 ### PostEvent inbound-channel submission
 
-Forms plugin `0.3.8` provides
+Forms plugin `0.3.9` provides
 [postevent-inbound-channels](plugins/techval-forms/skills/postevent-inbound-channels/SKILL.md).
 It can be invoked explicitly or selected when Coworker receives this form's
 `postevent_inbound_channels_submit` chat event:
@@ -207,6 +207,21 @@ the live Submit-to-chat transport or write any production submissions.
 ```text
 /techval-forms:postevent-inbound-channels Preview the new Events card design with five-up responsive channel cards.
 ```
+
+To apply the current design to an already rendered form after updating the
+installed plugin:
+
+```text
+/techval-forms:postevent-inbound-channels Refresh my existing Events form from the current reference and apply the channel-specific counts, SMS/CRM patterns and Social platform selector. Update the existing artifact and verify its components.
+```
+
+The skill reads the current reference rather than reconstructing an older
+template from chat history, replaces the same artifact's component tree, and
+checks the update result against all nine channel-specific requirements.
+Compatible answers survive; superseded SMS/CRM patterns and removed slider
+answers stay in separate conversation-local prior-design state. Newly added
+patterns default to 50/50 only when missing. No MongoDB snapshot is overwritten.
+Updating a plugin alone does not modify a previously rendered artifact.
 
 The [Events design](plugins/techval-forms/skills/postevent-inbound-channels/references/events-form.json)
 and [preview workflow](plugins/techval-forms/skills/postevent-inbound-channels/references/events-preview.md)
